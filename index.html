@@ -14,4 +14,4 @@ renderStories();button.addEventListener('click',()=>{preview.has(selected)?previ
 if(!window.echarts){status.textContent='地图暂时加载失败，请稍后重试。';return}
 fetch('https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(geo=>{geo.features.forEach(f=>{let n=f.properties.name;if(typeof n!=='string')return;f.properties.name=n.replace(/(壮族自治区|回族自治区|维吾尔自治区|特别行政区|自治区|省|市)$/,'')});echarts.registerMap('china',geo);chart=echarts.init(document.getElementById('travel-map'));renderMap();chart.on('click',p=>select(p.name));status.textContent='深绿色：已记录的足迹；浅绿色：本机预览。';window.addEventListener('resize',()=>chart.resize())}).catch(()=>{status.textContent='地图暂时加载失败，请检查网络后刷新。'});
 })();
-</script><section class="contact" id="contact"><div class="wrap"><h2>保持联系</h2><p>感谢你的来访，期待与你交流。</p><p>联系方式将在这里更新。</p></div></section></main><footer>© Akun 的主页 · 记录与分享</footer></body></html>
+</script><section class="contact" id="contact"><div class="wrap"><h2>保持联系</h2><p>感谢你的来访，期待与你交流。</p><p>邮箱：<a href="mailto:zhanglongxiang@stu.scu.edu.cn">zhanglongxiang@stu.scu.edu.cn</a></p></div></section></main><footer>© Akun 的主页 · 记录与分享</footer></body></html>
