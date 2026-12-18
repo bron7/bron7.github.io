@@ -1,21 +1,24 @@
 ---
 layout: null
 ---
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>深度学习笔记 · Akun</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f8f7;color:#294043;font:16px/1.95 system-ui,"Microsoft YaHei",sans-serif}header{background:#fff;border-bottom:1px solid #e2ecea;padding:18px 24px}header div{max-width:980px;margin:auto;display:flex;justify-content:space-between}a{color:#287e80;text-decoration:none}a:hover{text-decoration:underline}.brand{font-weight:700;color:#294043}.layout{max-width:1100px;margin:48px auto 80px;padding:0 20px;display:grid;grid-template-columns:195px minmax(0,1fr);gap:28px;align-items:start}.toc{position:sticky;top:20px;max-height:85vh;overflow:auto;font-size:14px}.toc strong,.toc a{display:block}.toc a{padding:4px 0}.toc a.sub{padding-left:12px;font-size:13px;color:#738789}.paper{background:white;border:1px solid #e1ebe9;padding:clamp(28px,5vw,58px);box-shadow:0 12px 40px #193f3510;min-width:0}.eyebrow{color:#287e80;font-weight:700;font-size:13px;letter-spacing:.12em}h1{font-size:clamp(30px,5vw,43px);line-height:1.35}h2{font-size:26px;margin:2.4em 0 .8em;padding-bottom:.5em;border-bottom:1px solid #e3edeb;scroll-margin-top:20px}h3{font-size:19px;color:#315f60;margin:1.8em 0 .6em;scroll-margin-top:20px}p,li{color:#415b5e}li{margin:.55em 0}img{display:block;max-width:100%;height:auto;margin:25px auto}code{background:#edf4f3;padding:2px 5px}.math{color:#1d666a}mjx-container{max-width:100%;overflow-x:auto}footer{text-align:center;color:#778b8a;padding:0 20px 35px;font-size:13px}@media(max-width:720px){.layout{display:block;margin:22px auto 50px}.toc{position:static;max-height:220px;background:#eaf3f1;padding:16px;margin-bottom:18px}.paper{padding:26px 22px}}</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script></head><body><header><div><a class="brand" href="/">Akun 的主页</a><a href="/#notes">返回学习笔记</a></div></header><div class="layout"><nav class="toc" aria-label="笔记目录"><strong>笔记目录</strong><div id="note-toc"></div></nav><main class="paper" markdown="1">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>深度学习笔记 · Akun</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f8f7;color:#294043;font:16px/1.95 system-ui,"Microsoft YaHei",sans-serif}header{background:#fff;border-bottom:1px solid #e2ecea;padding:18px 24px}header div{max-width:980px;margin:auto;display:flex;justify-content:space-between}a{color:#287e80;text-decoration:none}a:hover{text-decoration:underline}.brand{font-weight:700;color:#294043}.layout{max-width:1100px;margin:48px auto 80px;padding:0 20px;display:grid;grid-template-columns:195px minmax(0,1fr);gap:28px;align-items:start}.toc{position:sticky;top:24px;max-height:85vh;overflow:auto;color:#6b8282;font-size:14px}.toc strong{color:#315657;margin-bottom:12px}.toc>a:not(.sub){font-weight:700;margin-top:8px}.toc strong,.toc a{display:block}.toc a{padding:4px 0}.toc a.sub{padding-left:12px;font-size:13px;color:#738789}.paper{background:white;border:1px solid #e1ebe9;padding:clamp(28px,5vw,58px);box-shadow:0 12px 40px #193f3510;min-width:0}.eyebrow{color:#287e80;font-weight:700;font-size:13px;letter-spacing:.12em}h1{font-size:clamp(30px,5vw,43px);line-height:1.35}h2{font-size:26px;margin:2.4em 0 .8em;padding-bottom:.5em;border-bottom:1px solid #e3edeb;scroll-margin-top:20px}h3{font-size:19px;color:#315f60;margin:1.8em 0 .6em;scroll-margin-top:20px}p,li{color:#415b5e}li{margin:.55em 0}img{display:block;max-width:100%;height:auto;margin:25px auto}code{background:#edf4f3;padding:2px 5px}.math{color:#1d666a}mjx-container{max-width:100%;overflow-x:auto}footer{text-align:center;color:#778b8a;padding:0 20px 35px;font-size:13px}@media(max-width:720px){.layout{display:block;margin:22px auto 50px}.toc{position:static;max-height:220px;background:#eaf3f1;padding:16px;margin-bottom:18px}.paper{padding:26px 22px}}</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script></head><body><header><div><a class="brand" href="/">Akun 的主页</a><a href="/#notes">返回学习笔记</a></div></header><div class="layout"><nav class="toc" aria-label="笔记目录"><strong>本文目录</strong><a href="#intro">机器学习前言</a><a class="sub" href="#definition">机器学习的定义</a><a class="sub" href="#components">关键组件</a><a class="sub" href="#types">问题的类型</a><a href="#notation">常用符号表示</a><a class="sub" href="#numbers">数值对象</a><a class="sub" href="#sets">集合论</a><a class="sub" href="#functions">函数与运算符</a><a class="sub" href="#algebra">线性代数</a><a class="sub" href="#calculus">微积分</a><a class="sub" href="#probability">概率论与信息论</a><a class="sub" href="#training">数据、模型与训练</a><a class="sub" href="#attention">注意力与 Transformer</a><a class="sub" href="#ssm">状态空间模型</a><a class="sub" href="#rl">强化学习</a><a class="sub" href="#gan">生成对抗网络</a><a class="sub" href="#diffusion">扩散模型</a></nav><main class="paper" markdown="1">
 
 <div class="eyebrow">学习笔记 / 深度学习</div>
 
 # 深度学习笔记
 
 ## 机器学习前言
+{: #intro }
 
 学习记录，参考[《动手学深度学习》](https://zh.d2l.ai/chapter_introduction/)。
 
 ### 1.机器学习的定义：
+{: #definition }
 
 *机器学习*研究的是如何让算法通过经验——通常是观测数据或与环境的交互——在某项任务上不断改进。基于规则的网店除非开发者重写代码，否则面对第一百万位客户时的表现与面对第一位客户时毫无二致；而机器学习系统则会从数据中持续优化自身行为。本书讲授*深度学习*的基础与实践——这一类多层学习方法正推动着语言、视觉、语音、科学探索与决策等领域的现代突破。
 
 ### 2.关键组件：
+{: #components }
 
 1. 可供学习的**数据**。（数据集是一组*样本*（也称为*数据点*或*实例*）的集合。每个样本都带有称为*特征*（或*输入*、*协变量*）的数值属性，在监督学习问题中还带有一个称为*标签*的指定目标。）
 2. 规定如何将输入变换为输出的**模型**。（*模型*是将一种类型的输入变换为另一种类型预测结果的参数化计算映射。深度学习模型自底向上串联起许多参数化的线性与非线性变换层——*深度*学习之名正源于此——其规模小到仅用两个数字确定一条直线，大到前沿语言模型中的数千亿个*权重*。）
@@ -23,6 +26,7 @@ layout: null
 4. 调整模型参数以改进目标函数的**优化算法**。（本书中几乎所有模型都由*梯度下降*的变体训练而成：每一步都计算对每个参数施加微小扰动会如何改变损失，然后沿下坡方向迈出一步。由于每一步都在数百万甚至数万亿训练样本上求平均会慢得令人难以接受，我们在每次更新时改用随机采样的一个小规模样本*小批量*来估计梯度，这种算法称为*随机梯度下降*（SGD））
 
 ### 3.机器学习问题的类型：
+{: #types }
 
 3.1 监督学习：
 
@@ -63,6 +67,7 @@ layout: null
 ![image-20261216162101695](/assets/notes/image-20261216162101695.png)
 
 ## 常用符号表示
+{: #notation }
 
 每条前面的主要符号已依据[《动手学深度学习》的符号表](https://zh.d2l.ai/chapter_notation/)补充；原笔记正文中个别缺失的公式仍待补全。
 
@@ -74,6 +79,7 @@ layout: null
 由于字母表有限，少数常用字母在不同子领域中承担了不止一种含义。在每一种情况下，符号的语法形式与上下文都能明确消歧：例如，sigmoid 函数  带有括号参数，标准差  带有随机变量下标，奇异值  带有索引并作用于矩阵，而扩散模型的噪声调度  则以时间  为下标。下文对可能产生歧义的符号均作了明确说明。引入较多领域专用符号的章节也会在开篇附有专门的符号表，包括优化（[表 23.1](https://zh.d2l.ai/chapter_mdl-optimization/#tbl-mdl-opt-notation)）、信息论（[表 25.1.1](https://zh.d2l.ai/chapter_mdl-information-theory/mdl-information-theory.html#tbl-mdl-it-notation)）、动力学（[表 26.1](https://zh.d2l.ai/chapter_mdl-dynamics/#tbl-mdl-dyn-notation)）、强化学习（[表 14.1.1](https://zh.d2l.ai/chapter_reinforcement-learning/mdp.html#tbl-rl-notation)）、生成对抗网络（[表 16.1](https://zh.d2l.ai/chapter_generative-adversarial-networks/#tbl-gan-notation)）以及扩散模型（[表 17.2.1](https://zh.d2l.ai/chapter_diffusion-models/gaussian-paths.html#tbl-diffusion-notation)）。本章最后几节汇总了若干进阶主题的核心符号。
 
 ### 数值对象
+{: #numbers }
 
 - <span class="math">&#92;(x&#92;)</span>：某标量
 - <span class="math">&#92;(&#92;mathbf{x}&#92;)</span>：某向量（默认为列向量）
@@ -86,6 +92,7 @@ layout: null
 - <span class="math">&#92;(x_{ij}&#92;)</span>、<span class="math">&#92;([&#92;mathbf{X}]_{i,j}&#92;)</span>：矩阵  第  行第  列的元素
 
 ### 集合论
+{: #sets }
 
 - <span class="math">&#92;(&#92;mathcal{X}&#92;)</span>：某集合
 - <span class="math">&#92;(&#92;mathbb{R}&#92;)</span>：实数集
@@ -97,6 +104,7 @@ layout: null
 - <span class="math">&#92;(&#92;mathcal{A}&#92;setminus&#92;mathcal{B}&#92;)</span>：集合差（属于  但不属于  的元素）
 
 ### 函数与运算符
+{: #functions }
 
 - <span class="math">&#92;(f(&#92;cdot)&#92;)</span>：某函数
 - <span class="math">&#92;(&#92;log(&#92;cdot)&#92;)</span>：自然对数（以  为底）
@@ -113,6 +121,7 @@ layout: null
 - <span class="math">&#92;(&#92;stackrel{&#92;textrm{def}}{=}&#92;)</span>：按定义等于（用于定义左侧符号）
 
 ### 线性代数
+{: #algebra }
 
 - <span class="math">&#92;((&#92;cdot)^&#92;top&#92;)</span>：向量或矩阵的转置
 - <span class="math">&#92;(&#92;mathbf{X}^{-1}&#92;)</span>：方阵  的逆矩阵
@@ -134,6 +143,7 @@ layout: null
 - <span class="math">&#92;(&#92;mathbf{X}&#92;succeq 0&#92;)</span>、<span class="math">&#92;(&#92;mathbf{X}&#92;succ 0&#92;)</span>：对称矩阵  为半正定矩阵（）或正定矩阵（）
 
 ### 微积分
+{: #calculus }
 
 - <span class="math">&#92;(&#92;frac{dy}{dx}&#92;)</span>、<span class="math">&#92;(f'(x)&#92;)</span>： 关于  的导数，以及  在  处的导数
 - <span class="math">&#92;(&#92;frac{&#92;partial y}{&#92;partial x}&#92;)</span>： 关于  的偏导数
@@ -145,6 +155,7 @@ layout: null
 - <span class="math">&#92;(&#92;int f(x) &#92;,dx&#92;)</span>： 关于  的不定积分（原函数）
 
 ### 概率论与信息论
+{: #probability }
 
 - <span class="math">&#92;(X&#92;)</span>：某随机变量
 - <span class="math">&#92;(P&#92;)</span>：某概率分布
@@ -167,6 +178,7 @@ layout: null
 - <span class="math">&#92;(D_{&#92;textrm{KL}}(P&#92;|Q)&#92;)</span>：从分布  到分布  的Kullback–Leibler（KL）散度（相对熵）
 
 ### 数据、模型与训练
+{: #training }
 
 - <span class="math">&#92;(n&#92;)</span>：数据集中的样本数量
 - <span class="math">&#92;(d&#92;)</span>：输入特征的数量（单个样本的维度）
@@ -186,6 +198,7 @@ layout: null
 - <span class="math">&#92;(&#92;mathbf{x}_t&#92;)</span>、<span class="math">&#92;(&#92;mathbf{h}_t&#92;)</span>：时间步  处的输入和隐状态
 
 ### 注意力机制与 Transformer
+{: #attention }
 
 - <span class="math">&#92;(&#92;mathbf{q}&#92;)</span>、<span class="math">&#92;(&#92;mathbf{k}_i&#92;)</span>、<span class="math">&#92;(&#92;mathbf{v}_i&#92;)</span>：查询向量，以及第  项对应的键向量和值向量（[10.1 查询、键和值](https://zh.d2l.ai/chapter_attention/queries-keys-values.html)）
 - <span class="math">&#92;(a(&#92;mathbf{q}, &#92;mathbf{k})&#92;)</span>：某注意力评分函数，例如缩放点积注意力中的 
@@ -195,6 +208,7 @@ layout: null
 - <span class="math">&#92;(H&#92;)</span>、<span class="math">&#92;(d_h&#92;)</span>：注意力头的数量和每个头的维度，（[10.3 自注意力与多头注意力](https://zh.d2l.ai/chapter_attention/multihead-attention.html)）
 
 ### 状态空间模型
+{: #ssm }
 
 这些符号在 [12 状态空间模型](https://zh.d2l.ai/chapter_recurrent-modern/) 中引入。
 
@@ -206,6 +220,7 @@ layout: null
 - <span class="math">&#92;(&#92;beta_t&#92;)</span>：delta 更新规则的写入强度（学习率）（[12.7 Delta 法则](https://zh.d2l.ai/chapter_recurrent-modern/deltanet.html)）
 
 ### 强化学习
+{: #rl }
 
 这些符号贯穿 [14 强化学习](https://zh.d2l.ai/chapter_reinforcement-learning/) 与 [15 深度强化学习](https://zh.d2l.ai/chapter_deep-reinforcement-learning/)；[表 14.1.1](https://zh.d2l.ai/chapter_reinforcement-learning/mdp.html#tbl-rl-notation) 提供了完整清单以及各符号的定义小节。
 
@@ -224,6 +239,7 @@ layout: null
 - <span class="math">&#92;(&#92;epsilon&#92;)</span>：-贪心动作选择中的探索概率
 
 ### 生成对抗网络
+{: #gan }
 
 这些符号属于 [16 生成对抗网络](https://zh.d2l.ai/chapter_generative-adversarial-networks/)；[表 16.1](https://zh.d2l.ai/chapter_generative-adversarial-networks/#tbl-gan-notation) 列出了全部符号及其定义小节和文献中的常见替代写法。
 
@@ -241,6 +257,7 @@ layout: null
 - <span class="math">&#92;(c&#92;)</span>：某条件变量，例如类别标签或文本提示
 
 ### 扩散模型
+{: #diffusion }
 
 这些符号属于 [17 扩散模型](https://zh.d2l.ai/chapter_diffusion-models/)，并与 [26 动力学：微分方程与生成流](https://zh.d2l.ai/chapter_mdl-dynamics/)（[表 26.1](https://zh.d2l.ai/chapter_mdl-dynamics/#tbl-mdl-dyn-notation)）的约定一致。全书采用单一统一的时间方向：干净数据位于 ，纯噪声位于 ，生成采样器从  反向积分至 。（注意，部分流匹配论文采用相反约定，见 [17.2 高斯路径：扩散与流匹配](https://zh.d2l.ai/chapter_diffusion-models/gaussian-paths.html)。）该章在 [表 17.2.1](https://zh.d2l.ai/chapter_diffusion-models/gaussian-paths.html#tbl-diffusion-notation) 中汇总了其全部符号以及相关论文中常见的替代记号。
 
@@ -259,4 +276,4 @@ layout: null
 - <span class="math">&#92;(&#92;bar{&#92;mathbf{u}}(&#92;mathbf{x}_t, s, t)&#92;)</span>、<span class="math">&#92;(&#92;mathbf{u}_{&#92;textrm{ref}}&#92;)</span>：时间  与  之间的平均速度，以及用于少步蒸馏损失中的参考速度（教师模型的预测  或条件速度 ）（[17.8 少步生成](https://zh.d2l.ai/chapter_diffusion-models/few-step.html)）
 - <span class="math">&#92;(c&#92;)</span>、<span class="math">&#92;(&#92;gamma&#92;)</span>：某条件信号与引导尺度（[无分类器引导](https://zh.d2l.ai/chapter_diffusion-models/image-diffusion.html#sec-diffusion-images-guided)）
 
-</main></div><footer>© Akun 的主页 · 学习笔记</footer><script>(function(){const root=document.getElementById('note-toc');document.querySelectorAll('.paper h2,.paper h3').forEach((el,i)=>{el.id=el.id||'chapter-'+i;const a=document.createElement('a');a.href='#'+el.id;a.textContent=el.textContent;if(el.tagName==='H3')a.className='sub';root.appendChild(a)})})();</script></body></html>
+</main></div><footer>© Akun 的主页 · 学习笔记</footer></body></html>
