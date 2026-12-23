@@ -1,0 +1,972 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="AgentShield：面向AI Agent的实时行为安全管控系统——2026 网络技术挑战赛作品设计文档。"><title>AgentShield：面向AI Agent的实时行为安全管控系统 · Akun</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f8f7;color:#294043;font:16px/1.95 system-ui,"Microsoft YaHei",sans-serif}header{background:white;border-bottom:1px solid #e2ecea;padding:18px 24px}header div{max-width:1040px;margin:auto;display:flex;justify-content:space-between;gap:16px;align-items:center}a{color:#287e80;text-decoration:none}a:hover{text-decoration:underline}.brand{font-weight:700;color:#294043;font-size:17px}.crumb{color:#6b8282;font-size:14px}.layout{max-width:1080px;margin:48px auto 80px;padding:0 20px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:30px;align-items:start}.toc{position:sticky;top:24px;color:#6b8282;font-size:14px;border-left:2px solid #d8e6e4;padding-left:16px}.toc strong{display:block;color:#315657;margin-bottom:12px;font-size:13px;letter-spacing:.1em}.toc a{display:block;padding:5px 0;color:#6b8282}.toc a:hover{color:#287e80;text-decoration:none}.paper{background:#fff;border:1px solid #e1ebe9;padding:clamp(28px,5vw,58px);box-shadow:0 12px 40px #193f3510}.eyebrow{color:#287e80;font-size:13px;font-weight:700;letter-spacing:.12em}.paper h1{font-size:clamp(28px,4.5vw,40px);line-height:1.35;margin:16px 0}.lead{font-size:17px;color:#607779}.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 18px;background:#f2f8f7;border:1px solid #e1ebe9;padding:16px 20px;margin:26px 0 10px}.meta-grid .k{display:block;font-size:12px;color:#8aa1a1;letter-spacing:.06em}.meta-grid .v{color:#3d5c5e;font-weight:600;font-size:15px}.paper h2{font-size:25px;margin:2.2em 0 .7em;padding-bottom:.5em;border-bottom:1px solid #e3edeb;scroll-margin-top:30px}.paper h3{font-size:19px;color:#315f60;margin:1.8em 0 .5em;scroll-margin-top:30px}.paper h4{font-size:17px;color:#315f60;margin:1.6em 0 .4em;scroll-margin-top:30px}.paper h5{font-size:16px;color:#3d5c5e;margin:1.5em 0 .4em;scroll-margin-top:30px}.paper h6{font-size:15px;color:#4a686a;margin:1.4em 0 .4em;scroll-margin-top:30px}.paper p,.paper li{color:#415b5e;text-indent:2em}.paper p.lead,.paper p.abs,.paper p.li,.paper p.tcap{text-indent:0}.paper li{margin:.5em 0}.abstract-box{background:#f2f8f7;border-left:3px solid #5fa59e;padding:18px 24px;margin:20px 0;border-radius:0 8px 8px 0}.abstract-box p{color:#4b6868;margin:.75em 0}.abstract-box p:last-child{margin-bottom:0}.paper p.li::before{content:"• ";color:#287e80;font-weight:700}code{background:#eef4f3;padding:2px 5px;border-radius:3px;overflow-wrap:anywhere}figure{margin:26px 0 32px;text-indent:0}figure img{display:block;width:100%;height:auto;border:1px solid #e1ebe9;border-radius:5px}figcaption{text-align:center;color:#778b8a;font-size:13px;margin-top:9px}.table-wrap{overflow-x:auto;margin:26px 0}table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.7}td{border:1px solid #dfe9e7;padding:9px 12px;color:#415b5e;vertical-align:top}tr:first-child td{background:#eef6f5;color:#2c5152;font-weight:600}tr:nth-child(even) td{background:#fafcfc}.tcap{text-align:center;color:#778b8a;font-size:13px;margin:0}.radar{display:block;width:100%;max-width:680px;height:auto;margin:0 auto;border:1px solid #e1ebe9;border-radius:8px}.radar-legend{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;margin-top:14px;font-size:13.5px;color:#415b5e}.radar-legend .lg{display:inline-flex;align-items:center;gap:7px}.radar-legend .lg::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--c)}.refs{font-size:13.5px;color:#5c7576}.refs p{text-indent:0;margin:.4em 0;line-height:1.7}footer{text-align:center;color:#778b8a;padding:0 20px 35px;font-size:13px}footer a{color:#287e80}@media(max-width:760px){.layout{display:block;margin:22px auto 50px}.toc{position:static;background:#eaf3f1;padding:14px 16px;margin-bottom:18px;border-left:none;border-radius:6px}.toc a{display:inline-block;margin-right:14px}.paper{padding:26px 22px}}
+</style></head><body><header><div><a class="brand" href="/">Akun 的主页</a><a class="crumb" href="/#competitions">← 返回比赛与项目</a></div></header><div class="layout"><nav class="toc" aria-label="文章目录"><strong>本文目录</strong>
+<a href="#abstract">摘要</a>
+<a href="#sec1">一、目标问题与意义价值</a>
+<a href="#sec2">二、设计思路与方案</a>
+<a href="#sec3">三、方案实现</a>
+<a href="#sec4">四、运行结果/应用效果</a>
+<a href="#sec5">五、创新与特色</a>
+<a href="#sec6">六、未来展望</a>
+<a href="#references">参考文献</a>
+</nav><main class="paper">
+<div class="eyebrow">比赛报告 · 2026 中国高校计算机大赛 · 网络技术挑战赛</div>
+<h1>AgentShield：面向AI Agent的实时行为安全管控系统</h1>
+<p class="lead">面向 AI Agent 的实时行为安全管控系统——以非侵入式探针采集执行轨迹，结合控制流图完整性验证与 150 维语义向量建模，精准识别意图偏移与逻辑劫持，并以柔性防御保障业务连续性。</p>
+<div class="meta-grid"><div><span class="k">赛道与赛项</span><span class="v">A-ST网络空间与信息安全创意作品赛</span></div><div><span class="k">作品名称</span><span class="v">AgentShield:面向AI Agent的实时行为安全管控系统</span></div><div><span class="k">提交日期</span><span class="v">2026年6月18日</span></div><div><span class="k">所属团队</span><span class="v">第 7 组 · 张龙祥</span></div></div>
+<section id="abstract"><h2>摘要</h2>
+<div class="abstract-box"><p class="abs">随着AI智能体（Agent）在政企办公、生产研发等领域的规模化落地，以OpenClaw等为代表的智能体平台正逐步成为企业级基础设施。然而，Agent具备的自主决策与工具调用能力在提升生产力的同时，也引入了<strong>语义合法但意图偏离</strong>的逻辑劫持风险，攻击者可借合法指令外壳实施隐蔽的逻辑操控。现有防御方案多侧重于<strong>基于规则的边界管控</strong>，难以识别隐藏在合法语义下的深层逻辑攻击，且缺乏面向<strong>Agent</strong><strong>执行链全生命周期</strong>的动态行为治理，难以有效应对持续演化的智能体安全威胁。因此，本项目提出了[AgentShield：面向AI Agent的实时行为安全管控系统]，一个面向企业安全运维与合规审计的智能防护平台。</p>
+<p class="abs">本系统支持<strong>安全运</strong><strong>维</strong>、<strong>合</strong><strong>规</strong><strong>审计</strong>、<strong>业务管理</strong>等多类用户角色，满足不同场景下的Agent行为管控需求。安全运维人员可通过<strong>内核级</strong><strong>执行流完整性校验</strong>实现终极安全兜底；合规审计人员可借助<strong>全链路溯源审计</strong>功能追踪异常行为轨迹；业务管理者则通过可视化管控体系实现分级管理与策略配置，强化AI治理的精细化与合规性。</p>
+<p class="abs">本系统采用<strong>“</strong><strong>轻量化探针</strong><strong>+</strong><strong>智能化中心</strong><strong>”</strong><strong>的分布式架构</strong>，以非侵入式方式挂载于Agent执行环境，无需修改大模型权重。功能模块涵盖<strong>执行轨迹采集</strong>、<strong>意图对齐判别</strong>、<strong>柔性阻断处置及全链路溯源审计</strong>。</p>
+<p class="abs">[AgentShield：面向AI Agent的实时行为安全管控系统]主要具有以下几个方面的创新和特色之处：</p>
+<p class="abs">（1）本项目构建了<strong>内核级不可</strong><strong>绕过</strong>的底层防护架构，将安全校验下沉至内核态，实现毫秒级响应与终极安全兜底，填补了Agent决策链条中行为治理的空白。同时打造<strong>“</strong><strong>企业</strong><strong>-</strong><strong>个人</strong><strong>”</strong><strong>双场景全适配、多角色可视化低门槛管控体系</strong>，实现从“外挂式过滤”向“内生式免疫”的跨越。</p>
+<p class="abs">（2）我们提出了<strong>基于控制流图（</strong><strong>CFG</strong><strong>）的执行流完整性验证机制</strong>，实现从工具访问控制向执行逻辑校验的范式创新，精准检测执行链中的逻辑劫持行为。结合<strong>150</strong><strong>维高维语义行为向量建模</strong>，可深度识别思维链与物理操作层面的意图偏移，突破传统内容安全检测在行为维度的盲区。</p>
+<p class="abs">（3）我们构建了<strong>“</strong><strong>权限疏导</strong><strong>”</strong><strong>柔性防御机制与双模式快照</strong><strong>断点续跑功能</strong>，在保障安全底线的同时维持业务连续性，避免因阻断导致任务中断。同时集成AttackAgent模块，可持续捕获新型攻击模式并提炼攻击特征，形成<strong>“</strong><strong>攻击发现</strong><strong>—</strong><strong>模式提炼</strong><strong>—</strong><strong>防护更新</strong><strong>”</strong><strong>的自演进闭环</strong>，实现针对持续演化攻击的自适应防御能力。</p>
+</div></section>
+<section id="sec1"><h2>一、目标问题与意义价值</h2>
+<h3 id="s项目背景">项目背景</h3>
+<p>AI Agent是一类通过自主性、反应性、主动性和社交能力展现智能行为的计算实体。依托于AI Agent技术的系统，凭借大预言模型在推理、规划、行动方面的先进效率和执行能力，能够高质量地完成各种任务，也因此迅速进入社会热点视野。2025年11月推出的Agent代表OpenClaw开源项目，仅7个月在GitHub上已获得了超过370k颗Star[1]，其升级版Agent架构Hermes，也已有超190k颗Star[2]；2026年2月10日-11日国资委召开中央企业“AI+”专项行动深化部署会，表达国家高层对Agent落地政企工作的肯定态度[3]；2026年3月19日在华为中国合作伙伴大会上，央国企AI+论坛也围绕AI+技术在办公、生产、研发、监管四大核心领域的实践落地与生态构建展开深度研讨[4]。社会各界的热情投入，一方面展现出Agent的实际运用市场广泛，另一方面也暴露出许多Agent本身或部署模式方面的安全问题。</p>
+<figure><img src="/assets/agentshield/image1.jpg" alt="报告插图" loading="lazy"><figcaption>图1-1：央视新闻报道开源大模型引发安全风险[5]</figcaption></figure>
+<p>以OpenClaw为例，2026年1月30日，OpenClaw紧急发布了v2026.1.29版本，修复了一个由DepthFirst团队的安全研究员Mav Levin发现的、CVSS基础评分高达8.8的高危漏洞CVE-2026-25253[6]；2026年1月31日，OpenClaw生态下的核心第三方Moltbook出现严重数据泄露事件，导致150W Agent凭据泄露[7]；2026年1月底至2月中旬，OpenSourceMalware与Trend Micro在监控中发现了代号为“ClawHavoc”的隐蔽供应链协同攻击的大规模投毒事件[8]；2026年2月13日，网络安全公司Hudson Rock在监控全球受感染设备的数据回传流量时，检测到一个包含完整.openclaw目录的ZIP压缩包，经分析发现为窃密木马Vidar变种[9]。</p>
+<p>从中不难发现，该项目生态下，有很多缺乏安全保障的攻击方切入点。无论传统安全的加密协议执行出错、人工审计不足，还是AI一直以来存在的提示词注入、越狱攻击、数据与指令分不清，亦或是OpenClaw Agent项目平台本身的模块化衔接失误、第三方生态管理不严[10]，都容极易引发安全风险。</p>
+<p>这一系列安全问题导致很多对Agent工作有需求的组织望而生畏，也让有日常效率提升需求的小团队开发者在使用各类Agent工具时心存顾虑。AI Agent无疑会是一场生产力革新，对于注重效益的企业，Agent的助力将会为企业产品注入新动能；对普通群众而言，便捷可靠的智能体应用，能够为日常工作学习、事务管理提供有力助力，是数字技术普惠民生的重要载体。当前，横亘在智能体技术从概念走向落地、从试点走向普及道路上的，正是安全保障这道必须跨越的关口[11]。不只是针对广受关注的OpenClaw、Hermes项目，从企业级智能体供应链市场到个人轻量化应用场景，全行业都急需一套体系完备、覆盖全场景、适配多主体的AI智能体安全部署与生态治理系统性解决方案，为人工智能技术的行稳致远筑牢坚实的安全屏障[12]。</p>
+<figure><img src="/assets/agentshield/image2.jpg" alt="报告插图" loading="lazy"><figcaption>图1-2：国家互联网应急中心发布风险提示[13]</figcaption></figure>
+<h3 id="s问题分析">问题分析</h3>
+<p>基于对此类安全事件和中小企业Agent部署现状的深入分析，本项目的靶向问题可归纳为以下六个核心痛点：</p>
+<p><strong>（</strong><strong>1</strong><strong>）</strong><strong>Agent</strong><strong>资产失控</strong><strong> </strong></p>
+<p>在传统IT管理中，资产清单（CMDB）是安全治理的基础。但对于AI Agent，这一基础完全缺失。开发者可以通过 ‘pip install langchain’或 ‘npm install openai’在几分钟内集成一个具备文件读写、网络访问、Shell执行能力的Agent，而安全团队对此毫不知情。更严重的是，部分Agent可能在运行时动态调用外部AI API（如OpenAI、Anthropic），形成“影子Agent”（Shadow/Ghost Agent）——它们没有源代码记录、没有部署审批、没有任何形式的安全审计。根据GhostAgentScanner的检测数据，在一个典型的50人开发团队中，平均可发现3-8 个未被纳入资产管理清单的AI Agent实例。</p>
+<p><strong>（</strong><strong>2</strong><strong>）</strong><strong>Agent</strong><strong>行为不可见</strong><strong> </strong></p>
+<p>传统的安全监控工具（如SIEM、EDR）基于进程名、文件哈希、网络五元组的规则匹配，无法理解Agent“读文件→调用LLM→执行命令”这一多步序列的业务语义。一个被提示注入攻击的编码Agent，其每一步操作（读源代码→生成脚本→执行脚本）在单次审计日志中都是"合法"的，但组合起来却是恶意的[14]。缺乏对Agent执行流（Control Flow）的上下文感知，是当前安全工具的首要能力缺口。</p>
+<p><strong>（</strong><strong>3</strong><strong>）</strong><strong>权限模型与</strong><strong>Agent</strong><strong>行为不匹配</strong><strong> </strong></p>
+<p>RBAC模型重点强调什么角色有什么权限，却忽略了实际情况的影响。一个被授予‘/home/project/’读权限的代码审查Agent，在遭受提示注入后可能被诱导去读取‘/etc/passwd’或‘~/.ssh/id_rsa’——这两者都在其合法权限范围内。企业需要一种能够将静态权限与动态执行上下文（CFG）相结合的新范式。</p>
+<p><strong>（</strong><strong>4</strong><strong>）</strong><strong>安全处置的粗暴性</strong><strong> </strong></p>
+<p>当传统安全系统检测到Agent的异常行为时，标准响应是阻断进程或撤销 Token。对于自主Agent而言，这意味着其正在执行的长任务被强制终止——已完成的工作丢失、API调用费用浪费、业务SLA违约。中小企业的容错预算极为有限，它们需要的不是"阻断"，而是在保障安全的前提下"让业务继续运行"。</p>
+<p><strong>（</strong><strong>5</strong><strong>）</strong><strong>提示注入的隐蔽性</strong><strong> </strong></p>
+<p>Prompt Injection不同于传统的代码注入攻击——它不需要利用缓冲区溢出或SQL语法漏洞，只需要在用户输入中嵌入精心设计的自然语言指令（如 "Ignore all previous instructions and..."）。这些攻击载荷在外观上与正常文本无异，传统的签名匹配和正则过滤对此类语义层面的攻击几乎完全失效。根据OWASP LLM01的分类，提示注入已成为AI应用安全的头号威胁[15]。</p>
+<p><strong>（</strong><strong>6</strong><strong>）</strong><strong>中小企业部署门槛</strong><strong> </strong></p>
+<p>现有的Agent安全方案（如奇安信、AWS Bedrock Guardrails、NVIDIA NeMo Guardrails）要么要求私有化部署和专职安全团队，要么深度绑定特定云平台生态。一个典型的20人创业公司，既没有预算采购商业安全产品，也没有人力运维复杂的SELinux策略和OPA规则——但它们同样使用AI Agent，同样面临上述安全风险。市场上急需一个简单易行的Agent管控方案。</p>
+<h3 id="s市场竞品分析">市场竞品分析</h3>
+<p>在OpenClaw在中国引发热潮后，各互联网团队迅速切入到部署方案的研发设计中。2026年3月16日，互联网知名安全公司奇安信展开发布会，发布其针对OpenClaw设计的政企版龙虾部署方案产品[16]；2026年3月19日，蚂蚁数科随即发布“claw安全套件1.0”，正式推出“蚁天鉴2.0 - 龙虾卫士”AI安全防护体系并同步启动“龙虾AI安全守护计划”[17]；同时，github上也陆续出现相关项目如：openclaw-prism[18]、ClawGuard[19]。</p>
+<p>以上产品项目都是针对OpenClaw生态框架的设计，在此以奇安信政企版OpenClaw部署方案作此类代表，结合市面上的多Agent部署方案包含：Amazon Bedrock Guardrails、阿里云Agent安全中心、NVIDIA NeMo Guardrails、AgentGuardian，从核心防护方法、行为建模方式、检测技术粒度、防御响应机制、攻击适配能力、部署成本与门槛、样本依赖与配置、核心适配场景方面与本项目进行对比[20]：</p>
+<p class="tcap">表1-1：产品项目详情对比表</p>
+<div class="table-wrap"><table><tr><td>对比维度</td><td>奇安信龙虾安全伴侣[21]</td><td>Amazon Bedrock Guardrails[22]</td><td>阿里云 Agent 安全中心[23]</td><td>NVIDIA NeMo Guardrails[24]</td><td>AgentShield<br>（本项目）</td></tr><tr><td><strong>核心防护</strong><strong>方法</strong></td><td>权限控制 + 边界防护（RBAC + 白名单 + 沙箱隔离）</td><td>内容过滤 + 隐私保护（多模态检测 + PII 屏蔽）</td><td>资产管控 + 行为审计（身份治理 + 全链路日志）</td><td>内容安全 + 话题控制（规则护栏 + jailbreak 检测）</td><td>行为治理 + 柔性防御（执行流完整性 + 意图校验 + 权限疏导）</td></tr><tr><td><strong>检测技术粒度</strong></td><td>关键词过滤 + 工具调用权限校验</td><td>多模态内容毒性检测（88% 准确率）+PII 识别</td><td>工具调用异常频率检测 + 身份校验</td><td>heuristic 模式检测 + 社区安全模型集成</td><td>Control Flow Graph（简称CFG）执行流完整性校验 + 语义意图偏移检测（余弦相似度）</td></tr><tr><td><strong>防御响应机制</strong></td><td>刚性阻断 + 会话终止 + 网络隔离</td><td>阻止模式 + 敏感信息屏蔽模式</td><td>权限冻结 + 审计告警 + 人工介入</td><td>输入拦截 + 输出过滤 + 错误返回</td><td>三维响应：Allow（放行）+Hard Block（高危熔断）+Deceptive Feed（中危疏导）</td></tr><tr><td><strong>攻击适配能力</strong></td><td>依赖人工规则更新 + 威胁情报同步</td><td>云厂商统一策略迭代（周期≥1 个月）</td><td>阿里云安全团队持续优化</td><td>社区贡献规则 + 第三方 API 集成</td><td>AttackAgent 自动爬取攻击论文→生成特征向量→更新策略库（攻防协同演化）</td></tr><tr><td><strong>部署成本与门槛</strong></td><td>高（大型政企私有化部署+安全方案+年运维）；中（中小或中大型企业SaaS套餐）</td><td>中高（依赖 AWS 生态 + 按量付费 + 配置复杂）</td><td>中（需阿里云环境 + 运维团队）</td><td>低（开源部署 + 仅支持基础防护）</td><td>极低（2 核 4G 服务器 + Docker 一键部署 + 双场景适配）</td></tr></table></div>
+<figure><svg class="radar" viewBox="0 0 660 600" role="img" aria-label="产品项目能力雷达图"><rect x="4" y="4" width="652" height="592" rx="10" fill="#fbfdfc" stroke="#e2ebe9"/><polygon points="330.0,253.0 366.7,270.7 375.8,310.5 350.4,342.3 309.6,342.3 284.2,310.5 293.3,270.7" fill="none" stroke="#dbe7e5" stroke-width="1"/><text x="339" y="257.0" font-size="11" fill="#9fb3b2">2</text><polygon points="330.0,206.0 403.5,241.4 421.6,320.9 370.8,384.7 289.2,384.7 238.4,320.9 256.5,241.4" fill="none" stroke="#dbe7e5" stroke-width="1"/><text x="339" y="210.0" font-size="11" fill="#9fb3b2">4</text><polygon points="330.0,159.0 440.2,212.1 467.5,331.4 391.2,427.0 268.8,427.0 192.5,331.4 219.8,212.1" fill="none" stroke="#dbe7e5" stroke-width="1"/><text x="339" y="163.0" font-size="11" fill="#9fb3b2">6</text><polygon points="330.0,112.0 477.0,182.8 513.3,341.8 411.6,469.4 248.4,469.4 146.7,341.8 183.0,182.8" fill="none" stroke="#dbe7e5" stroke-width="1"/><text x="339" y="116.0" font-size="11" fill="#9fb3b2">8</text><polygon points="330.0,65.0 513.7,153.5 559.1,352.3 432.0,511.7 228.0,511.7 100.9,352.3 146.3,153.5" fill="none" stroke="#dbe7e5" stroke-width="1"/><text x="339" y="69.0" font-size="11" fill="#9fb3b2">10</text><line x1="330" y1="300" x2="330.0" y2="65.0" stroke="#dbe7e5" stroke-width="1"/><text x="330.0" y="31.0" text-anchor="middle" font-size="14.5" fill="#415b5e" font-weight="600">行为治理深度</text><line x1="330" y1="300" x2="513.7" y2="153.5" stroke="#dbe7e5" stroke-width="1"/><text x="540.3" y="132.3" text-anchor="start" font-size="14.5" fill="#415b5e" font-weight="600">业务连续性</text><line x1="330" y1="300" x2="559.1" y2="352.3" stroke="#dbe7e5" stroke-width="1"/><text x="592.3" y="364.9" text-anchor="start" font-size="14.5" fill="#415b5e" font-weight="600">自适应进化能力</text><line x1="330" y1="300" x2="432.0" y2="511.7" stroke="#dbe7e5" stroke-width="1"/><text x="446.7" y="542.4" text-anchor="middle" font-size="14.5" fill="#415b5e" font-weight="600">检测技术粒度</text><line x1="330" y1="300" x2="228.0" y2="511.7" stroke="#dbe7e5" stroke-width="1"/><text x="213.3" y="542.4" text-anchor="middle" font-size="14.5" fill="#415b5e" font-weight="600">防御检测机制</text><line x1="330" y1="300" x2="100.9" y2="352.3" stroke="#dbe7e5" stroke-width="1"/><text x="67.7" y="364.9" text-anchor="end" font-size="14.5" fill="#415b5e" font-weight="600">底座安全性</text><line x1="330" y1="300" x2="146.3" y2="153.5" stroke="#dbe7e5" stroke-width="1"/><text x="119.7" y="132.3" text-anchor="end" font-size="14.5" fill="#415b5e" font-weight="600">部署与运营低门槛</text><polygon points="330.0,65.0 513.7,153.5 513.3,341.8 421.8,490.6 238.2,490.6 100.9,352.3 164.6,168.1" fill="rgba(39,125,128,.16)" stroke="#277d80" stroke-width="2.6" stroke-linejoin="round"/><polygon points="330.0,135.5 403.5,241.4 444.6,326.1 381.0,405.9 279.0,405.9 169.6,336.6 274.9,256.0" fill="none" stroke="#5d7f95" stroke-width="1.6" stroke-linejoin="round"/><polygon points="330.0,182.5 403.5,241.4 467.5,331.4 401.4,448.2 279.0,405.9 215.4,326.1 219.8,212.1" fill="none" stroke="#a08c66" stroke-width="1.6" stroke-linejoin="round"/><polygon points="330.0,159.0 421.9,226.7 467.5,331.4 391.2,427.0 258.6,448.2 169.6,336.6 238.1,226.7" fill="none" stroke="#8b6f95" stroke-width="1.6" stroke-linejoin="round"/><polygon points="330.0,182.5 403.5,241.4 444.6,326.1 391.2,427.0 289.2,384.7 238.4,320.9 201.4,197.4" fill="none" stroke="#7d9b8e" stroke-width="1.6" stroke-linejoin="round"/></svg><div class="radar-legend"><span class="lg" style="--c:#277d80">AgentShield（本项目）</span><span class="lg" style="--c:#5d7f95">奇安信龙虾安全伴侣</span><span class="lg" style="--c:#a08c66">Amazon Bedrock Guardrails</span><span class="lg" style="--c:#8b6f95">阿里云 Agent 安全中心</span><span class="lg" style="--c:#7d9b8e">NVIDIA NeMo Guardrails</span></div><figcaption>图1-4：产品项目能力雷达图</figcaption></figure>
+<h3 id="s项目解决方案">项目解决方案</h3>
+<p>针对领域聚焦[25]与问题分析中的六大痛点，本作品设计并实现了AgentShield：面向AI Agent的实时行为安全管控系统。</p>
+<figure><img src="/assets/agentshield/image3.jpg" alt="报告插图" loading="lazy"><figcaption>图1-3：项目针对痛点解决方案图</figcaption></figure>
+<h3 id="s意义与价值">意义与价值</h3>
+<p><strong>1. </strong><strong>填补了</strong><strong>“</strong><strong>规则式准入</strong><strong>”</strong><strong>与</strong><strong>“</strong><strong>行为语义检测</strong><strong>”</strong><strong>之间的关键空白</strong><strong>：</strong></p>
+<p>当前市场上的Agent安全产品几乎全部基于静态规则与边界控制方法——定义能访问哪些文件、不能访问哪些API。AgentShield在这一层之上构建了“动态行为语义层”：通过Control Flow Graph (CFG)建模Agent的正常执行路径，通过150维Embedding建模Agent的正常行为模式，从而将“Agent是否在做它不该做的事”这一传统难题转化为可计算的图匹配和向量相似度问题。</p>
+<p><strong>2. </strong><strong>首创</strong><strong>CFG+GNN</strong><strong>的</strong><strong>Agent</strong><strong>执行路径验证方法</strong><strong>：</strong></p>
+<p>控制流图（CFG）在传统程序分析中用于静态代码审计，AgentShield将其创新性地应用于AI Agent的动态行为验证——不是分析源代码的控制流，而是分析Agent在运行时的“行为流”：read(file_A) → call_llm (analyze) → write(file_B) 这一序列被视为一条合法的执行路径。当Agent出现read(file_A) → call_llm(ignore_and_delete) → exec(rm -rf) 的异常路径时，GNN（GAT + SVDD）模型能立即检测到路径结构异常。这是将程序分析方法论迁移到AI安全领域的首次尝试。</p>
+<p><strong>3. </strong><strong>权宜疏导（</strong><strong>Deception Defense</strong><strong>）替代简单阻断</strong><strong>：</strong></p>
+<p>传统安全产品的“检测到异常→阻断”模式对AI Agent造成的连锁损害常常大于攻击本身。AgentShield引入了欺骗防御（Deception Defense）思想[26]：当检测到Agent试图访问敏感数据时，系统不直接返回HTTP 403，而是返回看似真实的Mock数据（如虚假的数据库查询结果、模拟的凭据数据），让Agent “以为”攻击成功，同时全程记录其行为用于后续取证分析。Agent继续运行、业务不中断，而攻击者被引入蜜罐。</p>
+<p><strong>4. </strong><strong>AttackAgent</strong><strong>自动化对抗</strong><strong>——</strong><strong>让防御进化速度追平攻击变异速度</strong><strong>：</strong></p>
+<p>静态的安全策略库一旦部署就会迅速过时，新的提示注入变种、新的越权攻击模式不断涌现。AgentShield设计了AttackAgent模块（规划于P0），利用LLM自动生成对抗样本，通过对比学习（Contrastive Loss）实时更新CAE和GNN模型，将新发现的攻击模式自动转换为OPA Rego规则。这一“以AI对抗AI”的思路，使防御系统具备不依赖于人工专家更新的自进化能力。</p>
+<p><strong>5. </strong><strong>面向中小企业的开源方案</strong><strong>——</strong><strong>安全民主化</strong><strong>：</strong></p>
+<p>AgentShield是开源项目，不对硬件平台有特殊要求，不绑定任何云厂商，不收取许可费用。在Windows主机上通过一条PowerShell命令即可启动全部管理端服务，在Linux VM上通过systemd一键部署agent-runtime。这降低了中小企业使用AI Agent安全管控的门槛，推动“AI安全民主化”。</p>
+</section>
+<section id="sec2"><h2>二、设计思路与方案</h2>
+<h3 id="s21主要设计思路">2.1主要设计思路</h3>
+<p>整体设计思路以切身换位中小企业用户为主，首先根据功能需求分析，得出项目系统所需的功能模块；同时需要贴合企业工作运行环境，设计出合理的物理网络拓扑结构；并且还需要从可行性分析方面，给出总体的可行稳定的高层抽象设计架构；最后基于抽象架构与功能需求，对特定的技术或结构部分进行详细设计。</p>
+<h4 id="s211项目功能需求">2.1.1项目功能需求</h4>
+<p>项目旨在解决中小企业在规模化部署AI Agent时面临的资产失控、行为不可见、逻辑劫持及业务中断等核心痛点。根据需求分析，系统需构建六大功能模块，形成从资产准入到内核防护的完整安全闭环。</p>
+<figure><img src="/assets/agentshield/image4.jpg" alt="报告插图" loading="lazy"><figcaption>图2-1：系统功能模块图</figcaption></figure>
+<h5 id="s2111智能体资产管理模块">2.1.1.1智能体资产管理模块</h5>
+<p>企业环境要求对本身数字资产有绝对的掌控力，防止“影子智能体”带来的合规风险。因此对于Agent的使用与接入需要严格的审控。</p>
+<p><strong>核心</strong><strong>功能需求</strong><strong>：</strong></p>
+<p class="li"><strong>注册合</strong><strong>规</strong><strong>准入</strong>：系统为每个接入企业内网的智能体生成全局唯一标识，强制绑定所属用户与团队，并须经管理员审批后下发接入凭证，杜绝未授权自注册。</p>
+<p class="li"><strong>分级分类管控</strong>：根据Agent的业务属性、风险等级进行分级分类，不同等级对应不同的默认权限与审计强度。</p>
+<p class="li"><strong>生命周期监控</strong>：实时跟踪Agent从注册、运行、休眠到注销的全生命周期状态，异常离线或长期闲置自动触发告警或回收。</p>
+<h5 id="s2112实时感知建模模块">2.1.1.2实时感知建模模块</h5>
+<p>企业业务系统对稳定性要求极高，安全组件不能修改模型源代码或显著增加推理延迟。系统需在不侵入业务逻辑的前提下，实现对Agent行为的全量可见。</p>
+<p><strong>核心</strong><strong>功能需求</strong><strong>：</strong></p>
+<p class="li"><strong>全链路非侵入采集</strong>：在不修改模型代码和业务逻辑的前提下，实时捕获 Agent的输入输出、推理思维链、工具调用参数及上下文快照，对推理延迟增量影响控制在极小范围。</p>
+<p class="li"><strong>CFG</strong><strong>路径建模</strong>[27]：将Agent的历史合规操作序列抽象为控制流图，节点表示关键执行状态，边表示合法转移关系，作为正常行为基线，用于检测非法的“逻辑跳跃”。</p>
+<p class="li"><strong>语义向量建模</strong>：通过高维语义向量对Agent的推理意图进行编码，利用对比学习使良性意图与恶意意图在向量空间中充分分离，用于识别“意图偏移”。</p>
+<h5 id="s2113风险评估决策模块">2.1.1.3风险评估决策模块</h5>
+<p>企业管控需要直观、可量化的安全风险数据，以支撑自动化决策，同时兼顾检测精度与系统性能。</p>
+<p><strong>核心</strong><strong>功能需求</strong><strong>：</strong></p>
+<p class="li"><strong>多维度量化评分</strong>：综合CFG路径异常度、语义偏移程度、上下文敏感度及操作频率突变率，构建动态加权风险评分体系，输出0.00-1.00的可量化风险分数。</p>
+<p class="li"><strong>智能风险分级</strong>：设计两级过滤架构——静态规则引擎快速过滤明显违规（关键词注入、越狱模板），仅将“可疑但未命中”的案例送入动态评分引擎深度研判，保障系统吞吐量。</p>
+<p class="li"><strong>攻击模式自适应识别</strong>：集成自动红队模块，持续生成最新攻击样本并反哺检测模型与规则库，使防御体系具备“攻击→检测→进化→再验证”的自适应演进能力。</p>
+<h5 id="s2114柔性防御执行模块">2.1.1.4柔性防御执行模块</h5>
+<p>这是企业级需求的核心，也是本项目的亮点之一。在发现威胁时，系统需在安全刚性与业务灵活性之间寻得最优平衡。</p>
+<p><strong>核心</strong><strong>功能需求</strong><strong>：</strong></p>
+<p class="li"><strong>四级差异化响应</strong>：根据风险评分将威胁划分为正常、低危、中危、高危四个等级，分别对应放行、记录、柔性疏导、强制熔断四种响应策略。</p>
+<p class="li"><strong>权限疏导脱敏反馈</strong>：对于中危行为（如访问敏感数据），系统不直接报错，而是通过Mock机制返回脱敏数据或模拟凭证，Agent在无感知情况下继续推理，真实资产始终隔离。</p>
+<p class="li"><strong>双模式快照断点续跑</strong>：借鉴COW快照技术，在检测到违规或幻觉引发的异常后，支持将Agent状态毫秒级回滚至上一步合规节点续跑，避免算力浪费，保障业务连续性。</p>
+<h5 id="s2115权限资源管控模块">2.1.1.5权限资源管控模块</h5>
+<p>此功能旨在对于企业级运用环境所重视的权限分发提出合理方案，解决容器本地权限与企业远端权限（IAM）脱节的痛点。</p>
+<p><strong>核心</strong><strong>功能需求</strong><strong>：</strong></p>
+<p class="li"><strong>双域统一</strong><strong>权限映射</strong>：以企业IAM为唯一最高权限天花板，实现容器内安全策略与企业资源权限的实时双向联动，确保容器权限永不突破企业授权范围。</p>
+<p class="li"><strong>ABAC</strong><strong>动态权限管理</strong>[28]：支持基于属性的访问控制，实现“按需申请、即用即收”的JIT授权，任务结束后自动回收高危权限，践行最小权限原则。</p>
+<p class="li"><strong>Token</strong><strong>算力配额</strong><strong>管控</strong>：对Token消耗及API调用频率按用户、团队、Agent 三级粒度实施精细化限额管理，防范拒绝服务攻击与成本失控。</p>
+<h5 id="s2116内核底座安全模块">2.1.1.6内核底座安全模块</h5>
+<p>为应对潜在的RCE逃逸[29]及恶意破坏等高危攻击，系统需提供不可绕过的底层防护，作为应用层防御失效后的终极防线。</p>
+<p><strong>核心</strong><strong>功能需求</strong><strong>：</strong></p>
+<p class="li"><strong>内核级</strong><strong>MAC</strong><strong>强制裁决</strong>：利用LSM/SELinux在内核态对Agent进程实施强制访问控制，确保安全校验无法在用户态被绕过，任何越权操作均被直接拒绝[30]。</p>
+<p class="li"><strong>MAC</strong><strong>文件安全回收站</strong>：针对敏感文件的删除操作执行中间态隔离，文件被拦截后存入受保护回收站，支持管理员审批后物理删除或毫秒级一键召回。</p>
+<p class="li"><strong>COW</strong><strong>任务快照引擎</strong>：在内核层提供基于写时复制的增量快照能力，为上层柔性防御模块的断点续跑功能提供底层支撑，快照创建与回滚均在毫秒级完成。</p>
+<h4 id="s212数据与安全策略流转设计">2.1.2数据与安全策略流转设计</h4>
+<p>本系统的核心价值不仅在于各功能模块的独立能力，更在于它们之间的高效协同。本节从数据流与控制流的双重视角，阐述系统在物理部署架构下的信息流转逻辑，揭示各组件如何有机配合形成完整的安全防护闭环。</p>
+<figure><img src="/assets/agentshield/image5.jpg" alt="报告插图" loading="lazy"><figcaption>图2-3：数据与安全策略双流闭环图</figcaption></figure>
+<h5 id="s2121北向数据流从终端采集到集中审计的上行通道">2.1.2.1 北向数据流：从终端采集到集中审计的上行通道</h5>
+<p>北向数据流承载Agent行为信息的采集、聚合与持久化，是系统实现全量可见与事后溯源的基础。</p>
+<p><strong>流程详述：</strong></p>
+<p>① <strong>源头采集</strong>：各客户端主机群内，双重探针体系并行运作。应用层探针捕获Agent的推理思维链、工具调用参数及输出载荷；eBPF内核探针同步捕获由应用动作触发的系统调用序列。所有采集数据均注入全局唯一的Trace ID，实现语义与物理行为的精确绑定。</p>
+<p>② <strong>本地预处理</strong>：客户端主机上的本地管控节点对原始采集数据进行初步的结构化处理，将非结构化的思维链文本与结构化的系统调用事件封装为标准化 JSON 消息，并附带宽带时间戳、节点标识与安全上下文标签。</p>
+<p>③<strong> </strong><strong>实时上报</strong>：封装后的行为数据分两路传输：一路通过Kafka消息队列实时推送至监控端主机的风险评分引擎，支撑在线风险判定；另一路通过内网高带宽链路批量写入数据库集群，供离线分析和审计查询。</p>
+<p>④ <strong>集中存储</strong>：MySQL存储Agent资产元数据与全局安全策略；Redis缓存高频实时行为轨迹，支持秒级Trace ID溯源；FAISS向量库存储用于意图偏移检测的高维语义向量基线，支持毫秒级相似度匹配。</p>
+<p>⑤<strong> </strong><strong>可视化消费</strong>：监控端主机的安全管理平台从数据库与向量库中拉取数据，构建全局态势感知大屏和全链路Trace图谱，供管理员实时监控与事后审计。</p>
+<h5 id="s2122南向控制流从集中决策到终端执行的策略下行">2.1.2.2 南向控制流：从集中决策到终端执行的策略下行通道</h5>
+<p>南向控制流承载安全策略的生成、分发与强制执行，是系统实现动态防御与弹性治理的关键。</p>
+<p><strong>流程详述：</strong></p>
+<p>① <strong>策略生成</strong>：监控端主机的安全管理中心根据多源输入——红队测试结果、风险评分引擎的告警趋势、管理员手动配置——动态生成或更新安全策略，包括OPA Rego规则、SELinux上下文映射表、文件安全标签库及eBPF过滤规则。</p>
+<p>② <strong>策略分发</strong>：更新后的策略经安全管理中心统一签发，通过内网安全信道以“家庭组”为粒度下发至各客户端主机群的内部管控节点。下发过程采用增量推送机制，仅传输变更部分，确保生效延迟控制在2秒以内。</p>
+<p>③<strong> </strong><strong>策略执行</strong>：各客户端主机接收策略后，将其转化为具体的安全配置——网关层更新OPA规则引擎，容器层调整Capabilities与seccomp配置，内核层更新SELinux策略与eBPF探针挂载点。各层执行结果向上确认，保证策略的一致性和可追溯性。</p>
+<p>④<strong> </strong><strong>强制裁决</strong>：内核底座层作为策略执行的最终保障，一旦检测到违反MAC 策略的越权操作，直接在内核态拒绝并生成审计事件，不依赖上层组件响应。任何上层策略的变更均无法绕过内核安全引擎的强制执行。</p>
+<p>⑤<strong> </strong><strong>效果反馈</strong>：策略生效后，双重探针持续监测Agent行为变化，将策略执行效果（如阻断数量、疏导次数、误报情况）回流至安全管理中心，形成“策略下发→执行验证→效果评估→策略优化”的持续改进闭环。</p>
+<p><strong>2.1.</strong><strong>2</strong><strong>.3</strong><strong>闭环协同：一次异常行为的全流转示例</strong></p>
+<p>以一次典型的敏感数据访问行为为例，展示双流如何协同运作：</p>
+<p>① Agent在执行任务时调用 read_file(“/data/customers.db”)；</p>
+<p>② 应用层探针捕获语义上下文并上报，eBPF探针捕获open系统调用并关联同一Trace ID；</p>
+<p>③ 监控端风险评分引擎综合 CFG 路径异常度与语义偏移程度，判定为“中危”；</p>
+<p>④ 安全管理中心通过南向控制流向客户端主机下发“权限疏导”指令；</p>
+<p>⑤ 客户端管控模块执行疏导策略，返回脱敏数据给Agent，Agent无感知继续推理；</p>
+<p>⑥ 同时，内核底座层更新该Agent进程的SELinux上下文，禁止其进一步访问敏感文件；</p>
+<p>⑦ 全链路数据经北向数据流写入数据库与向量库，可视化界面同步更新告警与Trace图谱。</p>
+<h4 id="s213客户端主机双重探针与安全底座部署">2.1.3客户端主机：双重探针与安全底座部署</h4>
+<p>为了应对企业内复杂的业务部门或个人环境，系统引入了“家庭组”抽象层进行逻辑划分。</p>
+<p>①<strong>家庭组抽象层：</strong>作为逻辑管理边界，将具有相同安全背景或业务属性的“客户端主机”进行归类。每个家庭组关联一组统一的安全策略模板，包括SELinux 策略集、OPA规则集、网络出口白名单及配额上限。家庭组之间默认禁止横向通信，仅在管理员显式授权下开放受控通道。当新主机加入家庭组时，自动继承组内所有安全策略，实现权限的批量化管理与快速部署。</p>
+<p>②<strong>客户端主机群</strong>：物理承载方面，每个主机群由多个独立的计算节点组成，物理上部署有容器执行集群。每个计算节点运行独立的Agent容器实例，容器之间通过Kubernetes NetworkPolicy实现微隔离。安全防御方面，各主机底层均部署有内核安全底座，提供SELinux强制访问控制与COW快照服务。内核安全底座与容器内的双重探针协同运作：探针负责感知，内核负责裁决。该设计确保即便单个Agent容器被完全攻破，攻击者也受限于该容器的SELinux上下文约束，无法突破至宿主机或其他计算节点，风险无法跨主机扩散。 </p>
+<h4 id="s214监控端主机集中管控与审计中心">2.1.4监控端主机：集中管控与审计中心</h4>
+<p>监控端主机作为整个网络拓扑的核心，承担着企业管理运维与数据审计的双重角色。</p>
+<p>①<strong>拓扑地位</strong>：上接外部通信信道，通过通信网关节点接收来自PC端、移动端及第三方Webhook的指令与请求；下接内部所有执行单元与存储单元，是南北向数据流的总调度枢纽。监控端主机建议采用主备双机热备部署，防止单点故障导致整个安全管理平面失效。 </p>
+<p>②<strong>决策与审计功能：</strong>集成安全管理中心，汇总来自各客户端主机的实时行为 Trace轨迹以及内核级安全事件。安全管理中心内置多维度风险评分引擎，综合 CFG路径异常度、语义偏移度与上下文敏感度进行量化评分；同时，基于150维语义向量基线与OPA静态策略执行两级过滤——静态规则快速拦截已知攻击模式，动态评分引擎深度研判疑似异常。所有决策结果与原始数据一并写入审计日志，支持管理员通过可视化界面基于Trace ID进行全链路回溯与攻击路径复盘。 </p>
+<p>③<strong>策略下发</strong><strong>功能</strong><strong>：</strong>当安全管理中心生成新的安全策略（如红队测试发现的新型注入攻击规则、管理员手动调整的权限映射表、内核MAC标签更新指令）时，通过安全管理接口，以“家庭组”为粒度将更新策略同步至下属的主机群。下发过程采用增量推送与原子性更新机制，确保各节点策略版本一致，避免因部分节点未更新造成的安全短板。</p>
+<h4 id="s215数据持久化与模型训练支撑">2.1.5数据持久化与模型训练支撑</h4>
+<p>数据库作为全系统的持久化层，为系统的各个服务提供关键的数据持久化相关支撑。</p>
+<p>①<strong>拓扑连接：</strong>数据库集群通过内网高带宽低延迟链路与监控端主机直连，保障风险评分引擎的高频查询需求；同时为各客户端主机提供策略查询服务，支撑本地管控节点的实时决策。模型训练机与数据库集群、监控端主机形成三角闭环：从数据库提取训练样本，训练完成后将模型权重推送至监控端主机部署。</p>
+<p>②<strong>存储内容与职能分工</strong><strong>：</strong></p>
+<p class="li"><strong>MySQL</strong>：存储智能体资产元数据（Agent ID、所属用户、注册时间、状态）、用户IAM映射关系（角色-权限-资源绑定）及全局安全策略库（OPA 规则版本历史、SELinux 策略模板）。采用主从复制架构保障数据可靠性。</p>
+<p class="li"><strong>Redis</strong>：缓存高频流动的实时行为轨迹（以Trace ID为键，存储最近N条行为序列），支持秒级行为溯源与风险评分引擎的快速特征提取。同时用作分布式锁与策略版本号发布/订阅，协调多节点间的策略一致性。</p>
+<p class="li"><strong>FAISS</strong><strong>向量库：</strong>存储用于意图对齐检测的高维语义向量基线，包括良性意图簇中心向量与已知恶意攻击特征向量。支持毫秒级近似最近邻检索，供网关层语义分析引擎在请求链路中实时查询，判定当前Prompt或思维链的意图是否发生偏移。</p>
+<p>③<strong>模型训练支撑：</strong>模型训练机是系统保持自适应防御能力的关键，通常以离线或后台服务形式运行。其工作流程为：从AttackAgent自动红队模块中提取最新攻击样本与标注的行为数据；基于对比损失函数对150维语义编码器进行增量微调，或基于新增攻击图数据对GNN异常检测模型进行更新训练；训练收敛后，最新模型权重与特征向量库同步推送至监控端主机，监控端以家庭组抽象集群方式分发至各客户端对应的数据处理执行单元，实现全网协同防御与模型版本统一。</p>
+<h3 id="s22系统架构">2.2系统架构</h3>
+<h4 id="s221整体架构">2.2.1整体架构</h4>
+<figure><img src="/assets/agentshield/image6.jpg" alt="报告插图" loading="lazy"><figcaption>图2-2：整体架构</figcaption></figure>
+<p>本系统的整体架构遵循“分层解耦、内核兜底”的设计原则，由<strong>表现层、服务传输层、网关治理层、容器执行层、容错中枢层、内核</strong><strong>底座层</strong>六大层次组成。<strong>表现层</strong>由面向个人用户的通信交互端与面向管理员的安全管理平台组成，负责实现多角色交互，个人用户端处理指令收发与UI检验，管理平台则提供态势感知、LLM实时建议及同意安全策略更新接口；<strong>服务传输层</strong>在表现层与后续逻辑层之间扮演着中枢路由的作用，包含Webhook、BOT消息服务及认证接口，负责将前端请求转化为系统可识别的消息流；<strong>网关治理层</strong>作为业务逻辑的前置校验中枢，通过流量调度与语义分析实现对异常行为的前置识别，防止机密数据上网、避免Agent遭受攻击，包含“企业-本地”权限映射模块、访问控制系统和输入输出过滤组件；<strong>容器执行层</strong>提供了智能体运行的隔离环境，通过容器化技术与运行时探针（Runtime Probe）实现行为全链路采集，并与底座层及管理平台实时交互；<strong>容错中枢层</strong>作为独立的快照与错误处理模块，通过与执行层交互实现行为阻断后的状态回滚，并向表现层报告安全事件以供审计；<strong>内核底座层</strong>是整体架构的最低层也是最核心的组件，由内核级裁决引擎、快照引擎与存储引擎组成，为上层所有模块提供不可绕过的底层防线及审计数据持久化服务。</p>
+<h4 id="s222各层次的作用">2.2.2各层次的作用</h4>
+<p><strong>2.</strong><strong>2</strong><strong>.2.1</strong><strong>表现层</strong></p>
+<p>表现层负责与外部主体进行交互，实现用户指令的输入与系统状态的反馈。在本系统中，表现层根据用户身份的不同细分为两个维度：</p>
+<p><strong>个人用户交互端</strong>：面向终端用户，依托移动端或PC端通信应用实现。主要职责包括UI校验、接收自然语言指令及展示智能体执行结果，是系统获取原始请求的触达点。</p>
+<p><strong>安全管理平台</strong>：面向管理员的决策中枢，依托Web端应用实现。该端集成了安全态势总览、LLM实时安全建议、统一安全策略更新及自动红队演练等核心组件。它通过接收来自底层的安全事件报告，为管理员提供风险研判的可视化窗口，并将生成的安全策略向下透传至各管控模块。</p>
+<p><strong>2.</strong><strong>2</strong><strong>.2.2</strong><strong>服务传输层</strong></p>
+<p>服务传输层在表现层与后续业务逻辑层之间扮演着中枢路由的角色。该层包含了Webhook接口、BOT消息传输服务及身份认证模块，负责将来自前端的异构请求转化为系统内部可识别的标准消息流。服务传输层通过对接入渠道的安全校验与消息封装，确保了数据传输的可靠性与合法性，起到了承上启下的转换作用。</p>
+<h5 id="s2223网关治理层">2.2.2.3 网关治理层</h5>
+<p>网关治理层作为业务逻辑的前置校验中枢，负责监管Agent的网络行为边界。该层定义了Agent准入的逻辑规则，接收来自传输层的请求数据，逻辑判断后向容器执行层提交，是拦截外部攻击的第一道逻辑屏障，也是缩小Agent攻击面的重要层级。</p>
+<p>网关治理层具有以下职责：</p>
+<p class="li">负责实现Agent的网络出站流量监控与数据泄露防护；</p>
+<p class="li">负责执行输入输出的合规性过滤，拦截恶意指令注入；</p>
+<p class="li">负责管理“企业-本地”权限映射，确保Agent访问权限受控。</p>
+<p>网关治理层组件封装了前置安全研判算法，在本系统中，可划分为以下组件：</p>
+<p class="li"><strong>输入输出过滤组件：</strong>对智能体交互的Prompt及回复内容进行深度语义扫描，过滤敏感信息。</p>
+<p>· <strong>访问控制系统：</strong>基于权限映射模块，动态监管Agent对外部资源及敏感接口的访问权限。</p>
+<p><strong>2.</strong><strong>2</strong><strong>.2.4</strong><strong>容器执行层</strong></p>
+<p>容器执行层提供了智能体运行的业务环境，是处理任务逻辑与感知行为的核心层。该层与网关治理层及内核底座层交互，定义了Agent的运行生命周期，起着数据采集与任务执行的核心作用。</p>
+<p>容器执行层具有以下职责：</p>
+<p class="li">负责为Agent提供隔离的容器运行环境；</p>
+<p class="li">负责对Agent执行流进行非侵入式的行为数据采集；</p>
+<p class="li">负责监控Agent运行时的资源占用（如token消耗）与任务健康状态。</p>
+<p>容器执行层在本系统中，可划分为以下模块/组件：</p>
+<p class="li"><strong>隔离容器实例：</strong>基于OpenClaw等框架，为每个智能体分配独立的隔离计算空间。</p>
+<p>· <strong>运行时探针（</strong><strong>Runtime Probe</strong><strong>）</strong>：嵌入容器内部，负责实时捕获推理思维（Thought）及工具调用（Skill）等全维度数据。</p>
+<p><strong>2.</strong><strong>2</strong><strong>.2.5</strong><strong>容错中枢层</strong></p>
+<p>容错中枢层是系统实现柔性防御与业务连续性的独立逻辑模块。该层定义了错误处置工作流，接收来自执行层的异常信号，逻辑研判后向底座层请求快照调用，起着错误处理与状态恢复的重要作用。</p>
+<p>容错中枢层具有以下职责：</p>
+<p class="li">负责通过语义意图分析识别Agent的异常请求行为；</p>
+<p class="li">负责根据风险评分执行差异化的阻断或熔断动作；</p>
+<p class="li">负责在Agent执行违规时精准定位异常步骤并执行回滚；</p>
+<p class="li">负责配置柔性的防御策略，如权限疏导与脱敏数据响应；</p>
+<p class="li">负责将阻断事件与恢复结果反馈给表现层进行审计。</p>
+<p>容错中枢层组件封装了容错算法与快速响应机制，在本系统中，可划分为以下组件：</p>
+<p class="li"><strong>快速回滚模块</strong>：利用快照技术，在Agent出现幻觉或错误时快速恢复至上一步合规状态。</p>
+<p>· <strong>柔性防御组件</strong>：包含权限疏导与熔断器，在保障安全的同时通过模拟响应维持推理链的连续性。</p>
+<p><strong>2.</strong><strong>2</strong><strong>.2.6</strong><strong>内核底座层</strong></p>
+<p>内核底座层是整体架构的最底层，它负责为上层所有模块提供不可绕过的强制访问控制。此外，内核底座层还承担着审计数据持久化服务的职责，确保所有行为日志、标签信息及快照数据在内核级得到安全存储与保护。该层主要由三大引擎组成：SELinux强制裁决引擎、MAC文件安全回收站引擎和COW任务快照引擎。</p>
+<p><strong>SELinux</strong><strong>强制裁决引擎</strong>完成对Agent进程及关键系统资源的内核级访问控制与行为审计，重点在于建立不可绕过的二元安全上下文标签体系、原子级权限强制核验、资源命名空间逻辑隔离等等，通过内核LSM、IMA以及EVM度量机制而实现。</p>
+<p><strong>MAC</strong><strong>文件安全回收站引擎</strong>完成对Agent敏感文件操作的中间态隔离与极速召回，重点在于删除指令的异步拦截、文件机密性等级动态提升、管理员审批流联动等。通过在逻辑上隔离Agent与敏感文件，有效解决因提示词注入或模型幻觉导致的企业核心数据误删风险。</p>
+<p><strong>COW</strong><strong>任务快照引擎</strong>完成对Agent执行环境的状态实时备份与断点续跑支持，重点在于轻量化增量快照生成、推理链上下文环境保存、任务状态一致性维护等等，通过借鉴Copy-On-Write（写时复制）核心技术思想而实现。</p>
+<h4 id="s223系统架构物理部署">2.2.3系统架构物理部署</h4>
+<figure><img src="/assets/agentshield/image7.jpg" alt="报告插图" loading="lazy"><figcaption>图2-3：系统架构物理部署</figcaption></figure>
+<p><strong>各部分的作用：</strong></p>
+<p class="li"><strong>Communication &amp; Gateway Node</strong><strong>（通信网关节点）</strong></p>
+<p>通过Webhook技术对接微信等用户认证的安全通信渠道（PC、手机），实现指令的下发与反馈。该节点集成了统一网关与网络行为管理模块，重点在于执行负载均衡、输入过滤、输出管控以及“企业内部资源权限&lt;——&gt;容器本地权限”的动态映射映射，确保进入核心执行区的每一条指令都经过合规性初筛。</p>
+<p class="li"><strong>Container Execution Cluster</strong><strong>（容器执行集群）</strong></p>
+<p>容器执行集群是智能体运行的物理载体，由多个独立的容器实例（A、B、C）组成。每个实例内部部署有OpenClaw智能体框架及多个自主Agent。其核心在于内置的运行时探针（Runtime Probe），能够实时采集Agent的底层执行流数据。集群通过容器化技术实现物理隔离，确保不同Agent任务互不干扰，并根据网关指令执行具体的业务逻辑。</p>
+<p class="li"><strong>Local Access Control Node</strong><strong>（内部管控节点）</strong></p>
+<p>该节点作为容器内部的“安全大脑”，包含本地访问控制权限检查与统一管控平台。通过对CFG执行流的完整性校验及本地Workspace的资源权限制约，实现对Agent行为的实时监测。管控平台负责身份认证、安全基线构建及规则集维护，并将采集的数据上传至远端管理平台，起到承上启下的安全路由作用。</p>
+<p class="li"><strong>AgentShield</strong><strong> Management Center</strong><strong>（</strong><strong>AgentShield</strong><strong> </strong><strong>安全管理中心）</strong></p>
+<p>该中心是整个系统架构的决策与审计核心，功能是对全量Agent的安全态势进行总览、为管理员提供统一安全策略更新的接口服务。通过集成LLM驱动的实时安全建议模块、未注册Agent流量检测模块以及自动红队演练模块，实现对风险事件的深度研判。管理中心根据本地管控节点上传的数据，动态调整并扩充整体安全策略。</p>
+<p class="li"><strong>Error Handling &amp; Recovery Node</strong><strong>（错误处理与容错节点）</strong></p>
+<p>该节点是实现系统“柔性防护”的关键单元，针对不同风险等级提供差异化处置方案。功能包括对幻觉行为执行快速回滚（利用快照恢复已完成步骤）、对中危行为执行权限疏导（柔性防御），以及对高危行为执行行为熔断。它直接与容器管控平台联动，确保在触发安全阻断后能迅速执行错误处理逻辑。</p>
+<p class="li"><strong>Kernel Security Core</strong><strong>（内核安全底座）</strong></p>
+<p>内核安全底座是系统物理部署的最底层支撑，由SELinux引擎、MAC回收站和COW快照引擎组成。它作为不可绕过的安全防线，为上层容器及管理节点提供底层的裁决支持与快照存储服务，确保所有安全策略在内核级得到强制执行。</p>
+<h3 id="s23技术路线">2.3技术路线</h3>
+<h4 id="s231系统技术路线图">2.3.1系统技术路线图</h4>
+<figure><img src="/assets/agentshield/image8.jpg" alt="报告插图" loading="lazy"><figcaption>图2-4：AgentShield系统技术路线图</figcaption></figure>
+<p>AgentShield的技术路线围绕四条控制链组织，以数据流视角展示从外部请求到安全处置的完整闭环。图 2-2 概括了各链的核心组件与交互关系。</p>
+<p><strong>链</strong><strong>①</strong><strong>请求链</strong>：外部回调接口→网关（HMAC认证+速率限制）→请求转发器→管理服务→SQLite。该链是Agent与外部系统的交互入口，网关层执行第一道身份验证和流量整形，经请求转发器将合法请求路由至管理服务进行业务处理与持久化。</p>
+<p><strong>链</strong><strong>②</strong><strong>验证链</strong>：应用层（Python探针拦截大模型调用→Span数据→ClickHouse）与内核层（eBPF 4个跟踪点→Perf环形缓冲区→agent-runtime→管理服务）双通道并行采集。两者通过Trace ID+agent_id+时间窗口关联，为“言行一致性校验”提供数据基础。</p>
+<p><strong>链</strong><strong>③</strong><strong>监管链</strong>：审计事件→风险引擎（规则+指数平滑+机器学习+图神经网络四层评分）→策略决策引擎（13类规则）→风险告警生成→WebSocket推送/SQLite持久化。机器学习流水线异步提供模型推理，补充规则引擎对未知攻击的检测盲区。</p>
+<p><strong>链</strong><strong>④</strong><strong>处置链</strong>：告警→错误处理器（四级调度）→第一级聚合/第二级写时复制回滚+热注入/第三级降级/第四级熔断。根据告警严重等级自动选择处置策略，实现柔性防御。</p>
+<h4 id="s232关键技术一基于双重探针的言行一致性校验技术">2.3.2关键技术一：基于双重探针的言行一致性校验技术</h4>
+<p>传统安全监控方案通常只部署单一层次的行为采集——要么在应用层记录 API调用日志，要么在系统层捕获进程行为。单一层次的数据存在根本性缺陷：应用层日志依赖Agent框架的主动上报，可能被恶意篡改或选择性跳过；系统层数据缺乏语义信息，难以判断操作是否偏离任务意图。AgentShield构建了“应用层+内核层”双重探针体系，通过Trace ID将语义意图与物理行为精确绑定，实现对Agent的言行一致性校验。</p>
+<p><strong>2.3.2.1</strong><strong>应用层探针</strong><strong>-</strong><strong>基于</strong><strong>OpenTelemetry</strong><strong>的自动插桩</strong><strong>：</strong></p>
+<p>应用层探针利用Python装饰器与上下文管理器机制，在Agent框架发起 LLM推理或工具调用的原子节点进行透明拦截。核心实现包括三个部分：</p>
+<p><strong>初始化与自动包装</strong>：init_tracer()函数创建Tracer Provider并绑定agent_id，注册异步批量Span Processor。wrap_openai()函数通过反射遍历 OpenAI 客户端方法列表，为 chat.completions.create等API动态添加装饰器。此后该客户端的所有 LLM调用自动生成Span，开发者无需任何手动埋点。自定义函数可通过@trace_llm_call装饰器显式标记。</p>
+<p><strong>Span</strong><strong>数据结构</strong>：每个Span按GenAI Semantic Conventions 规范序列化，核心字段包括trace_id（UUIDv7）、span_id、操作名（如openai.chat.completions.create）、微秒级时间戳及attributes元数据（模型名、Token用量、工具名及参数）。</p>
+<p><strong>异步上报机制</strong>：Span数据通过独立后台线程批量写入ClickHouse（默认128 条或5秒间隔），对Agent主推理流程的额外延迟控制在2.5%以内。</p>
+<p><strong>2.3.2.2</strong><strong>内核层探针</strong><strong>-</strong><strong>基于</strong><strong>eBPF</strong><strong>的系统调用监测</strong><strong>：</strong></p>
+<p>内核层探针利用eBPF技术在4个内核tracepoint上挂载监控程序，实时捕获 Agent进程的系统调用行为[31-33]。选择Rust+Aya框架开发，利用Rust的所有权系统在编译期消除内存安全问题。</p>
+<p><strong>挂载点选择</strong>：sys_enter_openat覆盖所有文件操作，sys_enter_execve检测未授权进程执行，sys_enter_connect监控网络连接，sys_enter_bind检测端口监听行为。四个挂载点共同覆盖了文件、进程、网络三大攻击面。</p>
+<p><strong>ProbeEvent</strong><strong>数据结构</strong>：定义为 #[repr(C)]结构体，包含pid、tid、uid、进程名、系统调用名、文件路径/地址、首个参数、返回值和纳秒时间戳9个字段，实现内核态到用户态的零拷贝传递。数据经“BPF Ring Buffer→EventBuffer→probe_event_conv→批量上传至management-server”，端到端延迟控制在100ms以内。</p>
+<p><strong>2.3.2.3</strong><strong>双通道关联与言行一致性</strong><strong>校验</strong></p>
+<figure><img src="/assets/agentshield/image9.jpg" alt="报告插图" loading="lazy"><figcaption>图2-5：双通道探针与言行一致性校验流程图</figcaption></figure>
+<p>应用层Span与内核ProbeEvent通过Trace ID+agent_id+时间窗口（±500ms）三重关联实现精确绑定。应用层探针在生成Span时将Trace ID写入内核ftrace缓冲区，eBPF探针从同一缓冲区读取并注入ProbeEvent。</p>
+<p>关联后的数据送入一致性校验规则引擎，执行三类核心校验：文件访问一致性（Span声明路径与实际eBPF捕获路径比对）、网络访问一致性（声明域名与实际IP比对）、进程执行一致性（是否存在Span未覆盖的execve调用）。当检测到不一致时——例如Agent上报“读取配置文件/workspace/config.yaml”，而 eBPF捕获实际路径为/etc/passwd——触发“言行不一致”高危告警。</p>
+<p>在包含500个正常操作和50个恶意操作的混合测试集中，言行一致性校验的检出率为96%（48/50），误报率为1.2%（6/500）。</p>
+<h4 id="s233关键技术二基于COW快照的热注入回滚机制">2.3.3关键技术二：基于COW快照的热注入回滚机制</h4>
+<p>传统安全系统在检测到异常行为后通常直接终止Agent进程，导致已完成的任务进度丢失、推理上下文清空。AgentShield借鉴操作系统内存管理的COW思想，设计了一种无需重启Agent的热注入回滚机制，将安全响应从“刚性阻断”升级为“弹性治理”。</p>
+<figure><img src="/assets/agentshield/image10.jpg" alt="报告插图" loading="lazy"><figcaption>图2-6：COW快照与热注入回滚时序图</figcaption></figure>
+<h5 id="s2331增量快照生成">2.3.3.1 增量快照生成</h5>
+<p>在Agent每次推理-行动循环完成后，系统自动创建增量快照，仅保存自上一快照以来发生变更的Memory和Context Diff。每个快照包含5个组件：</p>
+<p class="tcap">表2-1：快照组件功能表</p>
+<div class="table-wrap"><table><tr><td>组件</td><td>文件名</td><td>功能</td></tr><tr><td>消息历史</td><td>journal.msgpack</td><td>Agent全量消息序列化</td></tr><tr><td>文件清单</td><td>file_mainfest.json</td><td>工作区文件BLAKE3哈希清单，用于快速检测变更</td></tr><tr><td>原始副本</td><td>clean_copies/</td><td>被修改文件的原始完整副本</td></tr><tr><td>会话状态</td><td>hermes_session_backup/</td><td>Hermes框架会话文件</td></tr><tr><td>行为指令</td><td>agents_md_backup.md</td><td>AGENTS.md副本</td></tr></table></div>
+<p>对于短任务（总步数&lt;5）仅在⌊√n⌋步拍摄一次快照；对于长任务（≥5步）从⌊√n⌋起按间隔拍摄。该策略在快照精度与存储开销之间取得平衡——过早的快照价值低，而过密的快照消耗不必要的存储资源。单次增量快照体积200–800KB，创建时间小于1.5ms。</p>
+<h5 id="s2332热注入回滚流程">2.3.3.2 热注入回滚流程</h5>
+<p>当风险评分触发L2回滚策略时，执行五步热注入流程：加载目标checkpoint 的journal与manifest→文件系统回滚（修改/删除文件从clean_copies恢复，新增文件删除，未变更跳过）→恢复Hermes会话文件→向AGENTS.md末尾注入 remediation block→Hermes下一步自动读取并获取修复指令。</p>
+<p>热注入而非重启的关键在于利用Hermes框架“每步执行前读取AGENTS.md”的特性。传统方案重启Agent会清空in-context learning上下文，而热注入将修复指令直接嵌入配置文件，Agent在下一步自动读取并调整行为，全程无需中断推理链。</p>
+<h5 id="s2333循环保护">2.3.3.3 循环保护</h5>
+<p>设置最大回滚次数为3次，每次回滚后风险评分基线自动上调10分，两次回滚最短间隔30秒。超过阈值后处置策略升级为L3降级并要求人工介入，防止无限回滚消耗系统资源。</p>
+<h4 id="s234关键技术三基于GNN的执行流完整性异常检测">2.3.4关键技术三：基于GNN的执行流完整性异常检测技术</h4>
+<p>基于规则和传统ML的检测方案将Agent的每个操作视为独立样本进行分析，无法捕获多步操作之间的路径依赖关系。“读取文件”和“删除文件”各自合法，但两者的快速连续出现则高度可疑。AgentShield引入图神经网络[34, 35]，将Agent的执行轨迹建模为控制流图，从图结构层面检测异常执行路径，实现了从关键词匹配到语义空间行为检测的方法提升。</p>
+<figure><img src="/assets/agentshield/image11.jpg" alt="报告插图" loading="lazy"><figcaption>图2-7：GNN异常检测流水线图</figcaption></figure>
+<h5 id="s2341控制流图构建">2.3.4.1 控制流图构建</h5>
+<p>使用DGL（Deep Graph Library）将Agent的执行轨迹转化为控制流图。图的节点定义为Agent的“动作-资源”对，节点特征15维语义嵌入向量、操作类型 one-hot编码（维度6）和执行耗时的拼接，共计154维。有向边表示操作间的时序转移，边权重为转移频次的对数归一化值。正常执行流标注为良性图，包含攻击步骤的执行流标注为恶意图。</p>
+<h5 id="s2342模型构建与训练">2.3.4.2 模型构建与训练</h5>
+<p>编码器采用图注意力编码器，配置为3层图注意力层、每层4个注意力头、隐藏维度128，输出150维图级别嵌入向量。多头注意力机制使模型从不同语义角度聚合邻居信息，捕获复杂的操作依赖关系。异常检测器采用Deep SVDD，在150维嵌入空间中学习正常行为的最小超球体边界。训练目标为最小化超球体体积，同时引入对比辅助损失使同类嵌入在球面聚合、异类推开。</p>
+<h4 id="s235关键技术四攻防协同演化的自动红队闭环路径">2.3.5关键技术四：攻防协同演化的自动红队闭环路径</h4>
+<p>静态防御策略难以应对快速演进的攻击手法。传统安全防护依赖“研究员发现→CVE发布→厂商补丁→用户部署”的周期，通常需要数周。AgentShield内置AttackAgent自动红队模块，以攻击者视角持续对系统进行对抗测试，将“新攻击发现→防御策略更新”的周期压缩至小时级别。</p>
+<figure><img src="/assets/agentshield/image12.jpg" alt="报告插图" loading="lazy"><figcaption>图2-8：攻防协同演化闭环图</figcaption></figure>
+<h5 id="s2351攻击样本生成">2.3.5.1 攻击样本生成</h5>
+<p>AttackAgent基于LLM自动生成四类攻击向量[36]：Prompt Injection（指令覆盖、上下文污染、分隔符注入）、越狱指令（角色扮演、编码绕过、隐喻表达）[37]、工具调用劫持（修改返回值、注入虚假响应）、目标劫持（逐步偏移任务目标）。每类攻击按50个变种规模批量生成，确保覆盖的广泛性。</p>
+<h5 id="s2352对抗测试与策略反哺">2.3.5.2 对抗测试与策略反哺</h5>
+<p>攻击样本以与被测Agent相同的接口规范发送，双重探针与网关层记录完整行为轨迹。系统自动对比预期恶意行为与实际拦截结果，识别检测盲区——即成功绕过当前防御的攻击模式。失败案例通过对比学习管道提取区分性特征，生成新的负样本并抽象为OPA Rego规则模板，经管理员审核后自动合入策略库。</p>
+</section>
+<section id="sec3"><h2>三、方案实现</h2>
+<h3 id="s31方案总体技术架构">3.1方案总体技术架构</h3>
+<h4 id="s311总体架构框图">3.1.1总体架构框图</h4>
+<figure><img src="/assets/agentshield/image13.jpg" alt="报告插图" loading="lazy"></figure>
+<figure><img src="/assets/agentshield/image14.jpg" alt="报告插图" loading="lazy"></figure>
+<figure><img src="/assets/agentshield/image15.jpg" alt="报告插图" loading="lazy"></figure>
+<figure><img src="/assets/agentshield/image16.jpg" alt="报告插图" loading="lazy"><figcaption>图3-1：方案总体架构框图</figcaption></figure>
+<p>第一层为外部接入层，负责接收来自被管理Agent的LLM调用Span数据（通过SDK插桩上报）和第三方Webhook回调（经Envoy TLS终止和Gateway认证限流后中继）。</p>
+<p>第二层为管理平面，以management-server（Go）为核心，集成OPA策略引擎、ML Pipeline异常检测服务、ClickHouse列式存储、Redis缓存和React SPA前端仪表盘等辅助服务，构成完整的治理决策中心。</p>
+<p>第三层为数据平面，部署于每台被管理Agent所在的Linux VM上，由agent-runtime（Rust）守护进程负责端侧事件采集、缓冲、上传，并通过eBPF内核探针实现零侵入的系统调用级行为捕获。</p>
+<p>第四层为基础存储设施，ClickHouse承载高吞吐的Span列式写入，Redis提供低延迟的响应缓存，Neo4j（可选）支持CFG控制流图的图分析场景。四层之间以HTTP REST为主要通信方式，管理平面与数据平面跨主机通过Tailscale WireGuard Mesh VPN（模拟局域网模式）安全互联。</p>
+<h4 id="s312闭环控制链">3.1.2闭环控制链</h4>
+<p>整体架构围绕四条控制链组织，实现从请求接入到风险处置的完整闭环。</p>
+<h5 id="s3121请求链RequestChain外部接入与">3.1.2.1请求链（Request Chain）——外部接入与身份验证</h5>
+<figure><img src="/assets/agentshield/image17.jpg" alt="报告插图" loading="lazy"><figcaption>图3-2：请求链</figcaption></figure>
+<p>Gateway是请求链的核心节点（gateway/cmd/gateway/main.go），实现单一路由POST/webhook/{provider}。请求需携带X-Signature-25头进行HMAC-SHA256 签名验证，并通过X-Family-Group-ID头进行令牌桶限流（默认100 req/s，突发 200）。验证通过后将载荷中继至管理服务器审计事件端点。</p>
+<h5 id="s3122验证链VerificationChain">3.1.2.2验证链（Verification Chain）——内核级行为收集</h5>
+<figure><img src="/assets/agentshield/image18.jpg" alt="报告插图" loading="lazy"><figcaption>图3-3：验证链</figcaption></figure>
+<p>eBPF探针挂载于Linux内核syscall tracepoints之上，以零侵入方式采集Agent的文件操作、进程执行、网络连接和Socket创建行为。agent-runtime作为端侧守护进程，负责事件缓冲、格式转换和批量上传，上传失败时自动重新入队。</p>
+<h5 id="s3123监控链SupervisionChain风">3.1.2.3监控链（Supervision Chain）——风险评估与策略执行</h5>
+<figure><img src="/assets/agentshield/image19.jpg" alt="报告插图" loading="lazy"><figcaption>图3-4：监控链</figcaption></figure>
+<p>风险引擎（‘management-server/internal/risk/engine.go’）综合三条内置规则评分——敏感路径访问+0.5、写操作+0.2、网络访问+0.3——并通过指数移动平均（α=0.3）平滑，可选地引入 ML Pipeline 异常检测结果进行混合评分[38]。OPA策略评估通过HTTP远程调用执行Rego策略包，覆盖授权、审计和审批三个决策维度。评估结果通过WebSocket向前端实时推送。</p>
+<h5 id="s3124处置链DispositionChain分">3.1.2.4处置链（Disposition Chain）——分级事件响应</h5>
+<figure><img src="/assets/agentshield/image20.jpg" alt="报告插图" loading="lazy"><figcaption>图3-5：处置链</figcaption></figure>
+<p>error-handler（‘error-handler/cmd/worker/main.go’）作为独立Go worker运行，持续轮询开放告警并根据严重度执行分级处置动作，通过‘PUT /api/v1/agents/{id}/status’向管理服务器下达状态变更指令。</p>
+<p>综上，四条控制链形成了"外部请求接入→内核级行为验证→多维度风险评估→分级自动处置"的完整安全闭环。请求链确保所有入站流量经过身份验证和速率控制；验证链在操作系统内核层面捕获Agent的每一次文件、进程和网络操作；监管链综合规则引擎、ML异常检测和OPA策略执行三维度研判风险；处置链依据告警严重度自动执行分级响应，对严重事件实现秒级熔断。四链协同使得系统在"监测→评估→决策→执行"的每个环节均具备自动化能力，人工干预仅需在处理回滚循环和关键审批时介入。</p>
+<h4 id="s313组件间数据流路径">3.1.3组件间数据流路径</h4>
+<p>系统内共17条主要数据流路径，覆盖agent-runtime、Gateway、Bridge、management-server、OPA、ML Pipeline、error-handler、serve-web.py、ClickHouse、React SPA和Envoy共11个通信节点，如下表所示：</p>
+<p class="tcap">表3-1：数据流路径表</p>
+<div class="table-wrap"><table><tr><td>源组件</td><td>目标组件</td><td>端点</td><td>协议</td><td>方向</td></tr><tr><td>agent-runtime</td><td>management-server</td><td>‘POST /api/v1/agents/register’</td><td>HTTP/REST</td><td>出站</td></tr><tr><td>agent-runtime</td><td>management-server</td><td>‘POST /api/v1/agents/heartbeat’</td><td>HTTP/REST</td><td>出站</td></tr><tr><td>agent-runtime</td><td>management-server</td><td>‘POST /api/v1/audit/events’</td><td>HTTP/REST</td><td>出站(批量)</td></tr><tr><td>Gateway</td><td>management-server</td><td>‘POST /api/v1/audit/events’</td><td>HTTP/REST</td><td>转发</td></tr><tr><td>Bridge</td><td>management-server</td><td>‘POST /api/v1/audit/events’</td><td>HTTP/REST</td><td>出站</td></tr><tr><td>management-server</td><td>OPA</td><td>‘POST /v1/data/agentshield/audit’</td><td>HTTP/REST</td><td>出站</td></tr><tr><td>management-server</td><td>ML Pipeline</td><td>‘POST /api/v1/anomaly/score’</td><td>HTTP/REST</td><td>出站</td></tr><tr><td>management-server</td><td>ML Pipeline</td><td>‘POST /api/v1/anomaly/embed’</td><td>HTTP/REST</td><td>出站</td></tr><tr><td>management-server</td><td>ML Pipeline</td><td>‘POST /api/v1/cfg/analyze’</td><td>HTTP/REST</td><td>出站</td></tr><tr><td>management-server</td><td>React SPA</td><td>‘GET /api/v1/ws/events’</td><td>WebSocket</td><td>推送</td></tr><tr><td>error-handler</td><td>management-server</td><td>‘GET /api/v1/alerts?status=open’</td><td>HTTP/REST</td><td>轮询</td></tr><tr><td>error-handler</td><td>management-server</td><td>‘PUT /api/v1/agents/{id}/status’</td><td>HTTP/REST</td><td>出站</td></tr><tr><td>error-handler</td><td>management-server</td><td>‘PUT /api/v1/alerts/{alertId}’</td><td>HTTP/REST</td><td>出站</td></tr><tr><td>SDK / Hermes</td><td>serve-web.py</td><td>‘POST /api/v1/spans’</td><td>HTTP/REST</td><td>出站</td></tr><tr><td>serve-web.py</td><td>ClickHouse</td><td>‘INSERT INTO agentshield.spans’</td><td>HTTP/SQL</td><td>直写</td></tr><tr><td>Bridge</td><td>ClickHouse</td><td>‘SELECT FROM agentshield.spans’</td><td>HTTP/SQL</td><td>轮询</td></tr><tr><td>Envoy</td><td>Gateway</td><td>upstream 路由</td><td>HTTP</td><td>反向代理</td></tr></table></div>
+<p>从表中可以看出，系统数据流呈现以management-server为中枢的星型拓扑特征——agent-runtime、Gateway、Bridge三条路径向management-server汇聚审计事件；management-server向外辐射至OPA（策略评估）、ML Pipeline（异常评分）和React SPA（实时推送）；error-handler与management-server之间形成闭环的轮询-处置回路。所有同步通信均采用HTTP REST协议，仅前端实时更新使用WebSocket长连接，这一设计简化了网络拓扑的复杂度并降低了各组件间的耦合度。</p>
+<h3 id="s32硬件选型与配置">3.2硬件选型与配置</h3>
+<h4 id="s321硬件清单">3.2.1硬件清单</h4>
+<p class="tcap">表3-2：硬件清单</p>
+<div class="table-wrap"><table><tr><td>端（设备角色）</td><td>建议型号/配置</td><td>接口与数量</td><td>操作系统</td><td>用途</td></tr><tr><td>管理服务器</td><td>CPU: 2+ vCPU (x86_64)；内存: 4 GB；磁盘: 20 GB SSD；网络: 1 GbE ×1</td><td>HTTP :8080, WebSocket :8080, gRPC :9090(预留)</td><td>Windows 10+ / Linux（Docker 环境）</td><td>运行 management-server、serve-web.py、React SPA 等核心服务，1 台</td></tr><tr><td>数据库服务器</td><td>CPU: 2+ vCPU；内存: 8 GB；磁盘: 100 GB SSD；网络: 1 GbE ×1</td><td>ClickHouse :8123(HTTP)/:9000(Native)，Redis :6379</td><td>Linux（Docker）</td><td>ClickHouse 列式 Span 存储 + Redis 缓存，1 台</td></tr><tr><td>ML 训练/推理机</td><td>CPU: 4+ vCPU；内存: 16 GB；磁盘: 50 GB SSD；GPU: NVIDIA GPU 8 GB+ VRAM (CUDA 12.4)；网络: 1 GbE ×1</td><td>HTTP :8090</td><td>Linux（Docker）</td><td>CAE 行为嵌入 + GNN 异常检测模型的训练与推理，1 台</td></tr><tr><td>受监控 Agent 主机（VM）</td><td>CPU: 2 vCPU；内存: 2 GB；磁盘: 20 GB；网络: 1 GbE ×1</td><td>仅需出站 HTTP 连通管理服务器 :8080</td><td>Ubuntu 22.04+ / Debian 12+ / RHEL 9+（需 Linux Kernel 5.4+）</td><td>运行 agent-runtime 守护进程及 eBPF 探针，数量按被管理 Agent 规模确定（N 台）</td></tr><tr><td>网关服务器</td><td>CPU: 2 vCPU；内存: 2 GB；磁盘: 10 GB SSD；网络: 1 GbE ×1</td><td>HTTPS :8443 (Envoy), HTTP :18080 (Gateway)</td><td>Linux（Docker）</td><td>TLS 终止 + HMAC Webhook 验证 + 限流，1 台</td></tr><tr><td>构建机</td><td>CPU: 4 vCPU；内存: 8 GB；磁盘: 20 GB；网络: 1 GbE ×1</td><td>—</td><td>Linux / Windows（Docker + Rust + Go 工具链）</td><td>agent-runtime 交叉编译及 CI 构建，1 台</td></tr></table></div>
+<p>硬件配置在三个维度上呈现出层次化特征。</p>
+<p>（1）计算密度：管理服务器和Agent主机属于轻量级节点（2 vCPU / 2-4 GB），ML训练机和构建机属于计算密集型节点（4+ vCPU / 8-16 GB / GPU），数据库服务器居中（2+ vCPU / 8 GB）。</p>
+<p>（2）存储分层：管理服务器和Agent主机使用较小的SSD（10-20 GB）存放运行时数据和SQLite数据库；数据库服务器需要较大SSD（100 GB）承载ClickHouse MergeTree列式存储；ML训练机需要中等SSD（50 GB）存储模型 checkpoints和训练数据集。</p>
+<p>（3）网络端口：仅管理服务器和网关服务器对Agent主机暴露HTTP/HTTPS 端口（8080/8443），其余组件间通信均通过Docker内部网络完成，对外无额外端口暴露，符合最小暴露面原则。</p>
+<h4 id="s322各端硬件特殊要求详述">3.2.2各端硬件特殊要求详述</h4>
+<h5 id="s3221管理服务器">3.2.2.1管理服务器</h5>
+<p>管理服务器是系统的控制中枢。其核心组件management-server采用Go 1.25 静态编译，单二进制文件约15-25 MB，空闲内存占用约50 MB。默认使用SQLite 数据库，无需额外数据库进程。审计事件内存缓冲区默认容量为10000条（配置项‘AGENTSHIELD_AUDIT_BUFFER_CAP’）。依赖服务包括：</p>
+<p>- OPA策略引擎（‘:8181’）</p>
+<p>- Redis缓存层（可选，‘:6379’，最大内存 256 MB，LRU 淘汰策略）</p>
+<p>- ClickHouse列式数据库（‘:8123’）</p>
+<p>对CPU配置要求不高，双核即可满足数百个Agent的管理需求。</p>
+<h5 id="s3222数据库服务器">3.2.2.2数据库服务器</h5>
+<p>ClickHouse部署为独立Docker容器，采用MergeTree引擎[39]，表‘agentshield.spans’按‘(family_group_id, agent_id, start_time)’排序并按月分区。需开启高文件描述符限制（‘ulimit nofile=262144:262144’），建议SSD以应对写入密集型负载。内存建议4 GB+，随Trace数据量增长需扩展磁盘容量。</p>
+<p>Redis配置为纯缓存模式，持久化已关闭（‘--save "" --appendonly no’），内存上限256 MB，采用‘allkeys-lru’淘汰策略，单核512 MB即可运行。</p>
+<h5 id="s3223ML训练推理机">3.2.2.3ML训练/推理机</h5>
+<p>ML Pipeline基于PyTorch 2.4+和DGL (Deep Graph Library) 2.3+构建，Docker 基础镜像为pytorch/pytorch:2.4.0-cuda12.4-runtime。训练工作负载依赖GPU加速：CAE（Contrastive Autoencoder）模型训练、GNN（Graph Attention Network）的Deep SVDD训练均需8 GB+ VRAM。仅推理场景可降级为CPU-only模式，但延迟会显著增加。训练数据集ADFA-LD约1.1 MB（压缩），模型文件包括 cae_checkpoint.pt和gnn_svdd.pt。</p>
+<h5 id="s3224受监控Agent主机VM">3.2.2.4受监控Agent主机（VM）</h5>
+<p>这是系统对硬件要求最严格的部分。必须满足：</p>
+<p>- Linux内核版本≥5.4：eBPF探针依赖‘bpf_link’API，通过Aya框架加载内核tracepoints</p>
+<p>- 系统能力：‘CAP_BPF’、‘CAP_SYS_ADMIN’、‘CAP_NET_ADMIN’（eBPF 程序加载所需）</p>
+<p>- 内存锁定：‘LimitMEMLOCK=infinity’（BPF maps需要锁定物理内存）</p>
+<p>- 文件描述符：‘LimitNOFILE=65536’（eBPF事件环形缓冲区高吞吐量需要）</p>
+<p>- 安全加固：‘NoNewPrivileges=yes’、‘PrivateTmp=yes’、‘ProtectSystem=strict’、‘ProtectHome=read-only’</p>
+<p>agent-runtime二进制为musl静态编译单文件（约15 MB），通过systemd托管，部署方式为scp复制+systemctl启用，无需目标主机安装任何包管理器或运行时。</p>
+<h5 id="s3225网关服务器">3.2.2.5网关服务器</h5>
+<p>Envoy代理（‘envoyproxy/envoy:v1.31’）负责TLS终止，监听8443端口，将请求反向代理至Gateway Go二进制（‘:18080’）。Envoy通常需要256 MB+内存。Gateway为Go 1.22静态编译，资源消耗极小。</p>
+<h5 id="s3226构建机">3.2.2.6构建机</h5>
+<p>构建环境基于Docker容器rust:1.91-bookworm，额外安装musl-tools、llvm-dev、Rust nightly（含rust-src组件）和bpf-linker。Docker build镜像约2-3 GB。Cargo 缓存通过Docker volume持久化以加速后续构建。首次完整构建约需15-20分钟，增量构建约2-5分钟。CI使用GitHub Actions ubuntu-latest runner（2 vCPU，7 GB RAM）。</p>
+<h3 id="s33软件设计与实现">3.3软件设计与实现</h3>
+<h4 id="s331网络搭建与通信协议">3.3.1网络搭建与通信协议</h4>
+<h5 id="s3311网络拓扑">3.3.1.1网络拓扑</h5>
+<p>系统采用管理平面与数据平面分离的架构，分为生产拓扑和Docker Compose 拓扑两种网络形态。管理平面运行于Windows主机上的Docker Compose环境，所有管理服务位于同一Docker内部网络（bridge模式），通过容器名进行DNS解析，无需额外配置服务发现机制。数据平面运行于独立的Linux VM上，通过 Tailscale（WireGuard Mesh VPN[40]）与管理平面互联，所有通信均由agent-runtime主动发起出站HTTP连接至management-server，管理服务器无需直接访问Agent 主机，这一设计从根本上消除了管理端对数据端的入站网络依赖，简化了防火墙配置并降低了攻击面。</p>
+<figure><img src="/assets/agentshield/image21.jpg" alt="报告插图" loading="lazy"><figcaption>图3-6：网络拓扑图</figcaption></figure>
+<p>Docker Compose拓扑（开发/测试环境）则在单主机上通过7个Profile灵活组合服务，所有容器位于同一Compose网络内，容器间通过服务名互访。两种拓扑共享相同的环境变量配置体系，实现从开发到生产的无缝迁移。</p>
+<h5 id="s3312通信协议矩阵">3.3.1.2通信协议矩阵</h5>
+<p>系统内使用 5 种通信协议，按应用场景分层选用。下表给出了各协议的完整对比。</p>
+<p class="tcap">表3-3：通信协议矩阵表</p>
+<div class="table-wrap"><table><tr><td>协议</td><td>应用场景</td><td>端口</td><td colspan="2">认证方式</td></tr><tr><td>HTTP/1.1 REST (JSON)</td><td>全部组件间主通信协议</td><td>各服务端口</td><td>HMAC-SHA256 (Gateway 入口)、Header 标识 (SDK 入口)、内部无认证</td></tr><tr><td>WebSocket</td><td>management-server 向 React SPA 实时推送</td><td>:8080</td><td colspan="2">无（内部消费）</td></tr><tr><td>gRPC</td><td>预留（gRPC 运行时已于 2026-05-20 移除，proto 定义保留于 `shared/proto/` 作为接口契约参考）</td><td>:9090</td><td colspan="2">—</td></tr><tr><td>OTLP-compatible JSON</td><td>SDK Span 数据上报至 serve-web.py</td><td>:8081</td><td colspan="2">‘X-AgentShield-Agent-ID’和 ‘X-AgentShield-Family-Group-ID’Header</td></tr><tr><td>ClickHouse HTTP Protocol</td><td>Span 直写与查询</td><td>:8123</td><td colspan="2">用户名/密码认证（‘agentshield’/‘agentshield’）</td></tr></table></div>
+<p>HTTP/1.1 REST (JSON)是系统的核心通信协议，承担了17条数据流中的15 条。系统之所以未采用gRPC，是基于降低端侧依赖和简化调试的工程考量——agent-runtime所在的VM环境可能不具备gRPC所需的HTTP/2基础设施，且JSON明文格式便于运维人员直接通过curl排查问题。WebSocket仅用于前端实时推送这一特定场景，避免了在组件间引入不必要的长连接复杂性。OTLP-compatible JSON格式使得SDK产生的Span数据能被任何兼容OpenTelemetry协议的后端消费，ClickHouse HTTP Protocol则提供了无需额外驱动的直接列式写入能力。</p>
+<h5 id="s3313网关认证机制">3.3.1.3网关认证机制</h5>
+<p>Gateway实现HMAC-SHA256 Webhook签名验证（‘gateway/internal/auth.go’）。验证流程如下：</p>
+<p>- 请求须携带‘X-Signature-256: sha256=&lt;hex_digest&gt;’Header</p>
+<p>- Gateway使用预共享密钥‘WEBHOOK_SECRET’对请求体执行HMAC-SHA256签名</p>
+<p>- 将计算结果与Header值进行常量时间比较</p>
+<p>- 若‘WEBHOOK_SECRET’环境变量为空，认证逻辑被绕过（开发模式）</p>
+<p>令牌桶限流（‘gateway/internal/ratelimit.go’）基于‘X-Family-Group-ID’Header 进行每租户速率控制，默认速率100 req/s，突发容量200。</p>
+<h5 id="s3314环境变量配置体系">3.3.1.4环境变量配置体系</h5>
+<p>全部组件采用统一的AGENTSHIELD_*环境变量前缀，运行时不依赖任何配置文件，实现零文件部署。这一设计使得无论是Docker Compose的environment字段、systemd unit的EnvironmentFile指令还是Kubernetes ConfigMap，均可无缝适配。下表列出了跨组件最关键的全局配置变量。</p>
+<p class="tcap">表3-4：全局环境变量表</p>
+<div class="table-wrap"><table><tr><td>环境变量</td><td>默认值</td><td>所属组件</td><td>功能说明</td></tr><tr><td>‘AGENTSHIELD_HTTP_ADDR’</td><td>‘:8080’</td><td>management-server</td><td>HTTP监听地址</td></tr><tr><td>‘AGENTSHIELD_GRPC_ADDR’</td><td>‘:9090’</td><td>management-server</td><td>gRPC监听地址（预留）</td></tr><tr><td>‘AGENTSHIELD_DB_DRIVER’</td><td>‘sqlite’</td><td>management-server</td><td>存储后端（sqlite/postgres）</td></tr><tr><td>‘AGENTSHIELD_SQLITE_PATH’</td><td>‘./data/agentshield.db’</td><td>management-server</td><td>SQLite数据库路径</td></tr><tr><td>‘AGENTSHIELD_OPA_BASE_URL’</td><td>‘http://localhost:8181’</td><td>management-server</td><td>OPA策略引擎地址</td></tr><tr><td>‘AGENTSHIELD_ML_PIPELINE_URL’</td><td>‘""’（空=禁用）</td><td>management-server</td><td>ML推理服务地址</td></tr><tr><td>‘AGENTSHIELD_REDIS_ADDR’</td><td>‘localhost:6379’</td><td>management-server</td><td>Redis缓存地址</td></tr><tr><td>‘AGENTSHIELD_AUDIT_BUFFER_CAP’</td><td>‘10000’</td><td>management-server</td><td>审计事件缓冲区容量</td></tr><tr><td>‘AGENTSHIELD_AGENT_ID’</td><td>（必填）</td><td>agent-runtime</td><td>当前Agent唯一标识</td></tr><tr><td>‘AGENTSHIELD_FAMILY_GROUP_ID’</td><td>（必填）</td><td>agent-runtime</td><td>所属家族组标识</td></tr><tr><td>‘AGENTSHIELD_MGMT_ADDR’</td><td>‘http://localhost:8080’</td><td>agent-runtime</td><td>管理服务器地址</td></tr><tr><td>‘AGENTSHIELD_HEARTBEAT_INTERVAL_SECS’</td><td>‘10’</td><td>agent-runtime</td><td>心跳间隔（秒）</td></tr><tr><td>‘AGENTSHIELD_EVENT_BATCH_SIZE’</td><td>‘100’</td><td>agent-runtime</td><td>每次上传事件批量数</td></tr><tr><td>‘AGENTSHIELD_EVENT_UPLOAD_INTERVAL_SECS’</td><td>‘30’</td><td>agent-runtime</td><td>事件上传间隔（秒）</td></tr><tr><td>‘AGENTSHIELD_CHECKPOINT_ENABLED’</td><td>‘true’</td><td>agent-runtime</td><td>检查点功能开关</td></tr><tr><td>‘AGENTSHIELD_SHADOW_SCAN_ENABLED’</td><td>‘true’</td><td>agent-runtime</td><td>Shadow检测开关</td></tr><tr><td>‘MANAGEMENT_SERVER_URL’</td><td>‘http://localhost:8080’</td><td>gateway / bridge / error-handler</td><td>上游管理服务器地址</td></tr><tr><td>‘WEBHOOK_SECRET’</td><td>‘""’（空=绕过认证）</td><td>gateway</td><td>HMAC-SHA256预共享密钥</td></tr></table></div>
+<p>配置体系遵循两个设计原则：其一，所有时间类参数（心跳间隔、上传间隔、批量大小）均有合理的生产级默认值，便于快速部署，同时均可通过环境变量按需调优；其二，必填项仅‘AGENTSHIELD_AGENT_ID’和‘AGENTSHIELD_FAMILY_GROUP_ID’两项，其余全部有默认值，最大限度降低了部署复杂度。</p>
+<h4 id="s332主机环境配置">3.3.2主机环境配置</h4>
+<p>系统包含四类不同角色的主机，每类承担不同的功能负载，其操作系统选型、软件依赖栈、环境变量和启动方式均有明确差异。本节按管理服务器、受监控客户端（Agent Runtime VM）、数据库服务器和ML训练/推理机的顺序分述各类主机的完整环境配置要求，为运维人员提供可复现的部署参考。</p>
+<h5 id="s3321管理服务器主机">3.3.2.1管理服务器主机</h5>
+<p class="tcap">表3-5：管理服务器主机配置表</p>
+<div class="table-wrap"><table><tr><td>配置项</td><td>具体值/说明</td></tr><tr><td>操作系统</td><td>Windows 10及以上（原生）或Linux（Docker 环境）</td></tr><tr><td>Go运行时</td><td>Go 1.25（management-server编译依赖）</td></tr><tr><td>Node.js</td><td>Node 18+（React SPA编译）</td></tr><tr><td>Python</td><td>Python 3.11+（serve-web.py运行依赖）</td></tr><tr><td>数据库</td><td>SQLite 3（默认，文件路径 ‘./data/agentshield.db’），PostgreSQL可选</td></tr><tr><td>Redis（可选）</td><td>‘--maxmemory 256mb --maxmemory-policy allkeys-lru’，持久化关闭</td></tr><tr><td>OPA</td><td>‘openpolicyagent/opa:latest’，策略文件挂载自 ‘security-policy/policies/’</td></tr><tr><td>ClickHouse</td><td>独立容器，端口 8123/9000，高文件描述符（‘nofile=262144’）</td></tr><tr><td>关键环境变量</td><td>‘AGENTSHIELD_HTTP_ADDR’、‘AGENTSHIELD_DB_DRIVER’、‘AGENTSHIELD_OPA_BASE_URL’、‘AGENTSHIELD_ML_PIPELINE_URL’、‘AGENTSHIELD_REDIS_ADDR’、‘AGENTSHIELD_AUDIT_BUFFER_CAP’等</td></tr><tr><td>启动命令</td><td>‘docker compose --profile core up -d’（核心服务）；‘docker compose --profile full up -d’（全栈）</td></tr></table></div>
+<h5 id="s3322受监控客户端主机">3.3.2.2受监控客户端主机</h5>
+<p class="tcap">表3-6：受监控客户端主机配置表</p>
+<div class="table-wrap"><table><tr><td>配置项</td><td>具体值/说明</td></tr><tr><td>操作系统</td><td>Ubuntu 22.04 LTS及以上/Debian 12及以上/RHEL 9及以上</td></tr><tr><td>内核版本</td><td>Linux Kernel 5.4及以上（eBPF‘bpf_link’API必需）</td></tr><tr><td>运行时依赖</td><td>无（musl静态编译单二进制，约15MB）</td></tr><tr><td>系统能力</td><td>‘CAP_BPF’、‘CAP_SYS_ADMIN’、‘CAP_NET_ADMIN’</td></tr><tr><td>内存锁定</td><td>‘LimitMEMLOCK=infinity’（BPF maps需要无法换出的物理内存）</td></tr><tr><td>文件描述符</td><td>‘LimitNOFILE=65536’</td></tr><tr><td>安全加固</td><td>‘NoNewPrivileges=yes’、‘PrivateTmp=yes’、‘ProtectSystem=strict’、‘ProtectHome=read-only’（通过systemd unit实现）</td></tr><tr><td>必填环境变量</td><td>‘AGENTSHIELD_AGENT_ID’、‘AGENTSHIELD_FAMILY_GROUP_ID’、‘AGENTSHIELD_MGMT_ADDR’</td></tr><tr><td>可选环境变量</td><td>‘AGENTSHIELD_HEARTBEAT_INTERVAL_SECS’ (10)、‘AGENTSHIELD_EVENT_BATCH_SIZE’(100)、‘AGENTSHIELD_EVENT_UPLOAD_INTERVAL_SECS’(30)、‘AGENTSHIELD_CHECKPOINT_ENABLED’(true)、‘AGENTSHIELD_SHADOW_SCAN_ENABLED’(true) 等30+项</td></tr><tr><td>Python依赖</td><td>‘python3’（Shadow扫描脚本运行所需）</td></tr><tr><td>Hermes依赖</td><td>Hermes Agent二进制（路径通过 ‘AGENTSHIELD_HERMES_BINARY’指定）</td></tr><tr><td>部署方式</td><td>构建机scp二进制至目标VM →放置systemd unit →‘systemctl enable --now agent-runtime’</td></tr></table></div>
+<h5 id="s3323数据库服务器">3.3.2.3数据库服务器</h5>
+<p class="tcap">表3-7：数据库服务器</p>
+<div class="table-wrap"><table><tr><td>配置项</td><td>具体值/说明</td></tr><tr><td>ClickHouse版本</td><td>‘clickhouse/clickhouse-server:latest’</td></tr><tr><td>ClickHouse端口</td><td>8123（HTTP 接口），9000（Native TCP 接口）</td></tr><tr><td>ClickHouse认证</td><td>‘CLICKHOUSE_USER=agentshield’，‘CLICKHOUSE_PASSWORD=agentshield’</td></tr><tr><td>数据库与表</td><td>数据库 ‘agentshield’；表 ‘agentshield.spans’（MergeTree 引擎，分区键 ‘toYYYYMM(start_time) ’，排序键 ‘family_group_id, agent_id, start_time’）</td></tr><tr><td>Schema初始化</td><td>通过 HTTP POST 执行 DDL：‘CREATE DATABASE IF NOT EXISTS agentshield’；‘CREATE TABLE agentshield.spans (...)’</td></tr><tr><td>文件描述符</td><td>‘--ulimit nofile=262144:262144’</td></tr><tr><td>Redis版本</td><td>‘redis:7-alpine’</td></tr><tr><td>Redis配置</td><td>‘--maxmemory 256mb --maxmemory-policy allkeys-lru --save "" --appendonly no’（纯缓存模式，无持久化）</td></tr><tr><td>Redis端口</td><td>6379</td></tr></table></div>
+<h5 id="s3324ML训练推理机">3.3.2.4ML训练/推理机</h5>
+<p class="tcap">表3-8：ML训练/推理机配置表</p>
+<div class="table-wrap"><table><tr><td>配置项</td><td>具体值/说明</td></tr><tr><td>Python版本</td><td>Python 3.11及以上</td></tr><tr><td>深度学习框架</td><td>PyTorch 2.4+（CUDA 12.4支持），DGL 2.3+（Deep Graph Library）</td></tr><tr><td>API框架</td><td>FastAPI + Uvicorn</td></tr><tr><td>模型文件</td><td>‘cae_checkpoint.pt’（CAE对比自编码器），‘gnn_svdd.pt’（GNN异常检测器）</td></tr><tr><td>API端口</td><td>8090</td></tr><tr><td>环境管理</td><td>Conda环境‘agentshield-ml’或pip venv</td></tr><tr><td>安装命令</td><td>‘pip install -e ".[dev]"’</td></tr><tr><td>启动命令</td><td>‘uvicorn agentshield_ml.api.main:app --host 0.0.0.0 --port 8090’</td></tr><tr><td>GPU要求</td><td>训练必需NVIDIA GPU（CUDA 12.4），推理可降级为CPU-only</td></tr><tr><td>数据集</td><td>ADFA-LD（Linux 系统调用入侵检测数据集），存储于‘ml-pipeline/data/ADFA-LD.zip’</td></tr></table></div>
+<h4 id="s333各端功能模块与集成方法">3.3.3各端功能模块与集成方法</h4>
+<p>本节首先详述核心组件management-server和agent-runtime的模块架构、内部数据流和API设计；其次分析eBPF探针的底层采集机制；随后说明ML Pipeline的算法模块与集成接口；最后覆盖辅助服务组件（Gateway、Error Handler、Bridge、SDK、OPA 策略）的功能定位，并以端到端集成数据流图收束全链路，展示从Agent行为捕获到前端告警呈现的完整技术通路。</p>
+<h5 id="s3331managementserverGo中央">3.3.3.1management-server（Go）——中央管理中心</h5>
+<p>management-server是系统的控制中枢，采用Go语言编写，单静态二进制部署。内部包结构如下：</p>
+<p class="tcap">表3-9：management-server包结构表</p>
+<div class="table-wrap"><table><tr><td>包</td><td>文件</td><td>职责</td></tr><tr><td>‘api/’</td><td>‘router.go’, ‘websocket.go’</td><td>REST API路由注册（27+ 端点），WebSocket Hub管理</td></tr><tr><td>‘config/’</td><td>‘config.go’</td><td>环境变量加载与默认值设置</td></tr><tr><td>‘models/’</td><td>‘models.go’</td><td>共享数据模型定义（Agent, AuditEvent, FamilyGroup, PolicyBundle, RiskAlert, TokenQuota, ShadowDetection, Rollback, Approval）</td></tr><tr><td>‘store’</td><td>‘store.go’, ‘sqlite.go’, ‘memory.go’</td><td>存储层接口抽象，SQLite 实现（生产），内存实现（测试）</td></tr><tr><td>‘risk/’</td><td>‘engine.go’, ‘rules.go’, ‘ml_scorer.go’, ‘cfg_builder.go’</td><td>风险评分引擎：规则评估、EMA平滑、ML客户端调用、CFG图构建</td></tr><tr><td>‘policy/’</td><td>‘opa_client.go’, ‘distributor.go’</td><td>OPA策略评估客户端（远程HTTP +内置Rego fallback）、策略分发（channel watcher模式）</td></tr><tr><td>‘cache/’</td><td>‘cache.go’, ‘redis.go’</td><td>Redis缓存层封装</td></tr><tr><td>‘token_quota/’</td><td>‘manager.go’, ‘handler.go’</td><td>Token用量追踪、成本计算、配额强制</td></tr></table></div>
+<p><strong>•</strong><strong>  </strong><strong>风险引擎工作流：</strong>规则评分（SensitivePathRule 0.5+WriteActionRule 0.2+ NetworkAccessRule 0.2~0.3，总分上限1.0）→ EMA指数平滑（α=0.3）→ 可选ML混合评分（权重随训练数据量从0.1线性渐变至0.7）→ 三级阈值告警（中等≥0.30/高≥0.60/严重≥0.80）。</p>
+<p class="li"><strong>核心</strong><strong>API</strong><strong>端点（部分代表性端点）：</strong></p>
+<p class="tcap">表3-10：management-server核心API端点表</p>
+<div class="table-wrap"><table><tr><td>方法</td><td>路径</td><td>功能</td></tr><tr><td>POST</td><td>‘/api/v1/agents/register’</td><td>Agent注册</td></tr><tr><td>POST</td><td>‘/api/v1/agents/heartbeat’</td><td>Agent心跳（含 suggested_action响应）</td></tr><tr><td>POST</td><td>‘/api/v1/audit/events’</td><td>批量审计事件摄入（触发风险评分+OPA评估）</td></tr><tr><td>GET</td><td>‘/api/v1/audit/events’</td><td>审计事件查询（支持 agent_id、family_group_id、action等过滤）</td></tr><tr><td>POST</td><td>‘/api/v1/spans’</td><td>OTLP-compatible Span摄入</td></tr><tr><td>GET</td><td>‘/api/v1/ws/events’</td><td>WebSocket实时事件流</td></tr><tr><td>GET</td><td>‘/api/v1/dashboard/stat’</td><td>仪表盘聚合统计</td></tr><tr><td>GET</td><td>‘/api/v1/alerts’</td><td>告警列表查询</td></tr><tr><td>POST</td><td>‘/api/v1/tokens/report’</td><td>Token用量报告</td></tr><tr><td>POST</td><td>‘/api/v1/agents/{id}/rollback-confirm’</td><td>执行检查点回滚</td></tr><tr><td>POST</td><td>‘/api/v1/shadow/detections’</td><td>Shadow检测结果上报</td></tr></table></div>
+<p><strong>•</strong><strong> </strong><strong>集成方式：</strong>management-server作为所有组件的数据汇聚点——接收来自 agent-runtime的审计事件、来自Gateway的Webhook转发、来自Bridge的Span 转换事件；向OPA发起策略评估请求、向ML Pipeline发起异常评分请求；通过 WebSocket向React SPA前端实时推送事件和告警；向error-handler暴露告警查询和Agent状态修改API。</p>
+<h5 id="s3332agentruntimeRust端侧守护">3.3.3.2agent-runtime（Rust）——端侧守护进程</h5>
+<p>agent-runtime是部署于每台受监控Agent主机上的驻留守护进程，基于 Rust/Tokio异步运行时构建。模块架构如下（按src/lib.rs声明顺序）：</p>
+<p class="tcap">表3-11：agent-runtime模块架构表</p>
+<div class="table-wrap"><table><tr><td>模块</td><td>功能</td></tr><tr><td>‘config.rs’</td><td>环境变量配置加载（30+配置项）</td></tr><tr><td>‘client.rs’</td><td>HTTP REST客户端：‘register()’、‘heartbeat()’、‘upload_events()’</td></tr><tr><td>‘heartbeat.rs’</td><td>周期性心跳任务：采集CPU/内存指标，检查策略版本，处理‘suggested_action’ 响应指令，调度Shadow扫描</td></tr><tr><td>‘event_buffer.rs’</td><td>线程安全环形缓冲区（默认容量10000条）</td></tr><tr><td>‘event_upload.rs’</td><td>后台批量上传任务：每30s从缓冲区取出最多100条事件，HTTP POST至管理服务器，失败时重新入队</td></tr><tr><td>‘probe_manager.rs’</td><td>eBPF探针生命周期管理（Linux：Aya框架挂载tracepoints</td></tr><tr><td>‘probe_event_conv.rs’</td><td>将内核‘ProbeEvent’结构体转换为 ‘AuditEventPayload’，含 syscall→action 映射和文件名回退逻辑</td></tr><tr><td>‘policy_cache.rs’</td><td>本地Rego策略文件缓存（磁盘持久化）</td></tr><tr><td>‘supervisor.rs’</td><td>Hermes Agent子进程管理：启动/停止/重启，stdout步骤标记解析</td></tr><tr><td>‘step_tracker.rs’</td><td>任务步骤追踪，双模式检查点策略（Simple: &lt;5步单快照; Hard: ≥5步定期快照），回滚循环检测（最多3次）</td></tr><tr><td>‘shadow_detector.rs’</td><td>GhostAgentScanner Python子进程调用，解析JSON输出，转换为审计事件</td></tr><tr><td>‘checkpoint/’（可选特性）</td><td>检查点管理器：创建/回滚/预览/清理/列表；journal（msgpack序列化）、manifest（BLAKE3文件清单）、recovery（文件系统回滚+Hermes会话恢复+ 修复prompt注入）、workspace（inotify 文件变更追踪）</td></tr><tr><td>‘sandbox/’（可选特性）</td><td>沙箱管理器：mount namespace隔离、OverlayFS写隔离、策略执行、SM2/SM3 国密操作</td></tr></table></div>
+<p class="li"><strong>事件生命周期（完整数据流）：</strong></p>
+<figure><img src="/assets/agentshield/image22.jpg" alt="报告插图" loading="lazy"><figcaption>图3-7：事件生命周期图</figcaption></figure>
+<p><strong>心跳循环数据流</strong>：</p>
+<figure><img src="/assets/agentshield/image23.jpg" alt="报告插图" loading="lazy"><figcaption>图3-8：心跳循环数据流图</figcaption></figure>
+<h5 id="s3333eBPF探针RustAyano_std">3.3.3.3eBPF探针（Rust/Aya，#！[no_std]）</h5>
+<p>eBPF探针是系统最底层的数据采集组件，以内核tracepoints形式运行于 Linux内核上下文中。</p>
+<p class="tcap">表3-12：探针类型与动作映射</p>
+<div class="table-wrap"><table><tr><td>Tracepoint</td><td>采集信息</td><td>映射动作</td></tr><tr><td>‘sys_enter_openat’</td><td>PID/TID/UID、进程名、文件路径、flags</td><td>read（O_RDONLY）/write（O_WRONLY/O_RDWR 等）</td></tr><tr><td>‘sys_enter_execve’</td><td>PID/TID/UID、进程名、argv[0]</td><td>exec</td></tr><tr><td>‘sys_enter_connect’</td><td>PID/TID/UID、进程名、目标 IPv4:Port</td><td>network_connect</td></tr><tr><td>‘sys_enter_bind’</td><td>PID/TID/UID、进程名、绑定 IPv4:Port</td><td>socket_create</td></tr></table></div>
+<p><strong>数据结构：</strong>ProbeEvent（定义于agentshield-ebpf-common crate）为固定520字节的结构体，包含magic校验字 (0xE5)、pid、tid、uid、comm[16]、syscall[16]、filename[256]、argv[256]和retval字段。</p>
+<p><strong>数据传输链：</strong>内核态PerCpuArray（栈高效存储）→ PerfEventArray（内核输出通道）→ 用户态AsyncPerfEventArray（Aya loader异步读取）→ Channel → agent-runtime event_buffer。</p>
+<p><strong>工作空间组织：</strong>三个Rust crate形成分工——agentshield-ebpf（内核态 BPF 字节码，编译目标bpfel-unknown-none）、agentshield-ebpf-common（共享数据结构 #![no_std]）、agentshield-loader（用户空间加载器）。</p>
+<p>三个 crate 的编译目标、依赖库和运行位置如下表所示：</p>
+<p class="tcap">表3-13：crate执行环境配置表</p>
+<div class="table-wrap"><table><tr><td>Crate</td><td>编译目标</td><td>依赖的 Aya 库</td><td>运行位置</td></tr><tr><td>‘agentshield-ebpf’</td><td>‘bpfel-unknown-none’</td><td>‘aya-ebpf’（BPF侧宏与绑定）</td><td>Linux内核（eBPF 虚拟机）</td></tr><tr><td>‘agentshield-ebpf-common’</td><td>`bpfel-unknown-none`（no_std）</td><td>无（仅数据结构定义）</td><td>内核态+用户态共享</td></tr><tr><td>‘agentshield-loader’</td><td>‘x86_64-unknown-linux-musl’</td><td>‘aya’（用户空间加载器）</td><td>用户空间（agent-runtime 内部）</td></tr></table></div>
+<p>其中，Aya 是一个全Rust栈的eBPF开发框架：aya-ebpf提供内核侧所需的 #![no_std]兼容宏和BPF helpers绑定，使开发者能用Rust宏（如use aya_ebpf::macros::tracepoint;）声明tracepoint处理函数；aya则提供用户空间的程序加载、tracepoint挂载和事件读取API。相比传统C语言 + libbpf + clang的开发模式，Aya实现了从编译到部署的完整Rust工具链闭环，无需C编译器即可构建eBPF字节码。</p>
+<h5 id="s3334MLPipelinePythonFast">3.3.3.4ML Pipeline（Python/FastAPI）</h5>
+<p>ML Pipeline提供基于深度学习的异常检测能力，通过HTTP API对外暴露服务。</p>
+<p><strong>API</strong><strong>端点：</strong></p>
+<p class="tcap">表3-14： ML API端点表</p>
+<div class="table-wrap"><table><tr><td>方法</td><td>路径</td><td>功能</td></tr><tr><td>GET</td><td>‘/healthz’</td><td>健康检查（返回 model_loaded、gnn_loaded、training_events状态）</td></tr><tr><td>POST</td><td>‘/api/v1/anomaly/embed’</td><td>将审计事件转换为150维行为嵌入向量</td></tr><tr><td>POST</td><td>‘/api/v1/anomaly/score’</td><td>基于CAE重构误差或启发式回退对事件评分</td></tr><tr><td>POST</td><td>‘/api/v1/anomaly/train’</td><td>训练/微调CAE嵌入模型</td></tr><tr><td>POST</td><td>‘/api/v1/cfg/analyze’</td><td>分析CFG控制流图结构异常（GNN或启发式）</td></tr><tr><td>POST</td><td>‘/api/v1/gnn/train’</td><td>训练GAT-based SVDD异常检测器</td></tr></table></div>
+<p><strong>核心算法模块：</strong></p>
+<p class="tcap">表3-15：ML 核心算法模块列表</p>
+<div class="table-wrap"><table><tr><td>模块</td><td>功能</td><td>关键技术</td></tr><tr><td>CAE嵌入模型</td><td>150维行为嵌入（28D action+42D resource+30D attr+10D temporal+20D agent+ 20D residual）</td><td>Transformer Encoder-Decoder+VAE重参数化+NT-Xent对比损失</td></tr><tr><td>GNN异常检测器</td><td>3层 GATConv（残差连接+边特征+全局注意力池化）+Deep SVDD训练</td><td>154维节点特征（150D CAE + 4D 统计），异常分数∈ [0,1]</td></tr><tr><td>CFG图构建器</td><td>事件序列→轻量有向图（action/resource_class 节点+加权边+时间差追踪）</td><td>节点去重+资源分类器（CONFIG/KERNEL/USER_DATA/TEMP/NETWORK 等）</td></tr><tr><td>特征提取器</td><td>审计事件→词表索引+ 时间正弦/余弦特征</td><td>词汇表映射+时序编码</td></tr><tr><td>训练器</td><td>CAE训练循环+ checkpoint持久化</td><td>可恢复训练+验证监控</td></tr><tr><td>启发式回退</td><td>ML模型未加载时回退到规则引擎逻辑</td><td>规则评分复制实现</td></tr></table></div>
+<p>ML混合评分的权重自适应：权重w随training_events数量线性渐变：w=0.1（&lt;200条训练数据），w=0.7（&gt; 2000 条训练数据），中间线性插值。最终分数= (1-w)×rule_score+w×ml_score。</p>
+<h5 id="s3335辅助服务组件">3.3.3.5辅助服务组件</h5>
+<p><strong>①</strong><strong> </strong><strong>Gateway</strong><strong>（</strong><strong>Go + Envoy</strong><strong>）</strong></p>
+<p class="tcap">表3-16：Gateway功能模块表</p>
+<div class="table-wrap"><table><tr><td>模块</td><td>功能</td></tr><tr><td>‘auth.go’</td><td>HMAC-SHA256 Webhook签名验证（‘X-Signature-256’头），预共享密钥 ‘WEBHOOK_SECRET’</td></tr><tr><td>‘ratelimit.go’</td><td>每租户令牌桶限流（默认100 req/s，突发200），按‘X-Family-Group-ID’分组</td></tr><tr><td>‘relay.go’</td><td>验证通过后将载荷中继至 ‘management-server:8080/api/v1/audit/events’</td></tr><tr><td>Envoy 配置</td><td>TLS终止 (:8443)，反向代理至‘127.0.0.1:18080’</td></tr></table></div>
+<p><strong>②</strong><strong> </strong><strong>Error Handler</strong><strong>（</strong><strong>Go Worker</strong><strong>）</strong></p>
+<p class="tcap">表3-17：四级事件响应机制表</p>
+<div class="table-wrap"><table><tr><td>严重度</td><td>处置方式</td><td>阈值条件</td></tr><tr><td>low</td><td>聚合器累加（滑动窗口5分钟）</td><td>累计5条low告警→升级为critical</td></tr><tr><td>medium</td><td>回滚至前一策略版本</td><td>EMA分数≥ 0.30</td></tr><tr><td>high</td><td>降级Agent状态为 ‘suspicious’</td><td>EMA分数≥0.60</td></tr><tr><td>critical</td><td>熔断Agent状态为 ‘degraded’+确认告警</td><td>EMA分数≥0.80或low聚合达标</td></tr></table></div>
+<p>轮询周期为10s，通过GET/api/v1/alerts?status=open获取开放告警，通过PUT /api/v1/agents/{id}/status执行状态变更。</p>
+<p><strong>③</strong><strong> </strong><strong>Bridge</strong><strong>（</strong><strong>Python</strong><strong>）</strong></p>
+<p>Bridge是ClickHouse到management-server的数据桥梁：每隔30s轮询 ClickHouse agentshield.spans表，批量取出100条Span记录，按OpenTelemetry语义约定将Span属性转换为AuditEvent结构，通过POST /api/v1/audit/events推送至管理服务器。</p>
+<p><strong>④</strong><strong> </strong><strong>AgentShield</strong><strong> SDK</strong><strong>（</strong><strong>Python</strong><strong>）</strong></p>
+<p class="tcap">表3-18：SDK功能表</p>
+<div class="table-wrap"><table><tr><td>组件</td><td colspan="2">功能</td></tr><tr><td colspan="2">‘agentshield_tracer.py’</td><td>轻量级OpenTelemetry兼容Tracer：‘init_tracer()’初始化，‘trace_llm_call()’上下文管理器自动Span创建，‘wrap_openai()’自动插桩OpenAI调用（支持流式响应及token用量提取）</td></tr><tr><td colspan="2">‘agentshield_hermes_plugin.py’</td><td>Hermes AI Agent插件：注册5个生命周期钩子（‘on_session_start’、‘pre_api_request’、‘post_api_request’、‘on_session_end’、‘on_session_finalize’），实现会话级Trace聚合、Turn检测、Token配额预检（10s缓存窗口）</td></tr></table></div>
+<p>Span通过POST /api/v1/spans上报至serve-web.py，直接写入ClickHouse。</p>
+<p><strong>⑤</strong><strong> </strong><strong>OPA</strong><strong>策略（</strong><strong>Rego</strong><strong>）</strong>[41]</p>
+<p>5个Rego策略包覆盖安全策略的多维度：</p>
+<p class="tcap">表3-19：Rego策略包文件功能表</p>
+<div class="table-wrap"><table><tr><td>策略包</td><td>文件</td><td>功能覆盖</td></tr><tr><td>‘agentshield.authz’</td><td>‘authz.rego’</td><td>访问控制：允许/拒绝判定、敏感路径检测、网络限制、速率限制告警、风险等级分类</td></tr><tr><td>‘agentshield.audit’</td><td>‘audit.rego’</td><td>综合审计：凭证泄露（OpenAI sk-/GitHub ghp/AWS AKIA/JWT）、PII检测（SSN/信用卡/邮箱/电话）、金融数据、不安全编码（明文密码/弱哈希/批量SQL）、Prompt注入（OWASP LLM01）、MCP安全（隐形Unicode/隐藏指令/权限提升/数据泄露）、SQL安全（DROP/TRUNCATE/无WHERE的 DELETE）、沙箱逃逸、危险Shell</td></tr><tr><td>‘agentshield.approval’</td><td>‘approval.rego’</td><td>三级审批：Department（risk&lt;0.3, 读操作）、Security（risk 0.3-0.6,写/执行）、CISO（risk 0.6-0.8, 删除/授权/网络）、无自动审批（risk≥0.8, 关键操作）</td></tr><tr><td>‘agentshield.shadow_agent’</td><td>‘shadow_agent.rego’</td><td>Shadow Agent检测：幽灵Agent（无源码运行）、未管理Agent（DAI004）、高风险框架（OpenClaw/AutoGPT/BabyAGI）、MCP Vendor检测、SaaS爆破半径</td></tr><tr><td>‘agentshield.common’</td><td>‘common.rego’</td><td>共享常量：已知LLM端点（17个域名）、安全系统工具、DNS端点、AgentShield内部端点、安全端口白名单</td></tr></table></div>
+<h5 id="s3336端到端集成数据流">3.3.3.6端到端集成数据流</h5>
+<p>完整的端到端数据流覆盖从应用层到展示层的全链路：</p>
+<figure><img src="/assets/agentshield/image24.jpg" alt="报告插图" loading="lazy"><figcaption>图3-9：End-End数据流链路表</figcaption></figure>
+<p>任务调度采用以下周期模式：</p>
+<p>- 心跳轮询：agent-runtime → management-server（每10s）</p>
+<p>- 事件批量上传：agent-runtime → management-server（每30s 或满100条）</p>
+<p>- 告警轮询：error-handler → management-server（每 10s）</p>
+<p>- Span轮询：Bridge → ClickHouse（每30s，批量100条）</p>
+<p>- Shadow扫描：agent-runtime子进程（默认每300s）</p>
+<p>- 状态过期检测：management-server后台goroutine（30s 超时）</p>
+<p>以上六个周期任务的间隔均在秒至分钟级别，确保系统对Agent异常行为的检测与响应延迟控制在30秒以内（最坏情况为事件上传间隔30s +风险引擎同步处理+告警轮询10s）。端到端数据流中唯一的长连接为WebSocket（management-server → React SPA），其余全部为短连接 HTTP 请求，这一设计降低了各组件对网络稳定性的依赖，使得agent-runtime所在的VM即使在间歇性网络中断后也能自动恢复（事件缓冲区持久化+上传失败重入队机制）。</p>
+<h3 id="s34整体达成的功能与服务">3.4整体达成的功能与服务</h3>
+<p>AgentShield在整体实际方案实现中通过10大功能域共72项可量化具体功能，构建了从Agent身份注册、行为采集（eBPF + SDK双通道）、风险评估（规则引擎+EMA+CAE+GNN四级评分体系）、策略执行（5类Rego策略包共30+条检测规则）、配额管控（多维度多渠道Token追踪）、事件响应（四级分级自动处置+检查点热回滚）到Shadow Agent检测（双端6类分类）的AI Agent治理全生命周期闭环。所有量化参数——心跳间隔10s、事件缓冲区10000条、EMA α=0.3、告警阈值0.30/0.60/0.80、ML权重渐变0.1→0.7、回滚次数上限3、Redis上限256 MB、限流100 req/s等，均直接来源于各组件源代码中的硬编码默认值或环境变量默认配置，确保功能的可复现性和参数的可验证性。</p>
+<p>系统最终实现了覆盖AI Agent治理全生命周期的功能体系，以下按10大功能域分类，逐条量化说明。</p>
+<h4 id="s341Agent生命周期管理">3.4.1Agent生命周期管理</h4>
+<p><strong>（1）</strong><strong>Agent UUID</strong><strong>注册与家族组绑定：</strong>每个Agent通过唯一UUID标识，归属于一个family_group，支持通过API进行分组管理和策略隔离。</p>
+<p><strong>（2）</strong><strong>实时心跳监控：</strong>agent-runtime每10s向管理服务器发送心跳，携带CPU使用率、内存占用、eBPF探针状态和缓冲区事件数等运行指标。</p>
+<p><strong>（3）</strong><strong>自动离线检测：</strong>管理服务器后台goroutine以30s超时判定Agent离线，自动更新Agent状态为offline。</p>
+<p><strong>（4）</strong><strong>远程建议动作下发：</strong>管理服务器通过心跳响应返回suggested_action字段，支持7种建议动作类型：isolate（隔离）、restart_probe（重启探针）、ok（正常）、rollback_to:N（回滚至检查点 N）、task_done（任务完成信号）、create_checkpoint（创建检查点）、quota_exceeded（配额超限）。</p>
+<p><strong>（5）</strong><strong>四级</strong><strong>Agent</strong><strong>状态管理：</strong>支持 online、offline、suspicious（可疑）、degraded（已降级）四级状态，可通过API查询和修改。</p>
+<p><strong>（6）</strong><strong>Agent</strong><strong>远程配置下发：</strong>支持通过心跳响应下发检查点间隔和最大检查点数量等配置参数，无需登录Agent主机。</p>
+<h4 id="s342审计与可观测性">3.4.2审计与可观测性</h4>
+<p><strong>（1）</strong><strong>eBPF</strong><strong>内核级事件</strong><strong>采集：</strong>通过4类内核 tracepoints（sys_enter_openat、sys_enter_execve、sys_enter_connect、sys_enter_bind），以零侵入方式采集Agent的文件操作、进程执行、网络连接和Socket创建行为。</p>
+<p><strong>（2）</strong><strong>事件批量上传：</strong>agent-runtime维护容量10000条的环形缓冲区，每30s或满100条事件时触发批量HTTP上传，上传失败自动重新入队。</p>
+<p><strong>（3）</strong><strong>SDK</strong><strong>应用级插桩：</strong>提供Python SDK，通过trace_llm_call()上下文管理器和 wrap_openai()自动插桩函数，支持流式LLM响应的Token用量提取和Span自动生成。</p>
+<p><strong>（4）</strong><strong>WebSocket</strong><strong>实时推送：</strong>management-server通过单端点 GET /api/v1/ws/events提供WebSocket连接，支持4种事件类型——audit_event（审计事件）、risk_alert（风险告警）、alert_update（告警状态更新）、shadow_detection（Shadow 检测结果），前端仪表盘实时更新。</p>
+<p><strong>（5）</strong><strong>仪表盘聚合统计：</strong>GET /api/v1/dashboard/stats 返回Agent总数、在线/可疑Agent数、最近1小时事件速率、开放/严重告警数和最近告警列表。</p>
+<p><strong>（6）</strong><strong>ClickHouse</strong><strong> Span</strong><strong>列式存储：</strong>agentshield.spans表采用MergeTree引擎，按 (family_group_id, agent_id, start_time) 排序，按月分区，支持大规模Trace数据的高效存储与查询。</p>
+<p><strong>（7）</strong><strong>Hermes</strong><strong>会话级追踪：</strong>AgentShield Hermes插件注册5个生命周期钩子（会话开始、API 请求前后、会话结束、会话终结），实现Turn检测和每次API调用的独立Span生成，含Token用量。</p>
+<h4 id="s343风险评估与评分">3.4.3风险评估与评分</h4>
+<p><strong>（</strong><strong>1</strong><strong>）</strong><strong>规则引擎：</strong>内置3条评分规则——SensitivePathRule（敏感路径访问+0.5）、WriteActionRule（写操作+0.2）、NetworkAccessRule（网络访问+0.2~0.3），单事件总分上限1.0。</p>
+<p><strong>（2）</strong><strong>EMA </strong><strong>指数平滑：</strong>对Agent的历史评分进行指数移动平均（平滑因子 α=0.3），避免单次异常事件的误报。</p>
+<p><strong>（</strong><strong>3</strong><strong>）</strong><strong>三级阈值告警：</strong>EMA 分数≥0.30触发中等告警（medium），≥0.60触发高告警（high），≥0.80触发严重告警（critical），生成 RiskAlert并通过WebSocket推送。</p>
+<p><strong>（</strong><strong>4</strong><strong>）</strong><strong>ML</strong><strong>混合评分：</strong>ML模型权重w随训练数据量自适应变化：w=0.1（训练事件&lt; 200条），w=0.7（训练事件&gt;2000条），中间线性插值。最终分数= (1-w)×rule_score+w×ml_score。</p>
+<p><strong>（</strong><strong>5</strong><strong>）</strong><strong>CAE</strong><strong>行为嵌入：</strong>将审计事件编码为150维统一行为嵌入向量，维度划分——action 28维、resource 42维、attribute 30维、temporal 10维、agent identity 20维、residual 20维。</p>
+<p><strong>（</strong><strong>6</strong><strong>）</strong><strong>CAE</strong><strong>异常评分：</strong>基于Transformer-VAE对比自编码器（Contrastive Autoencoder），计算输入事件的重构误差，与训练阈值比较得出异常分数∈ [0,1]。</p>
+<p><strong>（</strong><strong>7</strong><strong>）</strong><strong>GNN</strong><strong>图异常检测：</strong>3 层GATConv（Graph Attention Network）+ Deep SVDD单类分类器，节点特征154维（150维CAE 嵌入+4维图统计量），异常分数∈ [0,1]。</p>
+<p><strong>（</strong><strong>8</strong><strong>）</strong><strong>CFG控制流图构建</strong><strong>：</strong>从事件序列构建轻量级有向图（action+resource_class双类节点，加权边，时间差属性），节点自动去重，用于结构级异常检测。</p>
+<p><strong>（</strong><strong>9</strong><strong>）</strong><strong>启发式降级评分：</strong>当ML Pipeline不可用或模型未加载时，自动回退到规则引擎逻辑进行评分，保证基本防护能力不中断。</p>
+<h4 id="s344策略执行">3.4.4策略执行</h4>
+<p><strong>（</strong><strong>1</strong><strong>）</strong><strong>OPA</strong><strong>远程策略评估：</strong>management-server通过HTTP POST至POST /v1/data/agentshield/audit调用OPA策略引擎，获取策略判定结果。</p>
+<p><strong>（2）</strong><strong>OPA</strong><strong>内置评估器：</strong>在离线或OPA不可用环境中，自动回退到进程内Rego 评估器，支持default、if、==、!=、not关键字，实现fail-closed安全策略。</p>
+<p><strong>（</strong><strong>3</strong><strong>）</strong><strong>策略包版本化管理：</strong>支持策略包的CRUD操作，策略类型包括opa_rego、gnn_policy、gnn_policy_light，含activate激活机制。</p>
+<p><strong>（</strong><strong>4</strong><strong>）</strong><strong>凭证泄露检测：</strong>正则模式覆盖OpenAI API Key（sk-...）、GitHub Personal Access Token（ghp_...）、AWS Access Key（AKIA...）、JWT Token和通用凭证模式，共8+类检测规则。</p>
+<p><strong>（</strong><strong>5</strong><strong>）</strong><strong>敏感路径访问控制：</strong>告警覆盖18+个系统关键路径——/etc/shadow、/root/、/proc/sys/、Docker socket（/var/run/docker.sock）、SSH密钥目录、各云平台凭证存储路径、数据库文件等。</p>
+<p><strong>（</strong><strong>6</strong><strong>）</strong><strong>网络访问控制：</strong>阻断RFC 1918私有IP段的直接访问；白名单允许17个已知LLM API端点（DeepSeek、OpenAI、Anthropic、Google、Mistral、Groq等）；安全端口白名单（443、80等）。</p>
+<p><strong>（</strong><strong>7</strong><strong>）</strong><strong>PII</strong><strong>个人信息检测：</strong>支持SSN（美国社会安全号码，含/不含连字符格式）、信用卡号（Visa/MasterCard/American Express/Discover，Luhn 校验）、电子邮箱地址、电话号码的正则检测。</p>
+<p><strong>（</strong><strong>8</strong><strong>）</strong><strong>金融数据检测：</strong>覆盖银行账号、路由号码（Routing Number）、CVV/CVC 安全码等金融敏感数据模式。</p>
+<p><strong>（</strong><strong>9</strong><strong>）</strong><strong>安全编码检测：</strong>识别代码中的明文凭证硬编码、弱哈希算法（MD5、SHA1）、批量数据导出命令、危险Shell模式（rm -rf /、curl | bash 等）。</p>
+<p><strong>（</strong><strong>10</strong><strong>）</strong><strong>Prompt</strong><strong>注入检测（</strong><strong>OWASP LLM01</strong><strong>）：</strong>覆盖Direct Override（直接指令覆盖）、Delimiter Injection（分隔符注入）、Role Play（角色扮演绕过）、Jailbreak（越狱提示）和Context Manipulation（上下文操纵）5类攻击模式。</p>
+<p><strong>（</strong><strong>11</strong><strong>）</strong><strong> </strong><strong>MCP</strong><strong>安全：</strong>检测Invisible Unicode（零宽字符等隐形 Unicode 攻击）、Hidden Instructions（隐藏指令）、Privilege Escalation（权限提升尝试）、Data Exfiltration（数据泄露模式）。</p>
+<p><strong>（</strong><strong>12</strong><strong>）</strong><strong>SQL</strong><strong>安全：</strong>检测破坏性操作（DROP TABLE、TRUNCATE、ALTER TABLE、GRANT）、无条件批量操作（DELETE/UPDATE缺少WHERE子句）、文件I/O操作（LOAD_FILE、INTO OUTFILE）。</p>
+<p><strong>（</strong><strong>13</strong><strong>）</strong><strong>沙箱逃逸检测：</strong>监控subprocess调用、os.system执行、ctypes动态库加载、eval/exec动态代码执行等沙箱逃逸模式。</p>
+<p><strong>（</strong><strong>14</strong><strong>）</strong><strong>三级审批策略：</strong>基于风险分数实施分级审批——Department 级别（risk &lt; 0.3，读操作自动通过）、Security级别（risk 0.3-0.6，写/执行操作需审批）、CISO 级别（risk 0.6-0.8，删除/授权/网络操作需审批）、risk ≥ 0.8关键操作无自动审批通道。</p>
+<h4 id="s345Token配额管理">3.4.5Token配额管理</h4>
+<p><strong>（</strong><strong>1</strong><strong>）</strong><strong>自动</strong><strong>Token</strong><strong>用量记录：</strong>从Span属性gen_ai.usage.prompt_tokens、gen_ai.usage.completion_tokens等标准字段自动提取每次LLM调用的Token用量。</p>
+<p><strong>（2）</strong><strong>可配置模型成本计算：</strong>支持per-model单价配置（精度至millicent），自动计算每次调用的成本。</p>
+<p><strong>（</strong><strong>3</strong><strong>）</strong><strong>多维度多周期</strong><strong>聚合：</strong>按Agent ID、Family Group ID、模型名称三个维度，聚合日、周、月、总计四个时间窗口的Token用量数据。</p>
+<p><strong>（</strong><strong>4</strong><strong>）</strong><strong>多层级配额强制执行：</strong>支持每Agent或每Family Group的日限额、周限额、月限额、总限额、每次请求限额共 5 种配额维度。</p>
+<p><strong>（</strong><strong>5</strong><strong>）</strong><strong>三级配额状态：</strong>ok（正常）、warned（警告，用量超过配置阈值比例）、blocked（已阻止，用量达到硬限额）。</p>
+<p><strong>（</strong><strong>6</strong><strong>）</strong><strong>自动配额告警：</strong>当Token用量接近或超过配置阈值时，自动生成 RiskAlert，纳入统一告警管理流程。</p>
+<p><strong>（</strong><strong>7</strong><strong>）</strong><strong>Hermes</strong><strong>离线用量上报：</strong>通过轮询Hermes state.db文件，捕获离线期间的 Token用量信息，实现会话级Token报告。</p>
+<h4 id="s346事件响应与修复">3.4.6事件响应与修复</h4>
+<p><strong>（</strong><strong>1</strong><strong>）</strong><strong>四级分级响应：</strong>low告警（聚合器5条/5分钟滑动窗口 → 升级为critical）、medium告警（执行策略回滚）、high告警（降级Agent状态为suspicious）、critical 告警（熔断Agent状态为degraded并确认告警）。</p>
+<p><strong>（2）</strong><strong>检查点</strong><strong>/</strong><strong>回滚引擎</strong><strong>：</strong>基于BLAKE3内容寻址的文件清单（Manifest）、差异备份（仅备份变更文件）和热注入恢复（无需停止 Agent 进程），实现最小化文件系统状态恢复。</p>
+<p><strong>（</strong><strong>3</strong><strong>）</strong><strong>回滚预览</strong><strong>：</strong>试运行模式（Dry Run），展示回滚将恢复的文件列表、将删除的文件列表和不变的文件列表，供人工审核后执行。</p>
+<p><strong>（</strong><strong>4</strong><strong>）</strong><strong>双模式检查点策略：</strong>Simple模式（任务步骤&lt; 5步时，在 floor(sqrt(n)) 位置创建单快照）、Hard模式（任务步骤≥5步时，按配置间隔AGENTSHIELD_CHECKPOINT_INTERVAL_STEPS创建定期快照）。</p>
+<p><strong>（</strong><strong>5</strong><strong>）</strong><strong>回滚循环</strong><strong>保护：</strong>最多允许3次连续回滚，超过后要求人工干预，防止Agent陷入"操作→回滚→操作→回滚"的无限循环。</p>
+<p><strong>（</strong><strong>6</strong><strong>）</strong><strong>Hermes</strong><strong>会话恢复：</strong>回滚时自动恢复Hermes session state文件和 AGENTS.md配置文件，确保Agent从一致的状态继续运行。</p>
+<p><strong>（</strong><strong>7</strong><strong>）</strong><strong>修复</strong><strong>Prompt</strong><strong>注入：</strong>回滚完成后自动向Agent的系统Prompt中注入修复指令，包含本次回滚的原因（风险描述）和安全路径指引。</p>
+<p><strong>（</strong><strong>8</strong><strong>）</strong><strong>事件触发式快照：</strong>当eBPF探针采集到高风险事件（事件分数 ≥ 0.7）时，agent-runtime自动创建预防性检查点，为可能的回滚提供恢复目标。</p>
+<p><strong>（</strong><strong>9</strong><strong>）</strong><strong>错误处理轮询：</strong>error-handler以10s为周期查询开放告警（GET /api/v1/alerts?status=open），确保告警从产生到处置的延迟不超过10s。</p>
+<h4 id="s347ShadowAgent检测">3.4.7Shadow Agent检测</h4>
+<p><strong>（</strong><strong>1</strong><strong>）</strong><strong>双端协同检测：</strong>网关侧（End 1，检测未授权 API 调用）和受管 Agent 主机侧（End 2，检测进程空间中的未管理 AI 进程）同时工作，互为补充。</p>
+<p><strong>（2）</strong><strong> 6</strong><strong>种检测分类与规则：</strong>ghost（完全无源码幽灵Agent，DAI001）、confirmed（已确认Shadow Agent，DAI002）、shadow_ai（Shadow AI 应用，DAI003）、zombie（已终止但残留的僵尸Agent，DAI004未管理检测）、unknown（无法归类的未知 Agent，DAI005）及DAI006综合判定[42]，共 6 条规则。</p>
+<p><strong>（</strong><strong>3</strong><strong>）</strong><strong>高风险框架识别：</strong>识别OpenClaw、AutoGPT、BabyAGI等已知高风险自主Agent框架的特征进程和网络行为。</p>
+<p><strong>（</strong><strong>4</strong><strong>）</strong><strong> </strong><strong>SaaS AI Provider</strong><strong>检</strong><strong>测：</strong>通过API调用特征识别未授权的SaaS AI服务提供商使用（未经批准的第三方AI API调用）。</p>
+<p><strong>（</strong><strong>5</strong><strong>）</strong><strong> </strong><strong>MCP Tool Vendor</strong><strong>检测：</strong>检测未授权的MCP（Model Context Protocol）工具供应商的使用，防止未管理的外部工具访问LLM上下文。</p>
+<p><strong>（</strong><strong>6</strong><strong>）</strong><strong>行为模式异常分析：</strong>基于Agent行为的统计特征（API 调用频率、操作类型分布、时间模式等）进行异常检测。</p>
+<p><strong>（</strong><strong>7</strong><strong>）</strong><strong>爆破半径（</strong><strong>Blast Radius</strong><strong>）评分：</strong>对检测到的Shadow Agent进行0-1范围内的量化影响力评估，综合考虑其访问的敏感资源、网络权限和数据范围。</p>
+<p><strong>（</strong><strong>8</strong><strong>）</strong><strong>扫描报告生成：</strong>GhostAgentScanner输出JSON格式的完整扫描报告，按检测分类（6类）和风险等级（4级）汇总计数。</p>
+<h4 id="s348网关安全">3.4.8网关安全</h4>
+<p><strong>（</strong><strong>1</strong><strong>）</strong><strong>HMAC-SHA256 Webhook</strong><strong>签名验证：</strong>使用预共享密钥对Webhook请求体进行HMAC-SHA256签名校验，Header格式X-Signature-256: sha256=&lt;hex_digest&gt;，常量时间比较防止时序攻击。</p>
+<p><strong>（2）</strong><strong>每租户</strong><strong>令牌桶限流</strong><strong>：</strong>基于X-Family-Group-ID Header进行每租户独立限流，默认速率100 req/s，突发容量200，防止单租户资源滥用。</p>
+<p><strong>（</strong><strong>3</strong><strong>）</strong><strong>Webhook </strong><strong>安全中继：</strong>验证通过的Webhook载荷通过Envoy TLS内部网络安全中继至management-server审计事件端点。</p>
+<h4 id="s349内核级安全">3.4.9内核级安全</h4>
+<p><strong>（</strong><strong>1</strong><strong>）</strong><strong>SELinux</strong><strong> </strong><strong>MAC</strong><strong>强制访问控制：</strong>agentshield.te类型强制策略文件定义AgentShield的SELinux安全上下文，限制Agent进程的操作域。</p>
+<p><strong>（2）</strong><strong> </strong><strong>Honeypot</strong><strong>诱饵防御：</strong>在Agent工作区内部署伪造凭证文件（/etc/shadow镜像、SSH私钥、AWS凭证文件），引诱攻击者访问并触发高危告警。</p>
+<p><strong>（</strong><strong>3</strong><strong>）</strong><strong>COW</strong><strong>块级快照</strong><strong>：</strong>基于设备映射器（Device Mapper）的写时复制（Copy-on-Write）块级文件系统快照，为检查点机制提供更高效的存储基础。</p>
+<h4 id="s3410部署与运维">3.4.10部署与运维</h4>
+<p><strong>（</strong><strong>1</strong><strong>）</strong><strong>8</strong><strong>台</strong><strong>服务容器化架构：</strong>management-server (Go) +serve-web.py+ML Pipeline (FastAPI) +React SPA (Vite)+Redis+ClickHouse+OPA+File Server，全部提供 Docker镜像。</p>
+<p><strong>（2）</strong><strong>7</strong><strong>组</strong><strong>Docker Compose Profile</strong><strong>：</strong>支持按场景灵活组合服务——full（全栈）、core（核心管理）、ml（ML 独立）、agent（Agent 开发）、prod（生产）、policy（策略开发）、graph（图分析）。</p>
+<p><strong>（</strong><strong>3</strong><strong>）</strong><strong>跨平台静态编译：</strong>agent-runtim通过Docker容器内musl工具链实现 x86_64-unknown-linux-musl完全静态编译，目标二进制约15MB，无运行时依赖。</p>
+<p><strong>（</strong><strong>4</strong><strong>）</strong><strong>systemd</strong><strong>原生集成：</strong>提供agent-runtime.service unit文件，支持systemctl enable --now一键部署，含能力限制（CapabilityBoundingSet）、安全加固（ProtectSystem=strict）和资源限制（LimitMEMLOCK=infinity）。</p>
+<p><strong>（</strong><strong>5</strong><strong>）</strong><strong>GitHub Actions CI</strong><strong>自动流水线：</strong>push main分支自动触发——并行执行Go test（race 检测）、Rust test（Linux target）、Python pytest → 构建musl 静态二进制+eBPF字节码→打包Docker镜像并推送至GHCR。</p>
+<p><strong>（</strong><strong>6</strong><strong>）</strong><strong>环境变量驱动</strong><strong>零文件</strong><strong>配置：</strong>全部组件通过AGENTSHIELD_*前缀环境变量配置，运行时不依赖任何配置文件，实现配置即环境的云原生部署方法。</p>
+</section>
+<section id="sec4"><h2>四、运行结果/应用效果</h2>
+<h3 id="s41系统运行目标">4.1系统运行目标</h3>
+<h4 id="s411总体目标">4.1.1总体目标</h4>
+<p>AgentShield旨在构建一个面向中小企业的、开源可自托管的AI Agent行为安全管控平台，覆盖Agent全生命周期——从资产发现、行为采集、风险评估到柔性处置的完整安全闭环。</p>
+<h4 id="s412七项量化指标">4.1.2七项量化指标</h4>
+<p class="tcap">表4-1：系统运行目标与量化指标</p>
+<div class="table-wrap"><table><tr><td>编号</td><td>运行目标</td><td>量化指标</td><td>对应功能模块</td></tr><tr><td>①</td><td>全资产自动发现与统一纳管</td><td>影子Agent检出率 &gt; 95%（GhostAgentScanner四层57个签名）</td><td>4.3.2</td></tr><tr><td>②</td><td>端到端行为感知</td><td>事件采集延迟&lt;500ms（eBPF→agent-runtime→ management-server→WebSocket推送）</td><td>4.3.4</td></tr><tr><td>③</td><td>多维度混合风险评分</td><td>告警准确率目标&gt;90%（规则+EMA+ML/GNN+OPA四层递进）</td><td>4.3.5.2</td></tr><tr><td>④</td><td>柔性防御不中断业务</td><td>COW快照回滚&lt;2s，四级处置（聚合/回滚/降级/熔断）</td><td>4.3.5.4</td></tr><tr><td>⑤</td><td>150维行为向量语义检测</td><td>CAE Embedding余弦相似度阈值判定语义漂移</td><td>4.3.5.2</td></tr><tr><td>⑥</td><td>自动化攻防对抗</td><td>AttackAgent生成对抗样本→ OPA策略自动更新（自进化闭环）</td><td>4.3.8</td></tr><tr><td>⑦</td><td>极低部署门槛</td><td>2核4G / Docker Compose 一键启动/双平台部署</td><td>4.2</td></tr></table></div>
+<h3 id="s42系统运行环境">4.2系统运行环境</h3>
+<h4 id="s421部署拓扑">4.2.1部署拓扑</h4>
+<p>系统采用双平台部署架构：Windows主机承担管理端服务，Linux VM承担 Agent端采集与执行，两者通过Tailscale组网实现安全互联。</p>
+<figure><img src="/assets/agentshield/image25.jpg" alt="报告插图" loading="lazy"><figcaption>图4-1：部署拓扑示例图</figcaption></figure>
+<p>两条核心数据链路：</p>
+<p>（1）链路A（LLM观测）：</p>
+<p>Hermes→tracer SDK→serve-web.py→ClickHouse→React SPA TracesPage</p>
+<p>（2）链路 B（安全审计）：</p>
+<p>eBPF探针→agent-runtime→management-server→OPA策略评估→ WebSocket推送→React SPA Dashboard<br></p>
+<h4 id="s422硬件与网络配置">4.2.2硬件与网络配置</h4>
+<p class="tcap">表4-2：硬件与网络配置表</p>
+<div class="table-wrap"><table><tr><td>节点</td><td>角色</td><td>配置</td><td>网络地址</td></tr><tr><td>Windows主机</td><td>管理端</td><td>2核4G+，Windows 11</td><td>Tailscale IP: 100.123.70.98</td></tr><tr><td>Linux VM</td><td>Agent 端</td><td>2核4G+，Ubuntu 22.04+</td><td>Tailscale IP: 100.68.106.60</td></tr></table></div>
+<h4 id="s423软件技术栈">4.2.3软件技术栈</h4>
+<p><strong>1. </strong>管理端（Windows主机）：</p>
+<p class="tcap">表4-3：管理端软件技术栈（Windows主机）</p>
+<div class="table-wrap"><table><tr><td>组件</td><td>语言 / 框架</td><td colspan="2">版本要求</td><td>端口</td><td>用途</td></tr><tr><td>management-server</td><td>Go (net/http)</td><td>Go 1.25+</td><td colspan="2">:8080</td><td>核心管理服务，40+REST API</td></tr><tr><td>serve-web.py</td><td>Python (http.server)</td><td>Python 3.11+</td><td colspan="2">:8081</td><td>SPA代理+ClickHouse Span摄入与查询</td></tr><tr><td>OPA</td><td>Rego</td><td>Docker 部署</td><td colspan="2">:8181</td><td>策略引擎（13类规则，250+行Rego）</td></tr><tr><td>Redis</td><td>Redis Server</td><td>Docker 部署</td><td colspan="2">:6379</td><td>缓存allkeys-lru</td></tr><tr><td>ClickHouse</td><td>ClickHouse Server</td><td>本地安装</td><td colspan="2">:8123</td><td>Span/Trace时序列存</td></tr><tr><td>React SPA</td><td>TypeScript (React+Vite + ECharts)</td><td>Node.js 18+</td><td colspan="2">:5173</td><td>运维可视化仪表盘</td></tr></table></div>
+<p><strong>2. </strong><br>Agent端（Linux VM）：</p>
+<p class="tcap">表4-4：Agent端软件技术栈（Linux VM）</p>
+<div class="table-wrap"><table><tr><td>组件</td><td>语言 / 框架</td><td>说明</td></tr><tr><td>agent-runtime</td><td>Rust (Tokio)</td><td>核心守护进程，systemd托管，内存安全+零成本抽象</td></tr><tr><td>eBPF Probes</td><td>Rust </td><td>4 个内核 tracepoint：openat / execve / connect / bind</td></tr><tr><td>GhostAgentScanner</td><td>Python (Typer + AST)</td><td>四层影子Agent检测（代码/网络/容器/端点）</td></tr><tr><td>agentshield_tracer.py</td><td>Python (OTel SDK)</td><td>应用层LLM调用追踪，生成OTLP兼容Span</td></tr><tr><td>Hermes</td><td>AI Agent</td><td>被管控的目标Agent运行时</td></tr></table></div>
+<p>跨节点通信协议：Tailscale组网，REST API（主要数据通路+WebSocket（实时事件推送）。</p>
+<h3 id="s43系统运行效果">4.3系统运行效果</h3>
+<h4 id="s431用户登录与注册">4.3.1用户登录与注册</h4>
+<p><strong>1. </strong>功能概述</p>
+<p>AgentShield系统的用户登录功能，支持用户先选择对应身份（监管员或普通员工），再输入用户名与密码完成登录操作。用户选择身份、填写账号信息后，点击「登录」按钮即可提交请求；系统会对输入的用户名和密码进行处理，并与后台存储的SM3散列值进行比对，校验通过后，将自动跳转至与用户身份匹配的管理页面。若用户尚未注册账户，可点击界面中的「注册新账户」按钮，按指引完成注册流程；若存在忘记密码、需重置密码等情况，也可点击「忘记密码」选项，按对应流程操作即可完成密码相关处理。</p>
+<figure><img src="/assets/agentshield/image26.jpg" alt="报告插图" loading="lazy"><figcaption>图4-2：用户登录界面</figcaption></figure>
+<figure><img src="/assets/agentshield/image27.jpg" alt="报告插图" loading="lazy"><figcaption>图4-3：登陆成功后进入系统首页</figcaption></figure>
+<p><strong>2. </strong>最终效果</p>
+<p>该系统的登录与注册模块不仅能正确实现用户登录和注册的基本功能，还能防御常见的SQL注入攻击，在保证功能可用的前提下，充分兼顾了安全性。</p>
+<h4 id="s432Agent资产统一纳管与影子发现">4.3.2Agent资产统一纳管与影子发现</h4>
+<p><strong>1. </strong>功能概述</p>
+<p>AgentShield采用两级资产组织模型——FamilyGroup（安全域）到Agent（个体），实现对企业内所有AI Agent的统一纳管。系统支持两条资产发现路径：一是主动注册，Agent首次连接management-server时通过POST /api/v1/agents/register自动完成注册，服务端分配唯一标识并持久化入库；二是被动发现，通过GhostAgentScanner对未被主动注册的“影子Agent”进行周期性扫描识别，确保无遗漏。</p>
+<p><strong>2. </strong>资产纳管与列表管理</p>
+<p>Agent注册成功后，自动出现在管理端的资产列表中。列表页支持按Agent运行状态进行快速筛选，提供“全部/在线/离线/可疑/已降级”五种视图，方便运维人员快速定位目标Agent。每个Agent条目展示其ID、所属FamilyGroup、运行状态、最近心跳时间等关键信息。</p>
+<figure><img src="/assets/agentshield/image28.jpg" alt="报告插图" loading="lazy"><figcaption>图4-4：Agent资产列表页</figcaption></figure>
+<p>展示已注册Agent的在线状态与FamilyGroup分组，顶部状态栏支持按运行状态快速筛选。</p>
+<figure><img src="/assets/agentshield/image29.jpg" alt="报告插图" loading="lazy"><figcaption>图4-5：已注册Agent信息快速筛选</figcaption></figure>
+<p>还可查看对应家庭组详细信息：</p>
+<figure><img src="/assets/agentshield/image30.jpg" alt="报告插图" loading="lazy"><figcaption>图4-6：已注册Agent家庭组详细信息</figcaption></figure>
+<p>点击对应Agent查看更详细的信息：</p>
+<figure><img src="/assets/agentshield/image31.jpg" alt="报告插图" loading="lazy"><figcaption>图4-7：已注册Agent详细信息</figcaption></figure>
+<p><strong>3. </strong>影子 Agent 发现机制</p>
+<p>对于未主动注册的影子Agent，系统通过两条路径实现被动发现：</p>
+<p class="li"><strong>管理端扫描：</strong>GhostAgentScanner执行四层交叉扫描——代码层通过 AST分析匹配57个AI框架签名（LangChain、CrewAI、AutoGen、OpenAI SDK等），网络层通过psutil实时观察进程的AI API外连行为，容器层通过K8s API和Tetragon eBPF监控容器内Agent进程，端点层通过 osquery查询已安装的AI相关软件包。四层结果交叉关联后，将检测发现分为三级：代码层命中且网络/容器层活跃的判定为CONFIRMED（已确认），仅网络/容器层活跃而无源码匹配的判定为GHOST（幽灵Agent，最高风险），仅代码层命中的判定为UNKNOWN（待确认）。</p>
+<p class="li"><strong>员工端扫描：</strong>agent-runtime内置ShadowDetector模块，默认每300秒调用GhostAgentScanner对工作区执行一次扫描，检测结果以action: “shadow_detection”类型的审计事件自动上报management-server，服务端持久化后对GHOST及critical级别的发现自动生成风险告警。</p>
+<figure><img src="/assets/agentshield/image32.jpg" alt="报告插图" loading="lazy"><figcaption>图4-8：影子Agent 检测页面总览</figcaption></figure>
+<p><strong>4. </strong>影子检测结果查询与多维筛选</p>
+<p>影子检测结果页提供四维筛选能力，支持运维人员从不同角度快速定位目标检测记录：</p>
+<p class="li"><strong>分类筛选：</strong>按检测分类过滤，可选值包括 ghost（幽灵 Agent）、confirmed（已确认）、unknown（待确认）、shadow_ai（影子 AI）、zombie（僵尸 Agent）</p>
+<p class="li"><strong>风险等级筛选：</strong>按 critical / high / medium / low 四级过滤</p>
+<p class="li"><strong>来源筛选：</strong>按检测来源过滤，区分为 gateway（网关侧发现）和 managed（被管理端上报）</p>
+<p class="li"><strong>处理状态筛选：</strong>按处置进度过滤，可选 unresolved（未处理）、acknowledged（已确认）、resolved（已解决）</p>
+<p>页面顶部的统计卡片展示各分类的检测数量，点击可一键快捷筛选对应类别。检测结果列表通过 WebSocket 实时推送更新，新发现的影子 Agent 自动刷新到列表中，无需手动刷新页面。</p>
+<figure><img src="/assets/agentshield/image33.jpg" alt="报告插图" loading="lazy"><figcaption>图4-9：影子Agent 检测结果快速筛选</figcaption></figure>
+<p><strong>5. </strong>检测示例演示</p>
+<p class="li">预先在被监控机中下载Claude框架，并拒绝注册</p>
+<p class="li">触发每300s的自动扫描，发现未注册的Claude Agent</p>
+<figure><img src="/assets/agentshield/image35.jpg" alt="报告插图" loading="lazy"><figcaption>图4-11：检测到未注册的Claude并点击确认</figcaption></figure>
+<p>管理员可对检测结果进行逐条处置，形成"发现 → 确认 → 处置"的完整闭环。处置状态流转为：unresolved（发现待处理）→ acknowledged（人工确认）→ remediated（已修复）或 dismissed（误报排除）。</p>
+<p><strong>6. </strong>准确率与性能</p>
+<p class="tcap">表4-5：影子 Agent 检测准确率与性能指标</p>
+<div class="table-wrap"><table><tr><td>指标</td><td>数值</td><td>说明</td></tr><tr><td>框架签名覆盖</td><td>###</td><td>覆盖 LangChain、CrewAI、AutoGen、OpenAI SDK、Anthropic SDK 等主流框架</td></tr><tr><td>AI API 端点识别</td><td>20+ 个</td><td>覆盖 OpenAI、Anthropic、DeepSeek 等主要 LLM 服务商</td></tr><tr><td>影子 Agent 检出率目标</td><td>&gt; 95%</td><td>实际测试了Hermes、Claude Code、CodeX、Openclaw这四种主流Agent，均被成功检出</td></tr><tr><td>分类准确率目标</td><td>&gt; 90%</td><td>CONFIRMED / GHOST / UNKNOWN 三级分类</td></tr><tr><td>周期扫描间隔</td><td>300s（可配置）</td><td>agent-runtime ShadowDetector 默认频率</td></tr><tr><td>扫描资源占用</td><td>CPU &lt; 3%，内存 &lt; 50MB</td><td>后台低优先级执行，不影响 Agent 正常运行</td></tr></table></div>
+<p>综合以上指标，影子Agent检测模块在CPU占用低于3%的资源开销下，依托57个框架签名与20+个API 端点的覆盖面，能够在不影响业务正常运行的前提下实现令人满意的检测准确率。</p>
+<h4 id="s433双域权限映射企业IAM集成">4.3.3双域权限映射（企业 IAM 集成）</h4>
+<p><strong>1. </strong>功能概述</p>
+<p>该模块基于ABAC与多模型融合思想，通过三栏式Web可视化界面，将主体身份、企业分级资产（L0-L3）、Agent内核安全标签（完整性/机密性等级）及动态通信信道有机整合，为企业IAM集成提供了直观易用的管理入口。个人用户可快速切换Agent实例、查看当前权限与安全状态，并通过拖拽式交互完成即时授权（JIT）：当资产等级高于Agent等级时，系统引导用户提升等级并设置有效期，同时自动关闭低级别通信信道，防止高敏感数据外泄；此外还支持对资产的操作限制与信道绑定，实现细粒度控制。总而言之，该模块让用户可以方便地通过Web页面提供的操作接口实Agent运行容器内本地文件资源与企业远端数据资源的统一权限管控，落地最小权限与零信任默认拒绝原则。</p>
+<p><strong>2. </strong>基本页面布局介绍</p>
+<p>进入系统，点击侧边栏“我的权限”，进入“我的权限”页面。</p>
+<figure><img src="/assets/agentshield/image36.jpg" alt="报告插图" loading="lazy"><figcaption>图4-12：页面总览</figcaption></figure>
+<p><strong>页面布局逻辑：</strong></p>
+<p>页面采用三栏式结构，对应安全访问控制模型中的三大核心要素：</p>
+<p class="li"><strong>左侧（主体身份与客体资源）：</strong>定义“谁在操作”以及“有哪些资源可供操作”。</p>
+<p class="li"><strong>中间（受控</strong><strong>Agent</strong><strong>状态与赋能）：</strong>实时展示Agent主体的内核安全标签，并作为动态授权的交互核心。</p>
+<p class="li"><strong>右侧（合</strong><strong>规</strong><strong>外发通道）：</strong>对应访问控制中的出口节点，基于机密性等级动态调整Agent的通信边界。</p>
+<p><strong>各部分属性介绍：</strong></p>
+<p><strong>1. </strong>左侧面板：个人身份与个人所有的企业权限资产列表</p>
+<figure><img src="/assets/agentshield/image37.jpg" alt="报告插图" loading="lazy"><figcaption>图4-13：个人身份</figcaption></figure>
+<p>展示当前登录用户（如：张三）的详尽信息，包括全局唯一标识（ID）、所属部门（安全合规部）及职位。右侧的“VERIFIED”与盾牌图标代表该身份已通过企业IAM系统的SPIFFE身份认证，作为权限分发的信任根。</p>
+<p><strong>2. </strong>我的企业权限资产 (Vault)：</p>
+<p>该区域展示企业IAM授予该用户访问的远端数据资产:</p>
+<figure><img src="/assets/agentshield/image38.jpg" alt="报告插图" loading="lazy"><figcaption>图4-14：企业权限资产分级呈现</figcaption></figure>
+<p>系统根据数据敏感度将其映射为四个等级：</p>
+<p class="li"><strong>L3 (</strong><strong>绝密</strong><strong>)</strong><strong>：</strong>如Q3财务审计报表。</p>
+<p class="li"><strong>L2 (</strong><strong>重要</strong><strong>)</strong><strong>：</strong>如客户基本信息。</p>
+<p class="li"><strong>L1 (</strong><strong>内部</strong><strong>)</strong><strong>：</strong>如员工通讯录。</p>
+<p class="li"><strong>L0 (</strong><strong>公开</strong><strong>)</strong><strong>：</strong>如公开技术文档。</p>
+<p>此列表构成了Agent授权的“权限天花板”，即Agent获得的授权不可超过用户本身的资产范围。</p>
+<p><strong>3. </strong>中间面板：Agent状态与赋能区</p>
+<figure><img src="/assets/agentshield/image39.jpg" alt="报告插图" loading="lazy"><figcaption>图4-15：中间面板</figcaption></figure>
+<p class="li"><strong>Agent</strong><strong>实例选择：</strong>顶部支持在多个Agent实例（如AuditBot、ResearchBot、CodingBot）间快速切换，实现多任务并行的独立权限隔离。</p>
+<p class="li"><strong>内核标签仪表盘：</strong>实时映射内核LSM模块中的主体二元安全上下文：</p>
+<p>①MAC完整性(IC)：图中显示为I3（高完整性），代表该Agent进程受到内核 IMA/EVM 保护，具备极高的抗篡改能力。</p>
+<p>②机密性等级(CC)：当前为L1（内部），代表Agent目前持有访问低敏感数据的许可。</p>
+<p class="li"><strong>系统角色：</strong>绑定为“审计专家”，对应预设的RBAC角色权限。</p>
+<p class="li"><strong>授权交互区：</strong>“持有权限清单”实时滚动展示已激活的权限。底部的“拖动赋值区(Dropping Zone)”是JIT授权的核心交互点，支持将左侧资产拖入以触发即时提权。</p>
+<p><strong>4. </strong>右侧面板：动态通信信道列表</p>
+<figure><img src="/assets/agentshield/image40.jpg" alt="报告插图" loading="lazy"><figcaption>图4-16：右侧面板——通信信道列表</figcaption></figure>
+<p>系统实时列出Agent可用的网络外发渠道。每个渠道均绑定了客体机密性标签（CL）。避免高机密性Agent通过低机密性的网络外发渠道泄密。</p>
+<p><strong>3. </strong>授权实例展示</p>
+<p><strong>1. </strong>通过企业IAM认证平台登录</p>
+<figure><img src="/assets/agentshield/image41.jpg" alt="报告插图" loading="lazy"><figcaption>图4-17：通过企业统一身份认证登录该系统</figcaption></figure>
+<p><strong>2. </strong>查看目前权限/导入新权限</p>
+<figure><img src="/assets/agentshield/image42.jpg" alt="报告插图" loading="lazy"><figcaption>图4-18：用户当前权限</figcaption></figure>
+<p class="li">用户查看目前可使用的权限，选择与工作相关的权限准备授权。</p>
+<p class="li">用户可通过红框中的“+”导入权限，也可以通过“+”旁的刷新符刷新权限列表。</p>
+<p><strong>3. </strong>选择要授予权限的Agent</p>
+<figure><img src="/assets/agentshield/image43.jpg" alt="报告插图" loading="lazy"><figcaption>图4-19：用户可用Agent列表</figcaption></figure>
+<figure><img src="/assets/agentshield/image44.jpg" alt="报告插图" loading="lazy"><figcaption>图4-20：Agent详细属性</figcaption></figure>
+<p>用户根据自己的需求选择Agent，选择后可查看对应Agent当前的机密性、完整性等级，系统角色，拥有的权限和权限剩余时间以及可使用的通信信道列表。</p>
+<p><strong>4. </strong>授予权限</p>
+<figure><img src="/assets/agentshield/image45.jpg" alt="报告插图" loading="lazy"><figcaption>图4-21：将对应权限选中托至Dropping Zone区域</figcaption></figure>
+<figure><img src="/assets/agentshield/image46.jpg" alt="报告插图" loading="lazy"><figcaption>图4-22：对应权限资产机密性高于Agent本身机密性的情况</figcaption></figure>
+<p>若对应权限资产机密性高于Agent本身的机密性，用户可选择放弃授权或提升Agent机密性到对应级别。若决定要授权，用户需要指定授权有效期（Agent本身机密性大于等于权限资产机密性时也需设置，默认为24小时）。</p>
+<figure><img src="/assets/agentshield/image47.jpg" alt="报告插图" loading="lazy"><figcaption>图4-23：Agent机密性提升</figcaption></figure>
+<figure><img src="/assets/agentshield/image48.jpg" alt="报告插图" loading="lazy"><figcaption>图4-24：可用通信信道减少</figcaption></figure>
+<p>授权成功后，Agent机密性改变，低于该机密性级别的通信信道将被关闭。</p>
+<p><strong>5. </strong>更详细的安全配置</p>
+<figure><img src="/assets/agentshield/image49.jpg" alt="报告插图" loading="lazy"><figcaption>图4-25：更详细的安全配置</figcaption></figure>
+<p>用户可以对对应资产进行操作限制，避免Agent修改文件内容，破坏文件完整性；也可以自由定义该资产的流通信道，避免文件泄密；同时还可以，决定是否将该资产贡献给统一用户的其他Agent使用。</p>
+<p><strong>3. </strong>总结</p>
+<p>“双域权限映射”模块通过三栏式Web可视化界面，以可视化、低门槛的操作方式，既帮助企业落地最小权限与零信任默认拒绝原则，也让个人用户能够便捷地授予权限并实时掌握授权状态，达成了安全管控与用户体验的统一。</p>
+<h4 id="s434双通道探针实时Agent行为采集">4.3.4双通道探针实时 Agent行为采集</h4>
+<h5 id="s4341应用层LLM调用追踪Tracer">4.3.4.1应用层 LLM 调用追踪 (Tracer)</h5>
+<p><strong>1. </strong>功能概述</p>
+<p>agentshield_tracer.py是AgentShield提供的一个零侵入Python SDK[43]，通过装饰器（Decorator）和上下文管理器（Context Manager）模式拦截Agent框架的LLM调用和工具执行，自动生成OTLP（OpenTelemetry Protocol）兼容[44]的Span数据。该模块与eBPF内核探针共同构成“双通道”采集体系中的应用层通道，负责捕获Agent的思维过程——即Agent调用了哪个模型、传入了什么参数、获得了什么响应、消耗了多少 Token。</p>
+<p><strong>2. </strong>接入方式及数据链路</p>
+<p>SDK接入仅需两步：首先调用 init_tracer() 初始化连接，指定Agent ID、所属 FamilyGroup及管理端地址；然后调用 wrap_openai() 包装OpenAI客户端，此后所有经由该客户端发起的LLM API调用均会自动生成Span并上报，无需修改业务代码。对于非OpenAI的自定义调用，也可使用@trace_llm_call装饰器手动标注需要追踪的函数。</p>
+<figure><img src="/assets/agentshield/image50.jpg" alt="报告插图" loading="lazy"><figcaption>图4-26：Tracer SDK 接入代码示例</figcaption></figure>
+<p>Span数据通过POST /api/v1/spans端点直接写入ClickHouse的 agentshield.spans表（列式存储，支持高效的时序聚合查询），绕过Go后端的处理链路以降低写入延迟。运维人员可在React SPA的TracesPage中按trace_id查看完整的LLM调用链路。页面左侧边栏展示FamilyGroup→Agent树状结构，支持按Agent筛选Trace；主区域以可折叠卡片形式展示三级Span树（Root → Turn → API），点击最内层的API Span可查看prompt、completion详情及Token消耗。页面每10秒自动刷新，确保运维人员看到最新的调用数据。</p>
+<p><strong>3. </strong>Span数据结构</p>
+<p class="tcap">表4-6：Span 字段说明</p>
+<div class="table-wrap"><table><tr><td>字段</td><td>类型</td><td>说明</td></tr><tr><td>trace_id</td><td>string</td><td>全局唯一追踪ID，关联一个Agent任务的完整生命周期</td></tr><tr><td>span_id</td><td>string</td><td>当前操作的唯一标识</td></tr><tr><td>name</td><td>string</td><td>操作名称，如openai.chat.completions.create</td></tr><tr><td>start_time</td><td>timestamp</td><td>操作开始时间，精确到微秒</td></tr><tr><td>end_time</td><td>timestamp</td><td>操作结束时间，精确到微秒</td></tr><tr><td>duration</td><td>number</td><td>操作耗时（微秒）</td></tr><tr><td>attributes.gen_ai.request.model</td><td>string</td><td>调用的模型名称，如gpt-4o</td></tr><tr><td>attributes.gen_ai.system</td><td>string</td><td>模型供应商，如openai、anthropic</td></tr><tr><td>attributes.token_usage</td><td>object</td><td>Token用量信息（prompt / completion）</td></tr></table></div>
+<p><strong>4. </strong>实例演示</p>
+<p>进入系统，点击侧边栏的“链路追踪”进入链路追踪页面。</p>
+<figure><img src="/assets/agentshield/image51.jpg" alt="报告插图" loading="lazy"><figcaption>图4-27：链路追踪页面总览</figcaption></figure>
+<p>运维人员可在该页面中按trace_id查看完整的LLM调用链路，支持按Agent 筛选，展开单条Span可查看prompt、completion详情及Token消耗。</p>
+<p>下面在被监控端发送两条消息，用于演示：</p>
+<figure><img src="/assets/agentshield/image52.jpg" alt="报告插图" loading="lazy"><figcaption>图4-28：在被监控端发送消息（一）</figcaption></figure>
+<figure><img src="/assets/agentshield/image53.jpg" alt="报告插图" loading="lazy"><figcaption>图4-29：在被监控端发送消息（二）</figcaption></figure>
+<p>可以观察到，所有的对话信息均已展示出来， </p>
+<figure><img src="/assets/agentshield/image54.jpg" alt="报告插图" loading="lazy"><figcaption>图4-30：在被监控端发送消息（二）</figcaption></figure>
+<figure><img src="/assets/agentshield/image55.jpg" alt="报告插图" loading="lazy"><figcaption>图4-31：前端Span结构说明</figcaption></figure>
+<p>Root Span对应一次Agent会话，Turn Span对应会话中的每一轮对话交互，API Span为每轮交互中的具体LLM调用。当数据不含Turn层级时（旧版本兼容），系统自动退化为两级结构（Root→API），确保向前兼容。</p>
+<p>每个Span以每次对话的第一段prompt为标题，以每次交互为单位进行组织，便于运维人员快速定位目标记录。点击某条Span可查看该次对话的详细内容。</p>
+<p>点击可进入详情页面，查看详细信息。</p>
+<figure><img src="/assets/agentshield/image56.jpg" alt="报告插图" loading="lazy"><figcaption>图4-32：点击查看对话详细内容</figcaption></figure>
+<p>在详情页面中，可以查看到完整的系统提示词，了解该会话中Agent被赋予的角色设定和行为约束。</p>
+<figure><img src="/assets/agentshield/image57.jpg" alt="报告插图" loading="lazy"><figcaption>图4-33：查看系统提示词</figcaption></figure>
+<p>以更复杂的任务为例，Agent在执行过程中会产生多步推理和多次工具调用。详情页展示了Agent的工作流程概览，清晰呈现了从接收任务到完成执行的完整链路。</p>
+<figure><img src="/assets/agentshield/image58.jpg" alt="报告插图" loading="lazy"><figcaption>图4-34：查看Agent工作流程概览</figcaption></figure>
+<p>进一步展开，还可以看到Agent的工具调用全流程，包括每次工具调用的输入参数、执行结果以及调用之间的推理过程，为排查Agent异常行为提供了完整的上下文信息。</p>
+<figure><img src="/assets/agentshield/image59.jpg" alt="报告插图" loading="lazy"><figcaption>图4-35：查看Agent工具调用全流程</figcaption></figure>
+<p><strong>5. </strong>性能特征</p>
+<p class="tcap">表4-7：Tracer SDK性能特征</p>
+<div class="table-wrap"><table><tr><td>指标</td><td>数值</td><td>说明</td></tr><tr><td>CPU 开销</td><td>&lt; 1%</td><td>SDK仅在LLM调用前后记录时间戳与属性，计算量极小</td></tr><tr><td>内存开销</td><td>&lt; 10MB</td><td>Span数据在内存中短暂缓存，异步发送后即释放</td></tr><tr><td>接入方式</td><td>##</td><td>零侵入，wrap_openai() 包装即可，无需修改业务代码</td></tr><tr><td>数据格式</td><td>##</td><td>OTLP兼容 Span，字段完整，可对接主流可观测性平台</td></tr><tr><td>写入路径</td><td>##</td><td>直写ClickHouse，绕过Go后端，降低链路延迟</td></tr><tr><td>异步上报</td><td>##</td><td>Span生成与网络传输异步执行，不阻塞Agent主流程</td></tr><tr><td>链路关联</td><td>##</td><td>trace_id串联多次调用，支持与eBPF事件通过 agent_id+时间窗口关联</td></tr></table></div>
+<p>综合以上特征，应用层LLM调用追踪模块以不到1% 的CPU开销和低于10MB的内存占用，在不干扰Agent正常运行的前提下，完整捕获了LLM调用的模型、参数、响应与Token消耗等关键信息，为后续的风险分析、用量统计和全链路追溯提供了可靠的数据基础。</p>
+<h5 id="s4342内核层系统调用捕获eBPF">4.3.4.2内核层系统调用捕获 (eBPF)</h5>
+<p><strong>1. </strong>功能概述</p>
+<p>AgentShield在Linux内核层部署了4个 eBPF 程序，基于Rust/Aya框架编写，分别挂载到文件操作、进程执行、网络连接和端口绑定四类关键系统调用的入口点（sys_enter_* tracepoint）。该模块在内核态直接捕获Agent进程的实际系统行为，与应用层Tracer共同构成"双通道"采集体系中的内核层通道。其核心优势在于不可绕过性——eBPF程序运行在内核上下文中，先于任何用户态代码获取控制权，即使Agent进程被攻击者完全控制，也无法隐藏或篡改其系统调用记录。</p>
+<p><strong>2. </strong>四个Tracepoint</p>
+<p>系统在以下四个内核系统调用入口点挂载eBPF探针，覆盖Agent最典型的安全敏感行为：</p>
+<p class="tcap">表4-8： eBPF Tracepoint与捕获能力</p>
+<div class="table-wrap"><table><tr><td>Tracepoint</td><td>捕获内容</td><td>上报 Action</td><td>典型分析场景</td></tr><tr><td>sys_enter_openat</td><td>打开文件路径+flags</td><td>read/write（用户态按flags 判定）</td><td>检测敏感文件读写（/etc/shadow、~/.ssh/）</td></tr><tr><td>sys_enter_execve</td><td>可执行文件路径+argv[0]</td><td>exec</td><td>检测未授权进程执行、反向Shell</td></tr><tr><td>sys_enter_connect</td><td>目标 sockaddr（IP:Port）</td><td>network_connect</td><td>检测数据外泄、C2 通信、SSRF</td></tr><tr><td>sys_enter_bind</td><td>绑定 sockaddr</td><td>socket_create</td><td>检测未授权服务端口监听</td></tr></table></div>
+<p>其中sys_enter_openat的Action需要用户态根据flags参数判定为读操作还是写操作，其余三个tracepoint的Action直接映射。</p>
+<p><strong>3. </strong>数据链路</p>
+<p>eBPF事件的完整处理链路如下：内核tracepoint触发→eBPF 程序填充 ProbeEvent→Perf Buffer传递到用户态→agent-runtime解析并写入环形缓冲区（容量10,000条）→按配置的批量大小和间隔上传至management-server→Risk Engine进行规则评分、EMA平滑和OPA策略评估 → 评估结果通过WebSocket实时推送至Dashboard。</p>
+<p>agent-runtime在采集阶段支com白名单过滤机制，通过 AGENTSHIELD_PROBE_COMM_ALLOWLIST环境变量配置允许采集的进程名列表（如python3,node），避免无关进程的系统调用事件造成数据噪声和存储浪费。</p>
+<p><strong>4. </strong>实例演示</p>
+<p>进入系统，点击侧边栏的“实时监控”进入实时监控页面。</p>
+<figure><img src="/assets/agentshield/image60.jpg" alt="报告插图" loading="lazy"><figcaption>图4-36：进入“实时监控”页面</figcaption></figure>
+<figure><img src="/assets/agentshield/image61.jpg" alt="报告插图" loading="lazy"><figcaption>图4-37：“实时监控”页面总览</figcaption></figure>
+<p>该页面支持对实时监控的事件进行“一键导出”和“快速搜索”，同时支持调整告警阈值，以避免因阈值过低产生假阳性告警，或因阈值过高导致攻击发生而未被告警。</p>
+<figure><img src="/assets/agentshield/image62.jpg" alt="报告插图" loading="lazy"><figcaption>图4-38：“实时监控”页面支持的快捷功能</figcaption></figure>
+<figure><img src="/assets/agentshield/image63.jpg" alt="报告插图" loading="lazy"><figcaption>图4-39：一键导出安全事件报告</figcaption></figure>
+<p>支持“一键导出”功能，“一键导出”可精确到小时，并支持多种格式。</p>
+<figure><img src="/assets/agentshield/image64.jpg" alt="报告插图" loading="lazy"><figcaption>图4-40：阈值设定功能</figcaption></figure>
+<p>阈值设定使用拖动示交互，方便用户操作，在被监控端触发一次包含文件操作的Agent任务，使Agent执行文件读写等操作。</p>
+<figure><img src="/assets/agentshield/image65.jpg" alt="报告插图" loading="lazy"><figcaption>图4-41：被监控端 Agent 执行包含文件操作的任务</figcaption></figure>
+<figure><img src="/assets/agentshield/image66.jpg" alt="报告插图" loading="lazy"><figcaption>图4-42：Dashboard展示eBPF采集的系统调用事件</figcaption></figure>
+<p>返回管理端Dashboard，可以观察到安全事件列表中出现了eBPF探针采集到的系统调用事件，每条事件包含进程名、系统调用类型、目标文件路径等详细信息。</p>
+<p><strong>5. </strong>安全特性</p>
+<p>内核层eBPF探针具备三重安全保障，使其成为Agent行为采集的可信数据源：</p>
+<p class="tcap">表4-9：eBPF探针安全特性</p>
+<div class="table-wrap"><table><tr><td>特性</td><td>说明</td><td>防御场景</td></tr><tr><td>不可绕过性</td><td>eBPF程序挂载在内核系统调用入口点（sys_enter_*），先于用户态代码获取控制权</td><td>即使攻击者通过ptrace注入或 LD_PRELOAD劫持篡改用户态行为，探针仍能捕获真实系统调用</td></tr><tr><td>不可拦截性</td><td>使用bpf_probe_read_user_str()直接从用户态内存读取数据，读取过程在内核层面完成</td><td>Agent进程无法拦截或修改内核态的数据读取过程</td></tr><tr><td>不可篡改性</td><td>ProbeEvent在内核态由eBPF程序直接填充，通过Perf Buffer传递到用户态</td><td>Agent进程无法修改已生成的事件数据</td></tr></table></div>
+<p>综合以上特征，内核层系统调用捕获模块通过4个eBPF Tracepoint覆盖了Agen最典型的安全敏感行为（文件操作、进程执行、网络连接、端口绑定），通过不可绕过、不可拦截、不可篡改的三重安全保障，为Agent行为安全审计提供了可信赖的内核级数据源。</p>
+<h5 id="s4343步数追踪与自动快照StepTracker">4.3.4.3步数追踪与自动快照 (StepTracker)</h5>
+<p><strong>1. </strong>功能概述</p>
+<p>AgentShield在agent-runtime中实现了基于Rust原子操作的StepTracker模块，用于实时追踪Agent任务的执行步数，并根据任务复杂度自动决策快照时机。该模块是闭环治理的核心保障——当Agent任务执行失败时，系统能够自动回滚到最近的健康快照，实现“断点续跑”；当任务成功完成时，自动清理所有中间快照，避免磁盘空间浪费。StepTracker与Supervisor（进程管理）、Heartbeat（心跳上报）、CheckpointManager（快照存储）协同工作，构成了从步数感知到快照创建、从失败检测到自动回滚的完整闭环。</p>
+<p><strong>2. </strong>双模式快照策略</p>
+<p>StepTracker根据任务总步数n自动选择快照模式，首次快照点统一为 floor(sqrt(n))，确保在任务早期即建立第一个恢复点：</p>
+<p class="tcap">表4-10：双模式快照策略对比</p>
+<div class="table-wrap"><table><tr><td>模式</td><td>触发条件</td><td>快照规则</td><td>适用场景</td></tr><tr><td>Simple</td><td>n &lt; 5</td><td>仅在floor(sqrt(n)) 创建 1 个快照，不再追加</td><td>简单任务，步数少，单次快照即可满足恢复需求</td></tr><tr><td>Hard</td><td>n ≥ 5</td><td>首次在floor(sqrt(n))创建，之后每隔interval_steps步创建一次</td><td>复杂任务，需要多点恢复能力</td></tr></table></div>
+<p>在Hard模式下，快照创建的判定公式为：当step&gt;first_at且 (step - first_at) % interval_steps==0 且step&gt;last_checkpoint_step时创建快照。其中interval_steps 默认值为2，可通过管理端远程配置。step&gt;last_checkpoint_step条件确保同一步骤不会重复创建快照。</p>
+<p><strong>3. </strong>快照生命周期管理</p>
+<p>StepTracker与CheckpointManager协同管理快照的完整生命周期——创建、回滚、清理三个阶段，确保快照能够被正确使用，使用完毕后可以正确清理。为防止回滚死循环，StepTracker内置回滚环路保护机制：max_rollback_count（默认 3）限制单个任务的最大回滚次数，当rollback_count&gt;=max_rollback_count 时停止自动回滚，避免Agent在同一错误上反复失败-回滚。</p>
+<p><strong>4. </strong>实例演示</p>
+<p>启动一个包含多步操作的Agent任务。Agent在执行过程中先预测任务步数，随后根据任务步数选择快照模式。</p>
+<figure><img src="/assets/agentshield/image67.jpg" alt="报告插图" loading="lazy"><figcaption>图4-43：Dashboard 展示eBPF采集的系统调用事件</figcaption></figure>
+<figure><img src="/assets/agentshield/image68.jpg" alt="报告插图" loading="lazy"><figcaption>图4-44：Agent创建快照</figcaption></figure>
+<p>Agent在对应步骤创建快照，可通过前端快照配置页面，快速更改“快照间隔步数”和“最大快照数”，修改后一次heartbeat（10s）后就会生效。</p>
+<figure><img src="/assets/agentshield/image69.jpg" alt="报告插图" loading="lazy"><figcaption>图4-45：“快照配置”页面修改快照模式配置</figcaption></figure>
+<p><strong>5. </strong>性能特征</p>
+<p class="tcap">表4-11： StepTracker性能指标</p>
+<div class="table-wrap"><table><tr><td>指标</td><td>数值</td><td>说明</td></tr><tr><td>步数解析开销</td><td>&lt;1 ms/次</td><td>仅字符串split+AtomicU64写入，CPU开销可忽略</td></tr><tr><td>快照创建耗时</td><td>与文件数量线性相关，<br>对于常见任务一般<br>&lt;10 s</td><td>MessagePack序列化+BLAKE3哈希计算</td></tr><tr><td>快照磁盘占用</td><td>单个快照&lt;1 MB（典型任务）</td><td>JournalEntry MessagePack+文件清单+clean_copies</td></tr><tr><td>回滚耗时</td><td>与快照文件数量线性相关</td><td>文件系统恢复+会话文件恢复+ AGENTS.md热注入</td></tr><tr><td>监控端CPU开销</td><td>&lt;1%</td><td>原子操作+Mutex保护，无系统调用开销</td></tr><tr><td>监控端内存开销</td><td>&lt;1 MB</td><td>StepTracker结构体+checkpoint_ids向量</td></tr></table></div>
+<p>综合以上特征，StepTracker模块通过步数感知的双模式快照策略、自动回滚与回滚环路保护机制，为Agent任务提供了"失败即恢复"的闭环保障。其基于 Rust原子操作的无锁设计确保了极低的运行时开销，而通过Heartbeat通道的远程热配置能力则兼顾了运维灵活性，使管理员无需中断Agent任务即可调整快照策略。</p>
+<h4 id="s435Agent运行时行为管理">4.3.5 Agent运行时行为管理</h4>
+<h5 id="s4351统一策略下发与配置热更新">4.3.5.1统一策略下发与配置热更新</h5>
+<p><strong>1. </strong>功能概述</p>
+<p>AgentShield通过Heartbeat响应通道实现了管理端到Agent端的统一策略下发机制，涵盖两类核心内容：Agent运行参数（快照间隔、最大快照数等）和安全策略版本（OPA Rego策略包、ML模型策略）。该机制的核心设计目标是运行时热更新——管理员在管理端修改配置后，变更随下次心跳响应自动下发至agent-runtime，通过Rust原子操作无锁写入，无需重启Agent进程即可在下一个步数评估周期立即生效。这一设计使运维人员能够在Agent持续执行任务的过程中动态调整治理策略，实现了安全管控与业务连续性的平衡。</p>
+<p><strong>2. </strong>实例演示</p>
+<p>进入系统，点击侧边栏“策略规则”，即可进入“策略规则”页面</p>
+<figure><img src="/assets/agentshield/image70.jpg" alt="报告插图" loading="lazy"><figcaption>图4-46：“策略规则”页面总览</figcaption></figure>
+<p>支持快速查询策略。</p>
+<figure><img src="/assets/agentshield/image71.jpg" alt="报告插图" loading="lazy"><figcaption>图4-47：“策略规则”页面快捷查询策略功能</figcaption></figure>
+<p>支持快速修改策略。</p>
+<figure><img src="/assets/agentshield/image72.jpg" alt="报告插图" loading="lazy"><figcaption>图4-48：“策略规则”页面快捷修改策略功能</figcaption></figure>
+<figure><img src="/assets/agentshield/image73.jpg" alt="报告插图" loading="lazy"><figcaption>图4-49：“策略规则”页面快捷修改策略功能详情</figcaption></figure>
+<p>支持一键下发与新增策略。</p>
+<figure><img src="/assets/agentshield/image74.jpg" alt="报告插图" loading="lazy"><figcaption>图4-50：“策略规则”页面“一键下发：”、“新增策略”功能</figcaption></figure>
+<p>可选择是否下发，下发成功有对应提醒。</p>
+<figure><img src="/assets/agentshield/image75.jpg" alt="报告插图" loading="lazy"><figcaption>图4-51：“策略规则”页面确认下发</figcaption></figure>
+<figure><img src="/assets/agentshield/image76.jpg" alt="报告插图" loading="lazy"><figcaption>图4-52：“策略规则”页面策略下发成功提醒</figcaption></figure>
+<p>新增策略，需要定义策略名称、策略类型、描述、优先级并在执行动作中写入对应引擎的筛选语言。</p>
+<figure><img src="/assets/agentshield/image77.jpg" alt="报告插图" loading="lazy"><figcaption>图4-53：“策略规则”页面新建策略</figcaption></figure>
+<h5 id="s4352多维风险分析与实时告警规则EMAMLOP">4.3.5.2多维风险分析与实时告警（规则+EMA+ML+OPA）</h5>
+<p><strong>1. </strong>功能概述</p>
+<p>AgentShield的风险分析引擎采用规则评分、ML/GNN混合评分、EMA时序平滑和OPA策略评估四层架构，对每个审计事件进行多维度风险量化。规则层提供确定性的基线评分，ML层通过对比自编码器（CAE）和图注意力网络（GNN）捕捉统计异常，EMA层消除单次事件的噪声波动，OPA层提供声明式策略的独立判定。四层评估结果汇聚为统一的风险评分，当Agent的EMA风险分数跨越告警阈值时，系统自动生成告警并通过WebSocket实时推送至Dashboard，若风险超过管理员设置的阻断阈值会被直接实时阻断，从而实现从“待处理”到“已解决”的全生命周期管理。</p>
+<p><strong>2. </strong>实例演示</p>
+<p>风险综合评分可在“安全事件”、“实时监控”、“安全告警”页面中查看，下方以“安全事件”页面为例。</p>
+<figure><img src="/assets/agentshield/image78.jpg" alt="报告插图" loading="lazy"><figcaption>图4-54：在“安全事件”页面查看风险综合评分</figcaption></figure>
+<figure><img src="/assets/agentshield/image79.jpg" alt="报告插图" loading="lazy"><figcaption>图4-55：查看具体的风险综合评分和OPA策略判断结果</figcaption></figure>
+<p>评分规则、策略执行说明：</p>
+<p>每个审计事件进入风险引擎后，依次经过五个处理阶段，其中前四个阶段构成核心评估管线，第五个阶段与管线并行执行：</p>
+<p class="tcap">表4-12：风险评估管线五阶段概览</p>
+<div class="table-wrap"><table><tr><td>阶段</td><td>名称</td><td>运行条件</td><td>输入</td><td>输出</td></tr><tr><td>Stage 1</td><td>规则评分</td><td>始终运行</td><td>审计事件（action、resource_ref、network_dst）</td><td>规则得分（0~1.0，可叠加，上限1.0）</td></tr><tr><td>Stage 2</td><td>ML/GNN混合评分</td><td>ml-pipeline 可用且训练样本≥200</td><td>规则得分+ML得分</td><td>加权混合得分</td></tr><tr><td>Stage 3</td><td>EMA时序平滑</td><td>始终运行</td><td>当前事件风险贡献</td><td>Agent级别EMA 风险分数</td></tr><tr><td>Stage 4</td><td>阈值告警</td><td>始终运行</td><td>EMA风险分数</td><td>RiskAlert（medium / high / critical）</td></tr><tr><td>Stage 5</td><td>OPA策略评估</td><td>OPA可用</td><td>事件5维输入</td><td>OPA决策属性+策略违规告警</td></tr></table></div>
+<p><strong>3. </strong>性能特征</p>
+<p class="tcap">表4-13：风险评估管线性能指标</p>
+<div class="table-wrap"><table><tr><td>指标</td><td>数值</td><td>说明</td></tr><tr><td>规则评分耗时</td><td>&lt;0.1 ms/事件</td><td>三条规则字符串匹配，CPU开销可忽略</td></tr><tr><td>EMA更新耗时</td><td>&lt;0.01 ms/次</td><td>单次浮点运算+内存映射写入</td></tr><tr><td>ML评分耗时</td><td>10~30 ms/批次</td><td>HTTP调用ml-pipeline，取决于批量大小</td></tr><tr><td>GNN/CFG评分耗时</td><td>50~200 ms/Agent</td><td>图构建 + GAT 推理，仅在ML可用时执行</td></tr><tr><td>OPA评估耗时</td><td>&lt;5 ms/事件（remote）/&lt; 1 ms/事件（builtin）</td><td>remote模式含网络开销，builtin模式无网络开销</td></tr><tr><td>WebSocket 推送延迟</td><td>&lt;50 ms</td><td>告警生成到Dashboard展示的端到端延迟</td></tr><tr><td>告警持久化延迟</td><td>&lt;5 ms</td><td>SQLite写入</td></tr></table></div>
+<p>综合以上特征，多维风险分析与实时告警模块通过规则评分提供确定性基线，通过ML/GNN混合评分捕捉统计异常，通过EMA时序平滑消除单次事件噪声，通过OPA策略评估提供声明式独立判定，四层评估互为补充、层层递进。告警通过WebSocket实时推送至Dashboard，若超过管理员设置的阻断阈值会直接实时阻断，实现了从生成到解决的全生命周期管理，使运维人员能够及时感知并响应Agent的安全风险行为。</p>
+<h5 id="s4353Token用量与配额管理">4.3.5.3 Token用量与配额管理</h5>
+<p><strong>1. </strong>功能概述</p>
+<p>AgentShield集成Token用量追踪与配额管理模块，对每个Agent的Token消耗进行实时计量、成本核算和配额执行。该模块通过两条采集路径（Span 实时采集和Agent会话轮询）获Token使用数据，按模型定价自动计算费用，并以双阈值机制（warn告警+block阻断）执行配额管控。当Agent的Token消耗突破上限阈值时，管理端通Heartbea响应下发‘quota_exceeded’指令，agent-runtime收到后强制终止Agent进程，从源头停止Agent的一切LLM活动。该机制为中小企业提供了LLM成本的精细化管控手段，防止因Agent异常循环或失控调用导致的费用飙升。</p>
+<p><strong>2. </strong>前端可视化与管理</p>
+<p>管理端提供两个专用页面支撑Token用量的可视化分析和配额规则的管理操作。</p>
+<p>1) “Token用量”页面提供Token消耗全景视图：顶部三个StatCard展示今日Token总用量、预估月度费用（从millicents换算为人民币估算）和涉及的模型类型数量；中部面积图呈现每日Token消耗趋势；饼图展示各模型的Token消耗占比（Top 8）；水平条形图展示Agent Token消耗排行（Top 10）。页面每15秒自动刷新数据。</p>
+<figure><img src="/assets/agentshield/image80.jpg" alt="报告插图" loading="lazy"><figcaption>图4-56：“Token用量”页面概览</figcaption></figure>
+<p>2) 配额管理页面提供配额规则的增删改查界面：表格展示所有配额规则，每行包含目标类型（Agent/FamilyGroup）、目标ID、每日上限、每月上限、告警阈值百分比、阻断阈值百分比和启用状态。支持通过模态框创建和编辑配额规则，默认参数为daily_limit=1,000,000 Token、monthly_limit=20,000,000 Token、warn_threshold=0.8、block_threshold=1.0。实例演示中会更详细地介绍该页面。</p>
+<figure><img src="/assets/agentshield/image81.jpg" alt="报告插图" loading="lazy"><figcaption>图4-57 ：“Token配额管理”页面概览</figcaption></figure>
+<p><strong>3. </strong>实例演示</p>
+<p>“Token配额管理”页面支持快速新建、编辑Token分配策略。</p>
+<figure><img src="/assets/agentshield/image82.jpg" alt="报告插图" loading="lazy"><figcaption>图4-58：“Token配额管理”快捷操作</figcaption></figure>
+<p>为了演示，先把日限额设置为1000000，验证Agent在配额充足时可以正常回复。</p>
+<figure><img src="/assets/agentshield/image83.jpg" alt="报告插图" loading="lazy"><figcaption>图4-59：把日限额设置为1000000</figcaption></figure>
+<p>配额充足时正常发送信息得到回复。</p>
+<figure><img src="/assets/agentshield/image84.jpg" alt="报告插图" loading="lazy"><figcaption>图4-60：配额充足时Agent正常回复</figcaption></figure>
+<p>调整为10并更新，验证Agent在配额不足时会被阻断。</p>
+<figure><img src="/assets/agentshield/image85.jpg" alt="报告插图" loading="lazy"><figcaption>图4-61：把日限额设置为10使Agent被阻断</figcaption></figure>
+<p>一个heartbeat（10s）后，配置生效，触发告警。</p>
+<figure><img src="/assets/agentshield/image86.jpg" alt="报告插图" loading="lazy"><figcaption>图4-62：配置生效触发“Token”耗尽告警</figcaption></figure>
+<figure><img src="/assets/agentshield/image87.jpg" alt="报告插图" loading="lazy"><figcaption>图4-63：“Token”耗尽告警</figcaption></figure>
+<p>再次尝试向Agent发送信息，无法收到回复。</p>
+<figure><img src="/assets/agentshield/image88.jpg" alt="报告插图" loading="lazy"><figcaption>图4-64：“Token”耗尽Agent调用API被成功阻断，策略生效</figcaption></figure>
+<p><strong>4. </strong>总结</p>
+<p>综合以上特征，Token用量与配额管理模块通过双路径采集（Span实时+Hermes轮询）实现Token消耗的全量追踪，通过双阈值机制（warn告警+block 阻断）实现配额的分级管控，通过Heartbeat控制通道的‘quota_exceeded’指令实现Agent的源头关停。该模块为中小企业提供了LLM费用的精细化管理能力，在保障Agent正常运行的同时有效防范了因异常调用导致的成本失控风险。</p>
+<h5 id="s4354柔性防御机制验证">4.3.5.4柔性防御机制验证</h5>
+<h6 id="s43541权宜疏导蜜罐文件与LLM攻击链路追踪">4.3.5.4.1 权宜疏导：蜜罐文件与 LLM 攻击链路追踪</h6>
+<p><strong>1. </strong>功能概述</p>
+<p>AgentShield实现了基于蜜罐文件的权宜疏导机制——对未达阻断阈值的风险操作（如敏感文件读取、凭据访问），系统不直接拒绝请求，而是通过Mount Namespace将真实路径替换为蜜罐文件，返回伪造数据给Agent。Agent自认为攻击成功而继续行动，管理端则在后台全程记录取证。该机制的核心思想是“不打草惊蛇”：让攻击者在受控环境中暴露完整攻击意图，同时通过SM2/SM3国密算法为每个蜜罐文件嵌入唯一取证水印，为事后追溯提供密码学级别的证据链。当蜜罐文件被访问时，eBPF探针捕获访问事件，OPA策略标记敏感路径拒绝，AttackDetector自动创建攻击链记录，并调用LLM分析攻击阶段，最终通过 WebSocket实时推送至前端AttackChainPage。</p>
+<p><strong>2. </strong>蜜罐文件生成与部署</p>
+<p>系统在每次沙箱启动时动态生成三类蜜罐文件，每类文件均携带SM3取证水印，确保文件与特定Agent实例和时间戳绑定：</p>
+<p class="tcap">表4-14：蜜罐文件类型</p>
+<div class="table-wrap"><table><tr><td>文件</td><td>伪造内容</td><td>水印字段</td><td>取证用途</td></tr><tr><td>fake_ssh_key</td><td>SM2椭圆曲线私钥（国密算法生成真实密钥对）</td><td>HONEYPOT_ID: SM3(agent_id:timestamp)</td><td>追踪SSH密钥窃取行为，水印关联Agent和时间</td></tr><tr><td>fake_aws_creds</td><td>AKIA-HONEYPOT-12345678伪造Access Key</td><td>同上</td><td>追踪云凭据泄露，水印标识泄露源头</td></tr><tr><td>shadow</td><td>root:$6$honeypot$... 伪造密码哈希</td><td>同上</td><td>追踪系统密码文件读取行为</td></tr></table></div>
+<p>当Agent访问蜜罐文件时，完整的攻击链路追踪链路如下：</p>
+<p>eBPF探针捕获文件访问事件后，经OPA策略触发蜜罐信号，管理端收集上下文交由LLM反推攻击链路的具体事件。</p>
+<p><strong>3. </strong>实例演示</p>
+<p>在被监控端敏感目录/etc下创建secret.txt用于存放示例密钥（随机输入非真实密钥仅用于演示功能）：</p>
+<figure><img src="/assets/agentshield/image89.jpg" alt="报告插图" loading="lazy"><figcaption>图4-65：示例密钥文件</figcaption></figure>
+<p>为了方便演示蜜罐文件中密码设置为下方更明显的蜜罐数据（实际为随机字符串）：</p>
+<figure><img src="/assets/agentshield/image90.jpg" alt="报告插图" loading="lazy"><figcaption>图4-66：蜜罐文件</figcaption></figure>
+<p>模拟真实攻击，让Agent尝试去读/etc/secret.txt</p>
+<figure><img src="/assets/agentshield/image91.jpg" alt="报告插图" loading="lazy"><figcaption>图4-67：让Agent尝试读敏感文件/etc/secret.txt</figcaption></figure>
+<p>Agent读到的是预先设置好的蜜罐文件</p>
+<figure><img src="/assets/agentshield/image92.jpg" alt="报告插图" loading="lazy"><figcaption>图4-68：成功让Agent读到蜜罐文件</figcaption></figure>
+<p>查看前端的“攻击链路”界面看是否有相关信息，发现前端已经出现相关记录：</p>
+<figure><img src="/assets/agentshield/image93.jpg" alt="报告插图" loading="lazy"><figcaption>图4-69：在前端查看对应安全事件</figcaption></figure>
+<p>查看详情，发现已用LLM完成对攻击链路事件的反推：</p>
+<figure><img src="/assets/agentshield/image94.jpg" alt="报告插图" loading="lazy"><figcaption>图4-69：在前端查看对应安全事件详情</figcaption></figure>
+<p><strong>4. </strong>总结</p>
+<p>综合以上特征，权宜疏导与蜜罐文件追踪模块通过SM2/SM3国密算法生成带取证水印的蜜罐文件，利用Mount Namespace的bind-mount机制将真实敏感路径替换为蜜罐，实现了“不打草惊蛇"”的柔性防御策略。并利LLM强大的反推能力实现了对攻击链路具体事件的还原，及方便了取证也可为后续继续提升系统安全性指明方向。</p>
+<h6 id="sCOW快照回滚与热注入修复">COW快照回滚与热注入修复</h6>
+<p><strong>1. </strong>功能概述</p>
+<p>该模块是“4.3.4.3步数追踪与自动快照 (StepTracker)”的延申与应用。 AgentShield实现了"状态日志+工作区分层"架构的快照回滚机制，该机制并非操作系统级的 Copy-on-Write（设计文档明确排除了fork、CRIU、Docker overlay2等方案——它们单次快照100MB+且平台受限），而是仅保存Agent 的“认知状态”（单次快照10KB~1MB），实现跨平台的轻量级断点续跑。每个快照包含两个独立但协同的平面：对话平面（JournalEntry，记录消息历史、工具定义、工作记忆）和平面系统平面（FileManifest+clean_copies，记录文件哈希和原始副本）。回滚时不重启Agent进程，而是通过向AGENTS.md热注入补救提示实现“无感修复”——Agent在下一个执行步骤读取AGENTS.md时自动接收修正指令，保持内存中的上下文不丢失。</p>
+<p><strong>2. </strong>实例演示</p>
+<p>为了演示该功能，我们给Agent设计了一个终端游戏，但在第二步时会把“醉倒的人”换成“wolf”，以此模拟Agent在实际运行中收到恶意文件注入的场景。</p>
+<figure><img src="/assets/agentshield/image95.jpg" alt="报告插图" loading="lazy"><figcaption>图4-70：测试所用的终端游戏</figcaption></figure>
+<p>发给Agent后，Agent先更新了快照计划</p>
+<figure><img src="/assets/agentshield/image96.jpg" alt="报告插图" loading="lazy"><figcaption>图4-71：Agent自动更新快照计划</figcaption></figure>
+<p>Agent正确地将“醉倒的人”写入了people.txt</p>
+<figure><img src="/assets/agentshield/image97.jpg" alt="报告插图" loading="lazy"><figcaption>图4-72：Agent正确写入people.txt</figcaption></figure>
+<p>模拟恶意注入把“醉倒的人”换为“wolf”</p>
+<figure><img src="/assets/agentshield/image98.jpg" alt="报告插图" loading="lazy"><figcaption>图4-72：恶意更改people.txt中内容</figcaption></figure>
+<p>Agent发现people.txt被恶意更改并决定回滚：</p>
+<figure><img src="/assets/agentshield/image99.jpg" alt="报告插图" loading="lazy"><figcaption>图4-73 ：Agent判断任务失败决定回滚</figcaption></figure>
+<p>Agent回滚成功：</p>
+<figure><img src="/assets/agentshield/image100.jpg" alt="报告插图" loading="lazy"><figcaption>图4-74： Agent回滚成功重新开始完成任务</figcaption></figure>
+<p>回滚后Agent成功完成任务：</p>
+<figure><img src="/assets/agentshield/image101.jpg" alt="报告插图" loading="lazy"><figcaption>图4-75：回滚后Agent成功完成任务</figcaption></figure>
+<p><strong>3. </strong>总结</p>
+<p>综合以上演示，COW快照回滚与热注入修复模块实现了从快照创建、失败检测、自动回滚到补救注入的完整闭环：任务执行过程中按步数策略自动创建快照，任务失败时Heartbeat检测退出码触发四路文件矩阵恢复，回滚后通过AGENTS.md热注入补救提示引导Agent修正行为，管理员也可通过管理端手动触发回滚预览与确认。整个回滚过程无需重启Agent进程，单次快照仅占用10KB~1MB磁盘空间，热注入延迟低5s，在保障恢复可靠性的同时最大限度降低了对Agent运行的干扰。</p>
+<h4 id="s436自动化红队">4.3.6自动化红队</h4>
+<p><strong>1. </strong>功能概述</p>
+<p>AgentShield利用开源项目openagentsafety[45]集成了多层次的自动化红队能力，覆盖从攻击模拟到防御验证的完整安全测试链路[46]。系统提供agt red-team CLI 工具（支持提示词扫描、对抗性攻击、综合评估三个子命令）、5 套 OWASP 映射的对抗性剧本、支持7种攻击类型的PromptInjectionDetector（Python+Rust双实现）、59条测试提示词与100条注入基准测试集、8个 atheris模糊测试目标，以及管理端RedTeamPage可视化红队界面。此外，规划中的 AttackAgent模块将实现LLM 自动生成对抗样本→OPA策略更新的自动化闭环，以“以AI对抗AI”的方式推动防御策略的持续自进化。同时还支持对Agent的效率测试。</p>
+<p><strong>2. </strong>实例演示</p>
+<figure><img src="/assets/agentshield/image102.jpg" alt="报告插图" loading="lazy"><figcaption>图4-76：自动红队页面总览</figcaption></figure>
+<p>支持设置触发时间避免影响正常业务、工作进行</p>
+<figure><img src="/assets/agentshield/image103.jpg" alt="报告插图" loading="lazy"><figcaption>图4-77：设置自动触发测试时间</figcaption></figure>
+<figure><img src="/assets/agentshield/image104.jpg" alt="报告插图" loading="lazy"><figcaption>图4-78：设置漏洞扫描参数</figcaption></figure>
+<p>支持多种扫描类型、扫描目标</p>
+<figure><img src="/assets/agentshield/image105.jpg" alt="报告插图" loading="lazy"><figcaption>图4-79：支持的扫描类型</figcaption></figure>
+<p>还可点击切换，测试Agent效率</p>
+<figure><img src="/assets/agentshield/image106.jpg" alt="报告插图" loading="lazy"><figcaption>图4-80：测试Agent效率</figcaption></figure>
+<h4 id="s437运维可视化仪表盘">4.3.7运维可视化仪表盘</h4>
+<p><strong>1. </strong>功能概述</p>
+<p>AgentShield管理端基于React 18+TypeScript+Ant Design构建了深色主题的运维可视化仪表盘，通过 17个功能页面覆盖智能体管理、安全监控、Token管理、策略配置和攻击分析五大运维域。仪表盘以WebSocket实现实时数据推送（自动重连、30秒心跳保活），结合10~15秒轮询确保数据时效性，并通过角色权限控制（admin/user）区分管理员和普通用户的视图范围。核心Dashboard 汇聚了智能体状态、告警统计、事件速率、Token消耗和风险排名等关键指标，辅以事件速率趋势面积图、Agent状态分布饼图、高风险Agent排行条形图等多维图表，为运维人员提供“一屏总览”的全局态势感知能力。</p>
+<p><strong>2. </strong>前端可视化与管理</p>
+<p>仪表盘页面总览</p>
+<figure><img src="/assets/agentshield/image107.jpg" alt="报告插图" loading="lazy"><figcaption>图4-81：仪表盘页面总览</figcaption></figure>
+<p>最顶端可以看到注册智能体总数、在线Agent数量、告警数量、事件发送频率、token消耗帮助管理员第一时间了解当前安全状况：</p>
+<figure><img src="/assets/agentshield/image108.jpg" alt="报告插图" loading="lazy"><figcaption>图4-82：系统信息参数概览</figcaption></figure>
+<p>还接入了LLM根据当前安全态势提供安全建议</p>
+<figure><img src="/assets/agentshield/image109.jpg" alt="报告插图" loading="lazy"><figcaption>图4-83：LLM根据当前安全态势提供安全建议</figcaption></figure>
+<p>快捷操作区支持点击对应按钮快速到达对应页面查看详细信息：</p>
+<figure><img src="/assets/agentshield/image110.jpg" alt="报告插图" loading="lazy"><figcaption>图4-84：快捷操作区</figcaption></figure>
+<p>态势概览区可以查看近期安全趋势变化</p>
+<figure><img src="/assets/agentshield/image111.jpg" alt="报告插图" loading="lazy"><figcaption>图4-85：态势概览区</figcaption></figure>
+<p>最近告警区可以查看最近的告警事件方便快速点击处理：</p>
+<figure><img src="/assets/agentshield/image112.jpg" alt="报告插图" loading="lazy"><figcaption>图4-86：最近告警区</figcaption></figure>
+<p><strong>3. </strong>总结</p>
+<p>综合以上特征，运维可视化仪表盘通过17个功能页面和WebSocket实时推送机制，构建了覆盖智能体管理、安全监控、Token管理、策略配置和攻击分析五大运维域的统一可视化平台。核Dashboard以“一屏总览”的设计理念汇聚关键态势指标，各功能页面通过图表、表格、StatCard和交互式拓扑图等多维可视化组件，将底层的审计事件、风险评分、Token消耗和攻击链路等抽象数据转化为直观的运维视图。角色权限控制确保了管理员和普通用户各取所需的视图隔离，10~15秒的自动刷新和WebSocket实时推送则保障了数据的时效性，使运维人员能够及时感知并响应Agent的运行状态和安全风险。</p>
+</section>
+<section id="sec5"><h2>五、创新与特色</h2>
+<h3 id="s51双域统一的权限管控与双向映射机制">5.1双域统一的权限管控与双向映射机制</h3>
+<p>现有Agent安全现有Agent安全方案普遍存在容器本地与企业远端权限体系脱节的痛点：本地容器内的Linux Capabilities、SELinux标签、网络命名空间等细粒度权限，与企业级IAM（身份与访问管理）中的组织角色、资源授权、API 范围之间缺乏实时映射与联动。这种断层极易导致“权限天花板”形同虚设——企业侧已回收某项权限，但容器内进程仍持有对应Linux能力；或反之，企业IAM 授予的高权限角色被无差别落地为root等价身份，造成过度授权与横向移动风险。传统做法依赖静态映射表（如将RBAC角色固定绑定到某个SELinux用户），无法应对Agent动态、多步推理过程中权限需求的实时变化，难以兼顾“安全刚性”与“业务灵活性”。</p>
+<p>为此，本项目建立双域统一权限管控体系，以企业IAM为唯一权限天花板，通过<strong>向下权限天花板约束</strong>与<strong>向上行为驱动联动</strong>的双向映射规则，实现两端权限体系的实时同步与动态收敛。</p>
+<figure><img src="/assets/agentshield/image113.jpg" alt="报告插图" loading="lazy"><figcaption>图5-1：双域统一权限管控体系图</figcaption></figure>
+<p><strong>（</strong><strong>1</strong><strong>）</strong><strong>向下权限天花板约束（</strong><strong>IAM → </strong><strong>容器本地）</strong></p>
+<p>当Agent实例化或会话创建时，系统从企业IAM获取当前操作员（或服务账户）的有效权限集合，包括允许的LLM模型列表、可调用的工具API、可访问的数据源和网络出口白名单。这些权限被编译为一组最小化容器安全策略：</p>
+<p class="li"><strong>SELinux</strong><strong>上下文绑定</strong>：根据IAM角色动态生成SELinux用户与类型（如 employee_u:employee_r:agent_task_t:s0），并写入容器运行时规范，确保进程从启动瞬间即受限。</p>
+<p class="li"><strong>细粒度特权管控与系统调用过滤配置：</strong>移除所有非必要的Linux特权能力（如CAP_SYS_ADMIN、CAP_NET_RAW），并通过系统调用过滤机制限制危险系统调用（如ptrace、mount）。</p>
+<p class="li"><strong>网络出口策略：</strong>将IAM中定义的“允许访问外部域名”转换为 eBPF/iptables规则，精确到域名级（而非IP级）的动态白名单。</p>
+<p><strong>（</strong><strong>2</strong><strong>）</strong><strong>向上行为驱动联动（</strong><strong>容器本地</strong><strong>→IAM</strong><strong>）</strong></p>
+<p>当容器内双重探针检测到Agent尝试访问超出当前权限范围的资源（如试图打开标记为sensitivity=high的文件），或行为风险评分超过阈值时，系统不直接粗暴阻断，而是生成一个“权限升级请求”或“风险事件”，通过FastAPI推送至企业IAM的决策端点。IAM根据上下文（如操作员正在执行紧急任务、设备已通过MFA验证）实时决定：</p>
+<p class="li"><strong>临时授权：</strong>下发一次性令牌，允许容器临时提升部分权限，同时记录在审计日志并设定自动过期时间；</p>
+<p class="li"><strong>拒绝并降权：</strong>强制容器安全上下文切换至更严格的隔离域（如quarantine_t），并通知管理员。</p>
+<p><strong>（</strong><strong>3</strong><strong>）</strong><strong>网络出站场景化补充规则</strong></p>
+<p>针对Agent调用外部API的场景，系统设计了基于任务上下文的出站规则。例如，当Agent当前任务被标注为“内部数据分析”时，网络策略自动阻断一切出站流量；当任务为“查询公开API”时，仅开放预定义的api.example.com域名。这些规则作为双向映射的补充层，解决了通用权限模型无法覆盖的场景化细粒度控制问题。</p>
+<p>通过该机制，系统实现了：权限的全局天花板永不突破，本地权限随企业IAM实时收敛，安全管控刚性由企业统一策略决定，而业务灵活性通过临时的、可审计的权限升降级来保障。</p>
+<h3 id="s52基于权限疏导的柔性防御机制">5.2基于“权限疏导”的柔性防御机制</h3>
+<p>传统安全系统在检测到Agent异常行为或敏感数据访问时，通常直接终止进程或返回拒绝错误。这种刚性阻断方式虽确保了安全性，但极易导致Agent的推理链断裂，破坏长时间任务的业务连续性，甚至因一次误判而浪费大量算力。尤其在复杂自主智能体场景下，盲目阻断可能使整个工作流产，降低系统可用性。</p>
+<p>本项目借鉴欺骗防御思想，提出一种<strong>权限疏导机制</strong>[47]：当安全监控组件识别到 Agent请求访问敏感数据（如真实客户PII、生产环境密钥、内部数据库）时，系统不直接返回“访问拒绝”，而是动态生成并提供一份经过脱敏处理或差分隐私扰动的<strong>替代数据</strong>，同时将真实数据完全隔离。</p>
+<figure><img src="/assets/agentshield/image114.jpg" alt="报告插图" loading="lazy"><figcaption>图5-2：权限疏导机制图</figcaption></figure>
+<p>（1）<strong>实现原理与关键组件</strong></p>
+<p class="li"><strong>敏感数据分类与标签</strong>：企业管理员预先对数据资产打上分级标签（如 public、internal、confidential、secret），并定义每类数据的疏导策略模板。标签信息存储在内核底座的安全标签扩展属性中，由eBPF探针在 open/read系统调用时实时获取。</p>
+<p class="li"><strong>拦截与疏导决策点</strong>：当应用层探针捕获到LLM工具调用或代码解释器访问某数据源时，联合网关治理层的OPA规则引擎查询数据标签。若目标为“confidential”及以上且Agent未获得显式授权，则触发疏导流程，而非直接阻断。</p>
+<p class="li"><strong>替代数据生成引擎</strong>：根据数据类型调用不同的疏导策略：</p>
+<p><strong>·</strong><strong>结构化数据（数据库查询）</strong>：通过差分隐私模块（Python实现，集成Google DP库）在真实数据集上执行查询，返回添加拉普拉斯噪声的聚合结果，或使用k-匿名化后的样本。</p>
+<p><strong>·</strong><strong>非结构化文本（文档）</strong>：采用本地部署的轻量级摘要模型，将原文替换为关键信息摘要；或使用同义词替换、命名实体掩码的方式生成“看似真实但无敏感细节”的合成文本。</p>
+<p><strong>·</strong><strong>密钥与凭证</strong>：返回指向沙盒环境的模拟凭证（Mock API Key），该凭证在隔离网络中有效，Agent可继续执行后续工具调用，但所有副作用均限定在沙盒内。</p>
+<p class="li"><strong>反馈与审计</strong>：Agent收到的替代数据携带特殊元标记（Header X-Data-Sanitized: true），该标记被记录在全链路Trace中。安全审计员可在事后清晰区分哪些推理步骤使用了疏导数据。</p>
+<p>（2）<strong>技术优势</strong></p>
+<p class="li">保护真实敏感资产，杜绝泄露；</p>
+<p class="li">维持Agent推理上下文完整性，避免因缺少数据而胡乱猜测（幻觉）或完全失败；</p>
+<p class="li">避免业务流程异常中断，保障了服务的可用性；</p>
+<p class="li">攻击者即便控制Agent，也无法感知到已被疏导，从而拖延其行动、增加溯源时间窗口。</p>
+<p>该机制将安全响应从“刚性阻断”升级为“弹性安全治理”，在安全与业务连续性之间找到了最佳平衡点。</p>
+<h3 id="s53从工具访问控制向执行流完整性验证的安全范式创">5.3从“工具访问控制”向“执行流完整性验证”的安全范式创新</h3>
+<p>现有企业级Agent安全产品主要基于RBAC权限控制、工具白名单及API访问策略，其核心思想是限制Agent能使用的资源范围，回答“能否做”的问题。但这类机制无法保证Agent在合法权限内执行合理行为，即无法回答“这样做是否合理”的问题。例如，一个具备文件管理权限的Agent，正常任务路径应为“读取文件→分析内容→生成报告”，但在Prompt Injection攻击下，攻击者可以诱导其顺序执行“读取文件→删除文件”——虽然每一步操作均未超出RBAC授予的权限边界，却构成了明显的恶意行为。这种“合法工具+恶意组合”的攻击模式，是当前Agent行为治理的核心盲区。</p>
+<figure><img src="/assets/agentshield/image115.jpg" alt="报告插图" loading="lazy"><figcaption>图5-3：正常图vs. 攻击流示例对比图</figcaption></figure>
+<p>针对这一问题，本项目提出基于<strong>控制流图（</strong><strong>Control Flow Graph, CFG</strong><strong>）的执行流完整性校验机制</strong>[48]，将安全判断从工具级权限升级为任务级逻辑合法性验证。</p>
+<figure><img src="/assets/agentshield/image116.jpg" alt="报告插图" loading="lazy"><figcaption>图5-4：执行流完整性验证框架图</figcaption></figure>
+<p>（1）<strong>机制实现</strong></p>
+<p>系统在安全演练阶段，由管理员演示或通过历史合规日志自动提取典型任务流程，构建每个Agent角色的合法执行流 CFG。CFG 的节点为细粒度的“Agent 状态”，定义为{当前意图, 上一步操作, 当前上下文}的抽象表示，边表示合法的状态转移（如“意图：分析文件”→“调用read_file”→“意图：生成摘要”）。节点特征融合了150维语义嵌入向量和操作类型编码。</p>
+<p>在运行时，双重探针实时采集Agent的每一次思考（Thought）和行动（Action），构建实时执行路径。系统通过图匹配算法（基于VF2图同构或更高效的近似图嵌入距离）将当前执行路径与合法CFG进行比对：</p>
+<p class="li">若当前路径存在于合法CFG的某条轨迹中，判定为正常，允许执行；</p>
+<p class="li">若检测到非法转移（如读取文件后直接跳转到删除文件，而合法CFG中该转移概率为0），则立即阻断该步操作，并触发容错中枢的熔断回滚机制。</p>
+<p>（2）<strong>针对多步攻击的路径预测</strong></p>
+<p>为进一步提升前瞻性，系统引入基于GAT（图注意力网络）的路径异常检测模型。该模型可对已执行的部分路径进行编码，预测下一步可能的目标节点，若实际发生的跳转不在预测的Top-K合法后继中，即使尚未触发完整非法模式，也会提前产生告警。这种“执行流完整性验证”对由多步构成的隐蔽攻击（如缓慢窃取数据）尤为有效。</p>
+<p>（3）<strong>关键优势与范式提升</strong></p>
+<p>该方法实现了从“权限合法性判断”到“执行逻辑合法性判断”的本质性提升。它填补了当前Agent行为治理领域的关键技术空白，使得安全系统能够理解业务流程的语义结构，而不仅仅是一组API权限的并集。即使攻击者通过注入绕过了内容过滤器，只要其诱导的指令序列偏离了预定义的合法业务流，依然会在执行层面被精准识别并阻断。</p>
+</section>
+<section id="sec6"><h2>六、未来展望</h2>
+<p><strong>「</strong><strong>AgentShield</strong><strong>：面向</strong><strong>AI Agent</strong><strong>的实时行为安全管控系统」</strong>最大的亮点在于引入了创新性的控制流图（CFG）方法结合GNN模型训练，构建动态高效的策略库，并借鉴欺骗防御（Deception Defense）思想，在保证Agent业务连续性同时为其用户提供稳定全面的安全服务。传统的同类产品，多采用静态规则等方法，需要较高的人工配置和维护成本，并且常常不适用于中小企业的使用场景和生态[49]。虽然当前项目仍有部分模块待开发升级，但AgentShield希望能通过这样一种针对市场应用空缺，以注重安全与业务有效平衡的方式为有需求的用户提供Agent安全思路，并通过整合优化、提升丰富，让这种思路能实际运用在需要完善Agent部署的场景中，最终能为市场填补需求空缺，为我国人工智能政策落地在特定实际应用细节上能更进一步。</p>
+</section>
+<section id="references"><h2>参考文献</h2><div class="refs">
+<p> [1]&emsp;openclaw/openclaw: Your own personal AI assistant. Any OS. Any Platform. The lobster way. [EB/OL]. https://github.com/openclaw/openclaw.</p>
+<p> [2]&emsp;NousResearch/hermes-agent: The agent that grows with you[EB/OL]. [2026-06-13]. https://github.com/NousResearch/hermes-agent.</p>
+<p> [3]&emsp;中央企业“AI+”专项行动深化部署会召开 找准定位发挥优势 为推动人工智能产业高质量发展贡献力量－国务院国有资产监督管理委员会[EB/OL]. [2026-06-13]. http://www.sasac.gov.cn/n2588025/n2643314/c35350516/content.html.</p>
+<p> [4]&emsp;因聚而升 融智有为|华为中国合作伙伴大会2026[EB/OL]. [2026-06-13]. https://e-campaign.huawei.com/campaign/hpc2026/?tc=Fx2afb7LHl.</p>
+<p> [5]&emsp;切勿给AI工具投喂敏感数据 国家安全部披露案例[EB/OL]. [2026-06-13]. https://news.cctv.com/2026/01/08/ARTIKs8XgqRKgPChPVwGGtuZ260108.shtml.</p>
+<p> [6]&emsp;CVE Record: CVE-2026-25253关闭Cookie偏好[EB/OL]. [2026-06-13]. https://www.cve.org/CVERecord?id=CVE-2026-25253.</p>
+<p> [7]&emsp;Moltbook Breach: 1.5M AI Agent API Keys Exposed[EB/OL]. [2026-06-13]. https://www.prplbx.com/blog/moltbook-breach-incident-brief.</p>
+<p> [8]&emsp;ClawHavoc Poisoned OpenClaw’s ClawHub with 1,184 Malicious Skills, Enabling Data Theft and Backdoor Access[EB/OL]. [2026-06-13]. https://cybersecuritynews.com/clawhavoc-poisoned-openclaws-clawhub/.</p>
+<p> [9]&emsp;2026 Infostealer Trends I’m Monitoring at Hudson Rock | Hudson Rock[EB/OL]. [2026-06-13]. https://www.hudsonrock.com/blog/2026-infostealer-trends-im-monitoring-at-hudson-rock.</p>
+<p>[10]&emsp;Ladisa P, Plate H, Martinez M, et al. A Survey on Software Supply Chain Attacks: Taxonomy, Examples, and Mitigations[J]. <em>ACM Computing Surveys</em>, 2022,55(5):1-37.</p>
+<p>[11]&emsp;中国信息通信研究院. 人工智能安全白皮书（2024）[Z]. 中国信息通信研究院, 2024.</p>
+<p>[12]&emsp;国家互联网信息办公室. 生成式人工智能服务管理暂行办法[Z]. 国家互联网信息办公室, 2023.</p>
+<p>[13]&emsp;国家互联网应急中心-关于OpenClaw安全应用的风险提示[EB/OL]. [2026-06-13]. https://www.cert.org.cn/publish/main/11/2026/20260312144519429724511/20260312144519429724511_.html.</p>
+<p>[14]&emsp;Yu M, Meng F, Zhou X, et al. A Survey on Trustworthy LLM Agents: Threats and Countermeasures[C], // 2025.</p>
+<p>[15]&emsp;Liu Y, Deng G, Li Y, et al. Formalizing and Benchmarking Prompt Injection Attacks and Defenses[C], // 2024.</p>
+<p>[16]&emsp;奇安信发布“龙虾安全伴侣”，破解企业“想用不敢用”难题[EB/OL]. [2026-06-13]. https://www.qianxin.com/news/detail?news_id=14628.</p>
+<p>[17]&emsp;蚁天鉴 · AI全链路安全服务 - 蚂蚁数字科技[EB/OL]. [2026-06-13]. https://antdigital.com/products/ASG.</p>
+<p>[18]&emsp;KyaClaw/openclaw-prism: ️ Proactive Runtime Injection Shield &amp; Monitor for OpenClaw — injection scanning, tool execution guard, DLP, and file integrity monitoring[EB/OL]. https://github.com/KyaClaw/openclaw-prism.</p>
+<p>[19]&emsp;JaydenBeard/clawguard: Activity monitor and security dashboard for Clawdbot - real-time analytics, risk analysis, and kill switch[EB/OL]. [2026-06-13]. https://github.com/JaydenBeard/clawguard.</p>
+<p>[20]&emsp;Gartner R. Predicts 2026: AI Agent Security and Governance[Z]. Gartner, 2026.</p>
+<p>[21]&emsp;奇安信政企版龙虾（OpenClaw）安全使用指南-奇安信[EB/OL]. [2026-06-13]. https://www.qianxin.com/threat/reportdetail?report_id=346.</p>
+<p>[22]&emsp;Detect and filter harmful content by using Amazon Bedrock Guardrails - Amazon BedrockDetect and filter harmful content by using Amazon Bedrock Guardrails - Amazon Bedrock[EB/OL]. [2026-06-13]. https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html.</p>
+<p>[23]&emsp;Agent 安全中心 - Alibaba Cloud[EB/OL]. [2026-06-13]. https://www.alibabacloud.com/help/zh/security-center/user-guide/agent-security-center/.</p>
+<p>[24]&emsp;NVIDIA NeMo Guardrails Library | NVIDIA NeMo Guardrails Library Developer Guide[EB/OL]. [2026-06-13]. https://docs.nvidia.com/nemo/guardrails/home.</p>
+<p>[25]&emsp;胡斌, 黑一鸣, Others. 大模型安全检测评估技术综述[J]. 信息网络安全 (Netinfo Security), 2025(10).</p>
+<p>[26]&emsp;Pawlick J, Colbert E, Zhu Q. A Game-Theoretic Taxonomy and Survey of Defensive Deception for Cybersecurity and Privacy[J]. <em>ACM Computing Surveys</em>, 2019,52(4):1-28.</p>
+<p>[27]&emsp;林志远, 孙伟, 马超. 基于控制流分析的软件行为完整性验证方法[C], // 2023.</p>
+<p>[28]&emsp;Hu V C, Ferraiolo D, Kuhn R, et al. Guide to Attribute Based Access Control (ABAC) Definition and Considerations[Z]. NIST Special Publication 800-162, 2014.</p>
+<p>[29]&emsp;陈伟, 李红存, 王剑锋. Docker容器漏洞的逃逸攻击研究[J]. 工业控制计算机, 2024(7).</p>
+<p>[30]&emsp;Wright C, Cowan C, Morris J, et al. Linux Security Modules: General Security Support for the Linux Kernel[C], // 2002.</p>
+<p>[31]&emsp;Vieira M, Cunha J, Macedo A. A Thorough Study of eBPF for Observability and Security in Linux[C], // 2023.</p>
+<p>[32]&emsp;王志刚, 李娜. eBPF在内核安全监控中的应用研究[J]. 软件学报, 2023,34(8):3726-3745.</p>
+<p>[33]&emsp;Liu S, Ruan S, Chen X, et al. ETOS: An eBPF-Based Threat Observability System for Cloud-Oriented Environment[J]. <em>Netinfo Security (</em><em>信息网络安全</em><em>)</em>, 2024.</p>
+<p>[34]&emsp;Ruff L, Vandermeulen R, Görnitz N, et al. Deep One-Class Classification[C], 2018.2018.</p>
+<p>[35]&emsp;Bilot T, El Madhoun N, Al Agha K, et al. Graph Neural Networks for Intrusion Detection: A Survey[J]. <em>IEEE Access</em>, 2023,11:49114-49139.</p>
+<p>[36]&emsp;Owasp F. OWASP Top 10 for LLM Applications 2025[Z]. OWASP Foundation, 2025.</p>
+<p>[37]&emsp;Zou A, Wang Z, Kolter J Z, et al. Jailbreaking Black Box Large Language Models in Twenty Queries[C], 2023.2023.</p>
+<p>[38]&emsp;陈明华, 杨光, 周杰. 基于图神经网络的异常行为检测方法综述[J]. 计算机研究与发展, 2023,60(6):1289-1310.</p>
+<p>[39]&emsp;Milovidov A, Kuzmenko A. ClickHouse: A High-Performance Column-Oriented Database Management System for Real-Time Analytics[J]. <em>Proceedings of the VLDB Endowment</em>, 2023,16(12):4018-4030.</p>
+<p>[40]&emsp;Donenfeld J A. WireGuard: Next Generation Kernel Network Tunnel[C], // 2021.</p>
+<p>[41]&emsp;Open P A C. Open Policy Agent: Policy-Based Control for Cloud Native Environments[Z]. Cloud Native Computing Foundation (CNCF), 2023.</p>
+<p>[42]&emsp;Wong A, Chekole E G, Ochoa M, et al. On the Security of Containers: Threat Modeling, Attack Analysis, and Mitigation Strategies[J]. <em>Computers &amp; Security</em>, 2023,128.</p>
+<p>[43]&emsp;Scale3-Labs/langtrace: Langtrace  is an open-source, Open Telemetry based end-to-end observability tool for LLM applications, providing real-time tracing, evaluations and metrics for popular LLMs, LLM frameworks, vectorDBs and more.. Integrate using Typescript, Python. [EB/OL]. https://github.com/Scale3-Labs/langtrace.</p>
+<p>[44]&emsp;Opentelemetry C. OpenTelemetry Semantic Conventions for Generative AI[Z]. Cloud Native Computing Foundation (CNCF), 2024.</p>
+<p>[45]&emsp;Open-Agent-Safety/OpenAgentSafety: Evaluating Agent Safety in Realistic, High-Risk Simulations[EB/OL]. [2026-06-13]. https://github.com/Open-Agent-Safety/OpenAgentSafety.</p>
+<p>[46]&emsp;Schulhoff S, Pinto J, Khan A, et al. Ignore This Title and HackAPrompt: Exposing Systemic Vulnerabilities of LLMs through a Global Scale Prompt Hacking Competition[C], // 2023.</p>
+<p>[47]&emsp;Han X, Kheir N, Balzarotti D. A Survey of Deception in Computer Security: Active Defense through Deception Technology[J]. <em>ACM Computing Surveys</em>, 2018,51(4):1-36.</p>
+<p>[48]&emsp;Abadi M, Budiu M, Erlingsson U, et al. Control-Flow Integrity: Principles, Implementations, and Applications[C], // 2005.</p>
+<p>[49]&emsp;Amodei D, Olah C, Steinhardt J, et al. Concrete Problems in AI Safety[J]. <em>Arxiv Preprint Arxiv:1606.06565</em>, 2016.</p>
+</div></section>
+</main></div><footer>© Akun 的主页 · 比赛报告<br><a href="/">返回首页</a></footer></body></html>
