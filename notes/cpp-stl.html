@@ -1,0 +1,301 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C++ STL 容器笔记 · Akun</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f8f7;color:#294043;font:16px/1.95 system-ui,"Microsoft YaHei",sans-serif}header{background:white;border-bottom:1px solid #e2ecea;padding:18px 24px}header div{max-width:980px;margin:auto;display:flex;justify-content:space-between}a{color:#287e80;text-decoration:none}.brand{font-weight:700;color:#294043}.layout{max-width:1100px;margin:48px auto 80px;padding:0 20px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;align-items:start}.toc{position:sticky;top:24px;font-size:14px}.toc strong,.toc a{display:block}.toc a{padding:4px 0}.paper{background:#fff;border:1px solid #e1ebe9;padding:clamp(28px,5vw,58px);box-shadow:0 12px 40px #193f3510;min-width:0}.eyebrow{color:#287e80;font-size:13px;font-weight:700;letter-spacing:.12em}h1{font-size:clamp(30px,5vw,43px);line-height:1.35}h2{font-size:24px;margin:2.3em 0 .7em;padding-bottom:.5em;border-bottom:1px solid #e3edeb;scroll-margin-top:24px}p{color:#415b5e}pre{overflow:auto;background:#173138;color:#dcefeb;border-radius:6px;padding:20px;line-height:1.65;font:14px/1.7 Consolas,monospace;tab-size:4}.note{background:#edf7f5;border-left:3px solid #5fa59e;padding:14px 18px;color:#4b6868}footer{text-align:center;color:#778b8a;padding:0 20px 35px;font-size:13px}@media(max-width:720px){.layout{display:block;margin:22px auto 50px}.toc{position:static;background:#eaf3f1;padding:16px;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:4px 16px}.toc strong{width:100%}.paper{padding:26px 22px}}</style></head><body><header><div><a class="brand" href="/">Akun 的主页</a><a href="/#notes">返回学习笔记</a></div></header><div class="layout"><nav class="toc" aria-label="文章目录"><strong>本文目录</strong><a href="#string">一.string类</a><a href="#vector">二.vector容器</a><a href="#set">三.set容器</a><a href="#queue">四.queue容器</a><a href="#priority_queue">五.priority_queue容器</a><a href="#stack">六.stack容器</a><a href="#deque">七.deque容器</a><a href="#map">八.map容器</a><a href="#pair">九.pair容器</a><a href="#bitset">十.bitset容器</a></nav><main class="paper"><div class="eyebrow">学习笔记 / C++ 基础</div><h1>C++ STL 容器笔记</h1><p class="note">整理常见容器的特点和操作。示例用于速查，部分片段省略了分号、命名空间或上下文，使用时需补全。</p><p>一般用的比较多的几个容器，string,vector,set,queue,stack,map容器，它们的几个特殊的性质</p><p>1.vector：数组容器，变长数组，支持随机访问，元素的增删一般在末尾进行；</p><p>2.set：元素不能重复，可以利用set来进行去重，并且会自动将容器内的元素按从小到大的顺序排序；</p><p>3.queue：相当于队列，先进先出，即队尾进，队首出；</p><p>4.stack：栈，先进后出，插入和删除都只能在栈顶操作；</p><p>5.map：有序键值映射；std::map 通常基于平衡树实现，哈希映射使用 unordered_map。</p><section id="string"><h2>一.string类</h2><p>string类本不是STL的容器，但是它与STL容器有着很多相似的操作，因此，把string放在这里一起进行介绍。C++中的string类相当于是字符数组，但是其更方便于我们的操作，而且不需要在输入之前初始化字符数组的容量，节省空间。</p><pre><code>#include&lt;string&gt;
+
+/*string 生成*/
+string str(&quot;123&quot;); //&quot;123&quot;
+string str(3,'1'); //&quot;111&quot;
+string str = &quot;123&quot;; //&quot;123&quot;
+
+/*string 头尾*/
+str.front(); //第一个元素 
+str.back(); //最后一个元素 
+
+/*string 迭代器*/
+string::iterator iter //一个string的迭代器
+str.begin() //指向str第一个元素位置的迭代器 
+str.end() //指向str最后一个元素后一个位置的迭代器 
+
+/*string 插入*/
+str.push_back('a'); //在尾部插入一个字符
+str.insert(str.begin(), 'a'); // 在开头前插入 'a'
+
+/*string 删除*/
+str.pop_back(); //删除最后一个元素 
+str.erase(str.begin()); //删除迭代器指向元素
+str.erase(str.begin()+1, str.end()-2); //删除指定区间的元素
+str.erase(1, 6); //删除从索引（1）开始的n（6）个字符
+
+/*string 替换*/
+str.replace(str.begin(), str.begin() + 5, &quot;boy&quot;); //替换迭代器指定的区间
+str.replace(6, 5, &quot;girl&quot;); //替换索引指定的区间，从下标6开始的五个元素 
+
+/*string 拼接*/
+str1.append(str2); //str1str2
+str1 = str1 + str2; //str1str2
+
+/*string 容量*/
+str.size()
+str.length()
+
+/*string 遍历*/
+for(int i = 0; i &lt; str.size(); i ++ ) //索引遍历 
+for(string::iterator iter = str.begin(); iter != str.end(); iter ++ ) //迭代器遍历 
+for(auto &amp;x : str) //迭代器另一种便捷方法 
+
+/*string 排序*/
+sort(str.begin(), str.end());
+
+/*string 比较*/
+str1 &lt; str2 //字典序比较，&lt;、&lt;=、==、&gt;、&gt;=都可以用
+str1.compare(str2) //相等为0，str1&gt;str2为1，反之-1
+
+/*sting 查找*/
+str.find(&quot;123&quot;); // 找到：返回子串起始下标；找不到：返回 string::npos
+str.rfind(&quot;123&quot;) //从后往前找
+str.find_first_of(&quot;123&quot;) //查找第一个属于该字符串的字符返回下标
+str.find_first_not_of(&quot;123&quot;)
+str.find_last_of(&quot;123&quot;)
+str.find_last_not_of(&quot;123&quot;)
+
+/*string 分割*/
+str.substr(2, 5); //返回从索引2开始的五个元素组成的字符串 
+
+/*string 判空*/
+str.empty() //返回布尔值 
+
+/*string 清空*/
+str.clear();</code></pre></section><section id="vector"><h2>二.vector容器</h2><p>vector是变长数组（节省空间），支持随机访问，不支持在任意位置 O(1) 插入。为了保证效率，元素的增删一般应该在末尾进行。</p><pre><code>#include &lt;vector&gt;
+
+/*vector 生成*/
+vector&lt;int&gt; vct(3); //0 0 0
+vector&lt;int&gt; vct(3, 5); //5 5 5
+vector&lt;int&gt; vct{1, 2, 3}; //1 2 3
+
+/*vector 头尾*/
+vct.front(); //第一个元素 
+vct.back(); //最后一个元素 
+
+/*vector 迭代器*/
+vector&lt;int&gt;::iterator iter //一个vector的迭代器
+vct.begin() //指向vct第一个元素位置的迭代器 
+vct.end() //指向vct最后一个元素后一个位置的迭代器
+
+/*vector 插入*/
+vct.push_back(2); //在尾部插入一个2
+vct.insert(vct.begin(), 2); //在指定位置前面插入一个元素
+
+/*vector 删除*/
+vct.pop_back();
+vct.erase(vct.begin());
+vct.erase(vct.begin()+1, vct.end()-2);
+
+/*vector 容量*/
+vct.size()
+
+/*vector 遍历*/
+for(int i = 0; i &lt; vct.size(); i ++ ) //索引遍历 
+for(vector&lt;int&gt;::iterator iter = vct.begin(); iter != vct.end(); iter ++ ) //迭代器遍历 
+for(auto &amp;x : vct) //迭代器另一种便捷方法 
+
+/*vector 排序*/
+sort(vct.begin(), vct.end());
+
+/*vector 判空*/
+vct.empty() //返回布尔值 
+
+/*vector 清空*/
+vct.clear();</code></pre></section><section id="set"><h2>三.set容器</h2><p>头文件set主要包括set和multiset（两者方法相同，所以以下只用set举例）两个容器，分别是“有序集合”和“有序多重集合”，即前者的元素不能重复，而后者可以包含若干个相等的元素，两者都会将其容器内的元素从小到大自动排序。set和multiset的内部实现是一棵红黑树，它们支持的函数基本相同。</p><pre><code>#include &lt;set&gt;
+
+/*set 生成*/
+set&lt;int&gt; st;
+
+/*set 迭代器*/
+set&lt;int&gt;::iterator iter 
+st.begin() 
+st.end() 
+
+/*set 插入*/
+st.insert(2)//插入一个元素
+
+/*set 删除*/
+st.erase(st.begin()) //删除迭代器指向元素 
+st.erase(2) //删除所有为2的元素 
+
+/*set 容量*/
+st.size()
+
+/*set 查找*/
+st.find(2) //从前往后找，若找到，返回指向该处的迭代器；反之，返回迭代器st.end()
+st.lower_bound(x) //二分查找大于等于x的元素中最小的一个，并返回指向该元素的迭代器。
+st.upper_bound(x) //二分查找大于x的元素中最小的一个，并返回指向该元素的迭代器。
+
+/*set 某元素个数*/
+st.count(2) //返回容器里2的个数
+
+/*set 判空*/
+st.empty() //返回布尔值 
+
+/*set 清空*/
+st.clear();</code></pre></section><section id="queue"><h2>四.queue容器</h2><p>头文件queue主要包括循环队列queue和优先队列priority_queue两个容器。其中queue容器相当于队列，满足先进先出的原则，即队尾进、队首出。（以下typename均用int举例）</p><pre><code>#include &lt;queue&gt;
+
+/*queue 生成*/
+queue&lt;int&gt; q;
+
+/*queue 头尾*/
+q.front();
+q.back();
+
+/*queue 插入*/
+q.push(2); //在队尾插入一个元素 
+
+/*queue 删除*/
+q.pop(); //在队首删除一个元素
+
+/*queue 容量*/
+q.size();
+
+/*queue 判空*/
+q.empty()</code></pre></section><section id="priority_queue"><h2>五.priority_queue容器</h2><p>头文件queue主要包括循环队列queue和优先队列priority_queue两个容器。其中priority_queue容器相当于大根堆（或者小根堆），大根堆每次堆顶是最大元素，小根堆每次堆顶是最小元素。</p><pre><code>#include &lt;queue&gt;
+
+/*priority_queue 生成*/
+priority_queue&lt;int&gt; q; //大根堆
+priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; q; //小根堆
+
+/*priority_queue 插入*/
+q.push(2); //把一个元素插入堆 
+
+/*priority_queue 删除*/
+q.pop(); //删除堆顶的元素 
+
+/*priority_queue 堆顶*/
+q.top(); //返回堆顶元素 
+
+/*priority_queue 容量*/
+q.size();
+
+/*priority_queue 判空*/
+q.empty()</code></pre></section><section id="stack"><h2>六.stack容器</h2><p>stack容器相当于栈，满足先进后出的原则，即插入和删除都只能再栈顶操作。（以下typename均用int举例）</p><pre><code>#include &lt;stack&gt;
+
+/*stack 生成*/
+stack&lt;int&gt;stk
+
+/*stack 插入*/
+ stk.push(2)//把一个元素放入栈 
+
+/*stack 删除*/
+ stk.pop()//删除栈顶的元素 
+
+/*stack 栈顶*/
+stk.top()//返回栈顶元素 
+
+/*stack 容量*/
+stk.size()
+
+/*stack 判空*/
+stk.empty()</code></pre></section><section id="deque"><h2>七.deque容器</h2><p>双端队列deque是一个支持在两端高效插入或删除元素的线性容器。它就像是vector和queue的结合。与vector相比，deque在头部增删元素仅需要 O(1)的时间；与queue相比，deque像数组一样支持随机访问。</p><pre><code>#include &lt;deque&gt;
+
+/*deque 生成*/
+deque&lt;int&gt;dq
+
+/*deque 头尾*/
+dq.front()
+
+dq.back()
+
+/*deque 迭代器*/
+dq.begin()
+
+dq,end()
+
+/*deque 插入*/
+ dq.push_front(2)//头插入 
+ dq.push_back(2)//尾插入 
+
+/*deque 删除*/
+ dq.pop_front()//头删除 
+ dq.pop_back()//尾删除 
+
+/*deque 容量*/
+dq.size()
+
+/*deque 判空*/
+dq.empty()
+
+/*deque 清空*/
+dq.clear()</code></pre></section><section id="map"><h2>八.map容器</h2><p>map容器是一个键值对key-value的映射，其内部实现是一棵以key为关键码的红黑树。map的key和value可以是任意类型。</p><pre><code>#include &lt;map&gt;
+
+/*map 生成*/
+map&lt;key_type, value_type&gt; name;
+map&lt;int, int&gt; mp;
+
+/*map 迭代器*/
+map&lt;int, int&gt;::iterator iter
+mp.begin() 
+mp.end() 
+
+/*map 键值*/
+iter-&gt;first //key
+iter-&gt;second //value
+
+/*map 插入*/
+mp[2] = 5; //直接添加
+mp.insert(pair&lt;int, int&gt;(2, 5)); //insert一个pair
+
+/*删除*/
+mp.erase(iter); //删除迭代器所指的键值对 
+
+/*map 容量*/
+mp.size()
+
+/*map 查找*/
+mp.find(2) //从前往后找，若找到，返回指向该处的迭代器；反之，返回迭代器mp.end()
+
+/*map 某元素个数*/
+mp.count(2); //返回key为2的个数（map中只可能是0或者1） 
+
+/*map 判空*/
+mp.empty() //返回布尔值 
+
+/*map 清空*/
+mp.clear();</code></pre></section><section id="pair"><h2>九.pair容器</h2><p>pair相当于将两份数据打包成一对，两份数据的数据类型任意，多与其他容器混合使用，单独使用的情况比较少。</p><pre><code>#include &lt;utility&gt;
+
+/*pair 生成*/
+pair&lt;int, int&gt; pr = make_pair(0,1);
+pair&lt;int, int&gt; pr(0, 1);
+
+/*pair 两个值*/
+pr.first 
+pr.second 
+
+/*pair 多与其他容器结合使用*/
+set&lt;pair&lt;int, int&gt;&gt; st;
+vector&lt;pair&lt;int, int&gt;&gt; vct(mp.begin(), mp.end());</code></pre></section><section id="bitset"><h2>十.bitset容器</h2><p>bitset容器相当于是01数组，其方便之处是可以直接按位（下标）进行位运算，但是要注意下标从小到大依次存低位到高位，是逆序的。</p><pre><code>#include&lt;bitset&gt;
+
+/*bitset 生成*/
+bitset&lt;4&gt; bt; //生成4位二进制数，初始化为0000
+bitset&lt;8&gt; bt(12); //生成8位二进制数，且将10进制数12转化为2进制数存入其中
+bitset&lt;8&gt; bt(str); //str可以是只有01的字符串或者字符数组
+
+/*bitset 位运算相关*/
+bt1 |= bt2; //两个二进制数取或操作 
+bt1 &amp;= bt2; //两个二进制数取与操作 
+bt1 ^= bt2; //取异或
+bt1 = ~bt1; //取反
+bt1 &lt;&lt;= x; //左移右移 
+
+bt.test(x) //判断第x个位置是0还是1，也就是输出第x个位置，注意逆序
+
+bt.flip(); //将二进制每一位取反
+bt.flip(x); //将二进制第x位取反
+bt.set(); //将二进制每一位置为1 
+bt.set(x); //将第x个位置置为1
+bt.reset(); //将二进制每一位置为0
+bt.reset(x); //将第x个位置置为0
+
+/*bitset 容量*/
+bt.size() //二进制数组的长度，就是定义的长度；
+
+/*bitset 某元素个数*/
+bt.count(); //查询二进制数组中，1的个数
+
+/*bitset 转化字符串*/
+string str = bt.to_string(); //将二进制数组转化为字符串。</code></pre></section></main></div><footer>© Akun 的主页 · 学习笔记</footer></body></html>
